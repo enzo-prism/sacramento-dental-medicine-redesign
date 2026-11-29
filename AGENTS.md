@@ -113,6 +113,25 @@ October 1–31) is kept there as history.
   periwinkle ornament with a tooth (`public/seasonal/christmas-2026/icon.svg`),
   and the 404 page shows the bundled-up tooth in a snowy night. Nothing else
   changes.
+- **Premium pass (time arc, light, loops):** the head script also sets
+  `data-sdm-phase` (`advent` Nov 27–Dec 23, `eve` Dec 24–25, `newyear`
+  Dec 26–31) and `data-sdm-daypart` (`day`, `dusk` = sunset ± 30 min from the
+  weekly Antelope sunset table in `seasonal.ts`, `night`), re-checked every 10
+  minutes. Review previews: `&phase=eve|newyear` and `&daypart=dusk|night`
+  (ignored when the season is off). Dusk/night bring up bulb halos, coloured
+  light pools and an evening wash on the hero photo (a night sky behind the
+  phone strand). Eve plays a once-per-session shooting star + bulb chase;
+  New Year swaps the chip/footer greeting to "Happy New Year" and adds gold
+  glints and gold dust. Hero snow is three CSS layers (max 40 flakes desktop,
+  20 phones) and loops, so the hero carries a "Pause holiday animations"
+  toggle (`aria-pressed`, saved as `sdm-season-motion` in localStorage, hidden
+  for reduced motion/Save-Data); loops also pause off screen. Phones get their
+  own composition: strand from the pause control to the bough, tooth under
+  the bough (tablets get a three-swag strand). Taps pluck the strand, make the
+  tooth wave and sway the bough (`data-sdm-touch`, never focusable).
+  `data-sdm-hold` (set when no measurement choice is stored) holds any hero
+  reveal piece the consent card covers until it is answered or 8s pass; the
+  card itself is never changed.
 - **Never decorate** CTAs, the phone number, ratings or reviews, the
   scheduler or `/schedule`, the Emergency band, `/dental-emergencies`,
   `/privacy-practices`, or the mobile CTA bar. Those pages render

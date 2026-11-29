@@ -3,12 +3,15 @@ import { CalendarDays, MapPin, Phone } from "lucide-react";
 import { contact, imagery } from "@/data/site";
 import {
   HeroBough,
+  HeroEve,
+  HeroGlow,
   HeroLights,
+  HeroNewYear,
   HeroTooth,
   SeasonalGreeting,
   SeasonalUnderline,
 } from "@/components/Seasonal";
-import { SnowFlurry } from "@/components/SeasonalClient";
+import { HeroSeasonController, HeroSnow } from "@/components/SeasonalClient";
 
 export function Hero() {
   return (
@@ -79,10 +82,14 @@ export function Hero() {
               className="object-cover object-center opacity-30 lg:opacity-100"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-canvas/20 via-canvas/80 to-canvas lg:hidden" />
+            <HeroGlow />
           </div>
-          <SnowFlurry className="inset-0 rounded-[22px]" />
+          <HeroSnow className="inset-x-0 top-[4.25rem] h-[7.25rem] lg:inset-0 lg:h-auto lg:rounded-[22px]" />
+          <HeroEve />
           <HeroLights />
           <HeroBough />
+          <HeroNewYear />
+          <HeroSeasonController />
         </div>
       </div>
     </section>

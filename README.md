@@ -22,11 +22,12 @@ patients to book.
 - **SEO & a11y** — `Dentist` + `FAQPage` JSON-LD (XSS-sanitized), `sitemap.ts`,
   `robots.ts`, canonical URL, reduced-motion support, and keyboard-accessible
   controls.
-- **October seasonal layer** — a friendly Halloween layer (harvest moon,
-  bats, a ghost-tooth, tooth-grin pumpkins, starry night band, pumpkin
-  favicon, branded 404) that switches itself on October 1–31 Pacific and off
-  on November 1 with no redeploy. Preview with `?season=halloween`, opt out
-  with `?season=off`. See `AGENTS.md` "Seasonal layer (October)".
+- **Seasonal layer** — a Christmas layer, "City of Trees, lit for the season"
+  (a pine bough and string lights on the hero photo, a snow flurry, a gold
+  Sacramento skyline in the footer, an ornament favicon, a branded 404) that
+  switches itself on November 27 – December 31 Pacific and off on January 1
+  with no redeploy. Preview with `?season=christmas`, opt out with
+  `?season=off`. See `AGENTS.md` "Seasonal layer".
 
 ## Tech
 
@@ -57,7 +58,7 @@ src/
 ├── components/
 │   ├── ScheduleOfficeContacts.tsx  # /schedule phone + email with analytics
 │   ├── Header.tsx, MobileCTA.tsx, SectionLabel.tsx, ScrollReveal.tsx
-│   ├── Seasonal.tsx, SeasonalClient.tsx  # October layer (date-gated art)
+│   ├── Seasonal.tsx, SeasonalClient.tsx  # seasonal layer (date-gated art)
 │   └── sections/         # page order: Hero, ReviewProof, TrustBand, Emergency,
 │                          # Intro, Services, Technology, Doctors, Reviews,
 │                          # NewPatients (+ FAQ), ScheduleCTA, Footer
@@ -193,7 +194,7 @@ Visual system lives in `src/app/globals.css`. Do not invent a second palette.
 - **Brand as atmosphere, navy as action.** Mid periwinkle (`--brand` `#6a8ece`) is for tints and dark-band accents. It fails WCAG AA on white — body type and pills use `--brand-deep` / `--brand-ink`. Ember is reserved for the emergency path.
 - **One night band per page.** Home uses a compact scheduling invitation; `/schedule` uses the night treatment around Jarvis booking. Technology stays on the light canvas.
 - **Primary Book pills** live in the header, hero, scheduling invitation, footer, and mobile CTA bar. Every one routes to `/schedule`; other sections use text links.
-- **Seasonal art is a layer, not a palette.** The October layer uses its own `--sdm-harvest-*` tokens for illustration only and never touches CTAs, ratings, the scheduler, or emergency and privacy pages.
+- **Seasonal art is a layer, not a palette.** The seasonal layer uses its own `--sdm-noel-*` tokens for illustration only and never touches CTAs, ratings, the scheduler, or emergency and privacy pages.
 - **Booking honesty.** `/schedule` is Jarvis online booking plus a clear call or email path. Do not add a second request form.
 
 ## Assets still needed

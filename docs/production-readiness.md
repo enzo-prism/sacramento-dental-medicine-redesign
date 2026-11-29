@@ -44,8 +44,9 @@ Home, Reviews, and Schedule must have no horizontal overflow. At minimum, verify
 9. Keyboard focus is visible; form controls have labels, autocomplete hints,
    input modes, inline status text, and reduced-motion behavior.
 
-10. In October (or with `?season=halloween`), the seasonal layer adds no
-    layout shift or horizontal overflow, bats are skipped for reduced motion,
+10. From November 27 to December 31 (or with `?season=christmas`), the
+    seasonal layer adds no layout shift or horizontal overflow, the snow
+    flurry and light sweep are skipped for reduced motion and Save-Data,
     `?season=off` removes every decoration, and `/schedule`,
     `/dental-emergencies`, and `/privacy-practices` stay undecorated.
 

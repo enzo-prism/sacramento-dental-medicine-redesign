@@ -4,10 +4,10 @@ import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 
 import {
   SEASON_ATTRIBUTE,
   activeSeason,
-  batFlightStorageKey,
   buildSeasonScript,
   seasonalMotionAllowed,
   seasonIsOn,
+  snowFlurryStorageKey,
 } from "@/lib/seasonal";
 
 /**
@@ -107,45 +107,61 @@ export function SeasonPlay({
   );
 }
 
-const FLIGHT_MS = 4_700;
+const FLURRY_MS = 4_800;
 
-// Three bats lift off the moon on staggered, slightly different paths.
-// Total flight (delay + duration) stays under 5s (WCAG 2.2.2).
-const bats = [
-  { size: "2.6rem", flight: "sdm-bat-flight-a", duration: "3.6s", delay: "0s" },
-  { size: "2rem", flight: "sdm-bat-flight-b", duration: "3.8s", delay: "0.35s" },
-  { size: "1.6rem", flight: "sdm-bat-flight-c", duration: "3.6s", delay: "0.75s" },
+// Snowflakes drifting down the hero photo (desktop only; see globals.css). Each flake's fall (delay +
+// duration) ends by 4.8s (WCAG 2.2.2). Positions are fixed so server and
+// client markup match.
+const flakes = [
+  { left: "6%", size: "1.0rem", duration: "3.9s", delay: "0.05s", drift: "1.1rem", crystal: true },
+  { left: "14%", size: "0.56rem", duration: "3.5s", delay: "0.6s", drift: "-0.8rem", crystal: false },
+  { left: "22%", size: "0.78rem", duration: "4.1s", delay: "0.25s", drift: "0.9rem", crystal: true },
+  { left: "31%", size: "0.5rem", duration: "3.6s", delay: "0.9s", drift: "1.2rem", crystal: false },
+  { left: "38%", size: "1.19rem", duration: "4.2s", delay: "0.1s", drift: "-1rem", crystal: true },
+  { left: "47%", size: "0.62rem", duration: "3.7s", delay: "0.7s", drift: "0.7rem", crystal: false },
+  { left: "55%", size: "0.88rem", duration: "4s", delay: "0.35s", drift: "-1.2rem", crystal: true },
+  { left: "63%", size: "0.53rem", duration: "3.4s", delay: "1.1s", drift: "0.9rem", crystal: false },
+  { left: "70%", size: "1.06rem", duration: "4.1s", delay: "0.15s", drift: "1rem", crystal: true },
+  { left: "78%", size: "0.62rem", duration: "3.6s", delay: "0.8s", drift: "-0.7rem", crystal: false },
+  { left: "86%", size: "0.83rem", duration: "3.9s", delay: "0.45s", drift: "-1.1rem", crystal: true },
+  { left: "93%", size: "0.55rem", duration: "3.5s", delay: "1s", drift: "0.8rem", crystal: false },
+  { left: "10%", size: "0.62rem", duration: "3.3s", delay: "1.35s", drift: "0.6rem", crystal: false },
+  { left: "51%", size: "0.75rem", duration: "3.2s", delay: "1.45s", drift: "-0.9rem", crystal: true },
+  { left: "82%", size: "0.58rem", duration: "3.3s", delay: "1.3s", drift: "0.7rem", crystal: false },
 ];
 
-function Bat() {
+function Crystal() {
   return (
-    <svg viewBox="0 0 64 30" fill="currentColor" aria-hidden="true">
-      <path d="M32 8c1.5 0 2.5 1 3 2.3L36.4 8l.8 3.2C41 7.8 46 6.2 51 6.4c3.4.1 6.6 1 9.4 2.8-2.7.4-4.7 2.2-5.4 4.6-2.1-.9-4.6-.6-6.3.9-1.5-1-3.6-1.1-5.2-.2-1.4.8-2.3 2.2-2.6 3.8-1.6-.9-3.4-1.3-5.3-1.2-1.5.1-2.8.9-3.6 2-.8-1.1-2.1-1.9-3.6-2-1.9-.1-3.7.3-5.3 1.2-.3-1.6-1.2-3-2.6-3.8-1.6-.9-3.7-.8-5.2.2-1.7-1.5-4.2-1.8-6.3-.9-.7-2.4-2.7-4.2-5.4-4.6C6.4 7.4 9.6 6.5 13 6.4c5-.2 10 1.4 13.8 4.8l.8-3.2 1.4 2.3c.5-1.3 1.5-2.3 3-2.3Z" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none">
+        <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" />
+        <path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M4 10.6l3.2-.6-1-3.2M20 13.4l-3.2.6 1 3.2M4 13.4l3.2.6-1 3.2M20 10.6l-3.2-.6 1-3.2" />
+      </g>
     </svg>
   );
 }
 
 /**
- * Bats lifting off the hero's harvest moon. Plays once per session, only in
- * season, only when the moon is on screen, and never for reduced-motion or
- * Save-Data visitors. `className` must place this box over the moon.
+ * A short snow flurry over the hero photo. Plays once per session, only in
+ * season, only when the photo is on screen, and never for reduced-motion or
+ * Save-Data visitors. `className` places the layer over the photo.
  */
-export function HarvestBats({ className = "" }: { className?: string }) {
+export function SnowFlurry({ className = "" }: { className?: string }) {
   const layerRef = useRef<HTMLDivElement>(null);
-  const [flying, setFlying] = useState(false);
+  const [falling, setFalling] = useState(false);
 
   useEffect(() => {
     const layer = layerRef.current;
     if (!layer || !activeSeason || !seasonIsOn() || !seasonalMotionAllowed()) return;
     if (typeof IntersectionObserver === "undefined") return;
 
-    const key = batFlightStorageKey(activeSeason);
+    const key = snowFlurryStorageKey(activeSeason);
     let session: Storage | null = null;
     try {
       session = window.sessionStorage;
       if (session.getItem(key) === "1") return;
     } catch {
-      // Storage is blocked: still fly once for this page view.
+      // Storage is blocked: still snow once for this page view.
     }
 
     let timer: number | undefined;
@@ -158,8 +174,8 @@ export function HarvestBats({ className = "" }: { className?: string }) {
         } catch {
           // Best effort only.
         }
-        setFlying(true);
-        timer = window.setTimeout(() => setFlying(false), FLIGHT_MS + 200);
+        setFalling(true);
+        timer = window.setTimeout(() => setFalling(false), FLURRY_MS + 200);
       },
       { threshold: 0.6 },
     );
@@ -174,23 +190,24 @@ export function HarvestBats({ className = "" }: { className?: string }) {
     <div
       ref={layerRef}
       aria-hidden="true"
-      className={`sdm-season-only pointer-events-none absolute z-[2] ${className}`}
+      className={`sdm-season-only sdm-flurry pointer-events-none absolute overflow-hidden ${className}`}
     >
-      {flying
-        ? bats.map((bat) => (
+      {falling
+        ? flakes.map((flake, index) => (
             <span
-              key={bat.flight}
-              className="sdm-bat"
+              key={index}
+              className="sdm-flake"
               style={
                 {
-                  "--size": bat.size,
-                  "--flight": bat.flight,
-                  "--duration": bat.duration,
-                  "--delay": bat.delay,
+                  left: flake.left,
+                  "--size": flake.size,
+                  "--duration": flake.duration,
+                  "--delay": flake.delay,
+                  "--drift": flake.drift,
                 } as CSSProperties
               }
             >
-              <Bat />
+              <span className="sdm-flake-sway">{flake.crystal ? <Crystal /> : <span className="sdm-flake-dot" />}</span>
             </span>
           ))
         : null}

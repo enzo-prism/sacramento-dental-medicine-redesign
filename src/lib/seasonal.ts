@@ -1,10 +1,10 @@
 /* ------------------------------------------------------------------ *
  * Seasonal layer — small, optional delight on top of the design system,
- * never a re-theme. See AGENTS.md "Seasonal layer (October)".
+ * never a re-theme. See AGENTS.md "Seasonal layer".
  *
  * Pages are prerendered, so the season is decided in the browser by a
  * tiny <head> script (`buildSeasonScript`) that sets
- * <html data-sdm-season="halloween"> before first paint. Decorations switch
+ * <html data-sdm-season="christmas"> before first paint. Decorations switch
  * on and off on the practice's local calendar day without a redeploy, and
  * every seasonal style is keyed off that attribute.
  *
@@ -13,14 +13,14 @@
 
 export const SEASON_ATTRIBUTE = "data-sdm-season";
 
-/** `?season=halloween` previews, `?season=off` opts out, `?season=auto` resets. */
+/** `?season=christmas` previews, `?season=off` opts out, `?season=auto` resets. */
 export const SEASON_QUERY_PARAM = "season";
 /** localStorage: "off" keeps decorations off in this browser. */
 export const SEASON_OPT_OUT_KEY = "sdm-season";
 /** sessionStorage: "1" forces the season on for this tab (previews/QA). */
 export const SEASON_PREVIEW_KEY = "sdm-season-preview";
 
-export type SeasonName = "halloween";
+export type SeasonName = "halloween" | "christmas";
 
 export type SeasonalTheme = {
   id: string;
@@ -33,6 +33,7 @@ export type SeasonalTheme = {
   icon: string;
 };
 
+/** October 2026. Retired; kept as history (its favicon stays in public/). */
 export const halloween2026: SeasonalTheme = {
   id: "halloween-2026",
   name: "halloween",
@@ -42,12 +43,25 @@ export const halloween2026: SeasonalTheme = {
   icon: "/seasonal/halloween-2026/icon.svg",
 };
 
-/** The season this build knows about, or null to ship no seasonal script. */
-export const activeSeason: SeasonalTheme | null = halloween2026;
+/**
+ * December 2026: "City of Trees, lit for the season". Starts the day after
+ * Thanksgiving and switches itself off on New Year's Day.
+ */
+export const christmas2026: SeasonalTheme = {
+  id: "christmas-2026",
+  name: "christmas",
+  startsOn: "2026-11-27",
+  endsOn: "2026-12-31",
+  timeZone: "America/Los_Angeles",
+  icon: "/seasonal/christmas-2026/icon.svg",
+};
 
-/** sessionStorage key: the homepage bat fly-by has played this session. */
-export function batFlightStorageKey(theme: SeasonalTheme) {
-  return `sdm-season-bats:${theme.id}`;
+/** The season this build knows about, or null to ship no seasonal script. */
+export const activeSeason: SeasonalTheme | null = christmas2026;
+
+/** sessionStorage key: the homepage snow flurry has played this session. */
+export function snowFlurryStorageKey(theme: SeasonalTheme) {
+  return `sdm-season-snow:${theme.id}`;
 }
 
 /** YYYY-MM-DD for `now` on the theme's local calendar. */
@@ -87,7 +101,9 @@ export function seasonalMotionAllowed() {
 /**
  * Inline <head> script. It runs synchronously before first paint, so
  * seasonal art never flashes in or shifts layout, and it fails closed (no
- * attribute) on any error. Storage access is individually guarded because
+ * attribute) on any error. Save-Data visitors also get
+ * `data-sdm-season-still`, which keeps every CSS animation off. Storage
+ * access is individually guarded because
  * blocked site data makes even the `localStorage` getter throw.
  */
 export function buildSeasonScript(theme: SeasonalTheme) {
@@ -116,6 +132,7 @@ if(q==="off"||get(ls,c.optOutKey)==="off")return;
 var on=q===c.name||get(ss,c.previewKey)==="1";
 if(!on){var t=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:c.timeZone}).format(new Date());
 on=/^\\d{4}-\\d{2}-\\d{2}$/.test(t)&&t>=c.startsOn&&t<=c.endsOn}
-if(on)d.setAttribute(c.attribute,c.name);
+if(on){d.setAttribute(c.attribute,c.name);
+try{var n=navigator.connection;if(n&&n.saveData)d.setAttribute(c.attribute+"-still","")}catch(e){}}
 }catch(e){}})(${config});`;
 }

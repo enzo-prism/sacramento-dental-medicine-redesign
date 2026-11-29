@@ -752,22 +752,27 @@ html[data-menu-open="true"] .mobile-cta {
 }
 
 /* ==========================================================================
-   Seasonal layer (October) — see AGENTS.md "Seasonal layer (October)".
-   Everything here is keyed off <html data-sdm-season>, which the inline
-   head script in src/lib/seasonal.ts sets before first paint, so none of it
-   renders out of season. Decorative art only: no layout shift, transform /
-   opacity animation only, every one-off animation finishes within 5s
+   Seasonal layer (December) — see AGENTS.md "Seasonal layer".
+   "City of Trees, lit for the season." Everything here is keyed off
+   <html data-sdm-season>, which the inline head script in
+   src/lib/seasonal.ts sets before first paint, so none of it renders (or
+   downloads) out of season. Decorative art only: no layout shift, transform
+   / opacity animation only, every one-off animation finishes within 5s
    (WCAG 2.2.2). The global reduced-motion rule above collapses animations
-   to their end state, and the client pieces skip motion entirely.
+   to their end state; Save-Data visitors get data-sdm-season-still, which
+   switches every animation off; the client pieces skip motion entirely.
    ========================================================================== */
 :root {
   /* Reserved for seasonal art — never for UI, text, or CTAs (ember stays
-     the emergency color). */
-  --sdm-harvest-amber: #eea23f;
-  --sdm-harvest-amber-deep: #cf7a24;
-  --sdm-harvest-carve: #3a1d0a;
-  --sdm-harvest-stem: #5e7444;
-  --sdm-harvest-moon: #fbe6b3;
+     the emergency color). Gold nods to Tower Bridge. */
+  --sdm-noel-gold: #d9a441;
+  --sdm-noel-gold-soft: #f3d58a;
+  --sdm-noel-pine: #2a5a47;
+  --sdm-bulb-gold: #f4bd3f;
+  --sdm-bulb-berry: #d8434f;
+  --sdm-bulb-peri: #7d9ee0;
+  --sdm-bulb-pine: #35a274;
+  --sdm-bulb-warm: #fff0c4;
 }
 
 .sdm-season-only {
@@ -777,19 +782,133 @@ html[data-sdm-season] .sdm-season-only {
   display: block;
 }
 
-/* Hero: a harvest moon rising behind the photo's top-right corner. */
-.sdm-moon svg {
-  filter: drop-shadow(0 0 22px rgba(241, 200, 111, 0.55));
+/* Background-SVG art: requested only while the season is on. */
+.sdm-art {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+html[data-sdm-season="christmas"] .sdm-art-bough {
+  aspect-ratio: 222 / 168;
+  background-image: url("/seasonal/christmas-2026/bough.svg");
+}
+html[data-sdm-season="christmas"] .sdm-art-treeline,
+html[data-sdm-season="christmas"] .sdm-art-treeline-lights {
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: auto 100%;
+}
+html[data-sdm-season="christmas"] .sdm-art-treeline {
+  background-image: url("/seasonal/christmas-2026/treeline.svg");
+}
+html[data-sdm-season="christmas"] .sdm-art-treeline-lights {
+  background-image: url("/seasonal/christmas-2026/treeline-lights.svg");
+}
+html[data-sdm-season="christmas"] .sdm-art-skyline {
+  background-image: url("/seasonal/christmas-2026/skyline.svg");
+  background-position: left bottom;
+}
+html[data-sdm-season="christmas"] .sdm-art-skyline-lights {
+  background-image: url("/seasonal/christmas-2026/skyline-lights.svg");
+  background-position: left bottom;
+}
+
+/* Hero: the bough settles over the photo corner with a soft swing. */
+.sdm-bough {
+  transform-origin: 88% 6%;
+  filter: drop-shadow(0 10px 14px rgba(13, 27, 46, 0.16));
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-sdm-season] .sdm-moon {
-    animation: sdm-moon-rise 1.8s 0.2s var(--ease-out) both;
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-bough {
+    animation: sdm-bough-settle 2.6s 0.15s var(--ease-out) both;
   }
 }
-@keyframes sdm-moon-rise {
+@keyframes sdm-bough-settle {
+  0% {
+    opacity: 0;
+    transform: translate(1.25rem, -1.25rem) rotate(-7deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(3deg);
+  }
+  55% {
+    transform: rotate(-1.6deg);
+  }
+  78% {
+    transform: rotate(0.7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero: lights switch on in a sweep from the bough, flicker once, and hold
+   (≤ 0.7s + 13 × 0.1s delay + 1.4s ≈ 3.4s). */
+.sdm-bulb-glow {
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-bulb-body {
+    animation: sdm-bulb-on 1.4s calc(0.7s + var(--i) * 0.1s) ease-out both;
+  }
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-bulb-glow {
+    animation: sdm-glow-on 1.4s calc(0.7s + var(--i) * 0.1s) ease-out both;
+  }
+}
+@keyframes sdm-bulb-on {
+  0% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes sdm-glow-on {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0.9;
+  }
+}
+
+/* "Antelope," gets a gold bow that pops on, then its ribbon draws itself. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-ribbon path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sdm-draw 1.3s 0.85s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-bow {
+    animation: sdm-bow-pop 0.7s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+.sdm-bow {
+  transform-origin: 50% 45%;
+}
+@keyframes sdm-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sdm-bow-pop {
   from {
     opacity: 0;
-    transform: translateY(1.25rem) scale(0.92);
+    transform: scale(0.2) rotate(-40deg);
   }
   to {
     opacity: 1;
@@ -797,37 +916,40 @@ html[data-sdm-season] .sdm-season-only {
   }
 }
 
-/* "dread." gets a candlelight underline that draws itself in. */
+/* Greeting chip: the star turns once and settles. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-sdm-season] .sdm-underline path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: sdm-draw 1.3s 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-chip-star {
+    animation: sdm-star-turn 1.6s 0.4s var(--ease-out) both;
   }
 }
-@keyframes sdm-draw {
+@keyframes sdm-star-turn {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-120deg);
+  }
   to {
-    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* A ghost-tooth slides out from behind the hero photo and bobs (4.6s). */
-@media (prefers-reduced-motion: no-preference) {
-  html[data-sdm-season] .sdm-ghost-peek {
-    animation: sdm-ghost-peek 4s 0.6s var(--ease-soft) both;
-  }
-}
-.sdm-ghost-peek {
+/* The bundled-up tooth slides out from behind the photo and bobs (4.6s). */
+.sdm-tooth-peek {
   transform: rotate(-5deg);
 }
-@keyframes sdm-ghost-peek {
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-tooth-peek {
+    animation: sdm-tooth-peek 4s 0.6s var(--ease-soft) both;
+  }
+}
+@keyframes sdm-tooth-peek {
   0% {
     opacity: 0;
     transform: translateX(2.5rem) rotate(10deg);
   }
   25% {
     opacity: 1;
-    transform: translateX(0) rotate(-6deg);
+    transform: translateX(0) rotate(-7deg);
   }
   45% {
     transform: translate(0, -6px) rotate(-2deg);
@@ -844,100 +966,82 @@ html[data-sdm-season] .sdm-season-only {
   }
 }
 
-/* Bats lifting off the moon — once per session, under 5s. */
-.sdm-bat {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
-  width: var(--size);
-  color: var(--night);
-  opacity: 0;
-  animation: var(--flight) var(--duration) var(--delay) cubic-bezier(0.37, 0, 0.3, 1) both;
+/* Snow flurry inside the hero photo (desktop only, so it never drifts
+   behind the mobile headline) — once per session, ends by 4.8s. */
+.sdm-flurry {
+  z-index: 2;
+  --fall: 27rem;
 }
-.sdm-bat svg {
+@media (max-width: 1023px) {
+  html[data-sdm-season] .sdm-flurry {
+    display: none;
+  }
+}
+.sdm-flake {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  margin-left: calc(var(--size) / -2);
+  color: #ffffff;
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px rgba(35, 64, 111, 0.55));
+  animation: sdm-flake-fall var(--duration) var(--delay) linear both;
+}
+.sdm-flake-sway {
+  display: block;
+  animation: sdm-flake-sway calc(var(--duration) / 2) var(--delay) ease-in-out 2 alternate both;
+}
+.sdm-flake svg,
+.sdm-flake-dot {
   display: block;
   width: 100%;
-  height: auto;
-  transform-origin: 50% 40%;
-  animation: sdm-bat-flap 0.24s ease-in-out infinite alternate;
+  aspect-ratio: 1;
 }
-@keyframes sdm-bat-flap {
+.sdm-flake-dot {
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%, #ffffff 0 45%, rgba(255, 255, 255, 0.75) 70%, transparent 72%);
+}
+@keyframes sdm-flake-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.5rem) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(var(--fall)) rotate(150deg);
+  }
+}
+@keyframes sdm-flake-sway {
   to {
-    transform: scaleY(0.62);
-  }
-}
-@keyframes sdm-bat-flight-a {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.45);
-  }
-  12% {
-    opacity: 0.92;
-  }
-  55% {
-    transform: translate(-6rem, -3.5rem) scale(0.8);
-  }
-  85% {
-    opacity: 0.92;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-15rem, -6rem) scale(1);
-  }
-}
-@keyframes sdm-bat-flight-b {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.45);
-  }
-  12% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate(-2rem, -5rem) scale(0.75);
-  }
-  85% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-7rem, -10rem) scale(0.95);
-  }
-}
-@keyframes sdm-bat-flight-c {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.45);
-  }
-  12% {
-    opacity: 0.85;
-  }
-  55% {
-    transform: translate(2rem, -3rem) scale(0.7);
-  }
-  85% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-1rem, -9rem) scale(0.85);
+    transform: translateX(var(--drift));
   }
 }
 
-/* Home night band: a crescent moon and a few stars that twinkle when the
-   band scrolls into view (4 × 0.9s + ≤1.1s delay, ending fully lit). */
-.sdm-crescent {
-  filter: drop-shadow(0 0 14px rgba(251, 230, 179, 0.45));
+/* Night band: the gold star turns in, stars twinkle, and the treeline's
+   lights shimmer (5 × 0.8s + 0.4s delay = 4.4s), then everything holds. */
+.sdm-north-star {
+  filter: drop-shadow(0 0 14px rgba(243, 213, 138, 0.55));
 }
 .sdm-star {
-  position: absolute;
-  height: auto;
-  color: #fdf3d0;
   opacity: 0.85;
+}
+.sdm-art-treeline-lights {
+  filter: drop-shadow(0 0 3px rgba(255, 217, 119, 0.65));
+}
+.sdm-sky[data-play] .sdm-north-star {
+  animation: sdm-star-turn 1.4s var(--ease-out) both;
 }
 .sdm-sky[data-play] .sdm-star {
   animation: sdm-twinkle 0.9s ease-in-out 4 alternate;
+}
+.sdm-sky[data-play] .sdm-art-treeline-lights {
+  animation: sdm-lights-shimmer 0.8s 0.4s ease-in-out 5 alternate both;
 }
 @keyframes sdm-twinkle {
   to {
@@ -945,38 +1049,51 @@ html[data-sdm-season] .sdm-season-only {
     transform: scale(0.65);
   }
 }
-
-/* Footer: tooth-grin pumpkins hop once when seen, and wobble on hover. */
-.sdm-pumpkin {
-  transform-origin: 50% 100%;
-  transition: transform 0.3s var(--ease-out);
-}
-.sdm-patch[data-play] .sdm-pumpkin {
-  animation: sdm-hop 0.6s var(--ease-out) 2 alternate;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .sdm-pumpkin:hover {
-    transform: rotate(-8deg) scale(1.06);
+@keyframes sdm-lights-shimmer {
+  from {
+    opacity: 0.35;
   }
-}
-@keyframes sdm-hop {
   to {
-    transform: translateY(-7px) rotate(-4deg);
+    opacity: 1;
   }
 }
 
-/* 404: a ghost-tooth floating in front of a harvest moon (4.8s total). */
+/* Footer: the skyline's lights come on and shimmer when seen, then hold. */
+.sdm-art-skyline-lights {
+  filter: drop-shadow(0 0 2px rgba(255, 217, 119, 0.7));
+}
+.sdm-skyline-row[data-play] .sdm-art-skyline-lights {
+  animation: sdm-lights-shimmer 0.7s 0.3s ease-in-out 5 alternate both;
+}
+
+/* 404: the bundled-up tooth floats in a snowy night over the trees
+   (snow 2 × 2.3s, float 2 × 2.4s, both under 5s). */
 .sdm-porthole {
   background:
-    radial-gradient(circle at 70% 28%, var(--sdm-harvest-moon) 0 17%, rgba(251, 230, 179, 0.22) 18% 26%, transparent 27%),
+    radial-gradient(circle at 72% 22%, rgba(243, 213, 138, 0.28), transparent 32%),
     linear-gradient(180deg, #1a2b55, var(--night));
 }
+.sdm-porthole-snow {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1.3px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px);
+  background-size: 32px 32px, 20px 20px;
+  background-position: 4px 6px, 13px 15px;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .sdm-ghost-float {
-    animation: sdm-ghost-float 2.4s ease-in-out 0.3s 2 alternate both;
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-porthole-snow {
+    animation: sdm-porthole-snow 2.3s linear 2 both;
+  }
+  html[data-sdm-season]:not([data-sdm-season-still]) .sdm-tooth-float {
+    animation: sdm-tooth-float 2.4s ease-in-out 0.3s 2 alternate both;
   }
 }
-@keyframes sdm-ghost-float {
+@keyframes sdm-porthole-snow {
+  to {
+    transform: translateY(50%);
+  }
+}
+@keyframes sdm-tooth-float {
   from {
     transform: translateY(4px) rotate(-3deg);
   }

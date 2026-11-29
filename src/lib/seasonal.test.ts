@@ -9,22 +9,32 @@ import {
   SEASON_PREVIEW_KEY,
   activeSeason,
   buildSeasonScript,
+  christmas2026,
   halloween2026,
   isSeasonInRange,
 } from "./seasonal.ts";
 
-// Pacific Daylight Time is UTC-7 throughout October 2026.
-const SEP_30_LAST_MINUTE = "2026-10-01T06:59:00Z";
-const OCT_1_MIDNIGHT = "2026-10-01T07:00:00Z";
-const OCT_31_LAST_MINUTE = "2026-11-01T06:59:00Z";
-const NOV_1_MIDNIGHT = "2026-11-01T07:00:00Z";
+// Pacific Standard Time is UTC-8 from November 1, 2026 through the new year.
+const NOV_26_LAST_MINUTE = "2026-11-27T07:59:00Z";
+const NOV_27_MIDNIGHT = "2026-11-27T08:00:00Z";
+const DEC_31_LAST_MINUTE = "2027-01-01T07:59:00Z";
+const JAN_1_MIDNIGHT = "2027-01-01T08:00:00Z";
 
 describe("isSeasonInRange", () => {
   it("follows the practice's Pacific calendar day, not UTC", () => {
-    assert.equal(isSeasonInRange(halloween2026, new Date(SEP_30_LAST_MINUTE)), false);
-    assert.equal(isSeasonInRange(halloween2026, new Date(OCT_1_MIDNIGHT)), true);
-    assert.equal(isSeasonInRange(halloween2026, new Date(OCT_31_LAST_MINUTE)), true);
-    assert.equal(isSeasonInRange(halloween2026, new Date(NOV_1_MIDNIGHT)), false);
+    assert.equal(isSeasonInRange(christmas2026, new Date(NOV_26_LAST_MINUTE)), false);
+    assert.equal(isSeasonInRange(christmas2026, new Date(NOV_27_MIDNIGHT)), true);
+    assert.equal(isSeasonInRange(christmas2026, new Date(DEC_31_LAST_MINUTE)), true);
+    assert.equal(isSeasonInRange(christmas2026, new Date(JAN_1_MIDNIGHT)), false);
+  });
+
+  it("hands over from Halloween with no overlap", () => {
+    assert.ok(halloween2026.endsOn < christmas2026.startsOn);
+    assert.equal(isSeasonInRange(halloween2026, new Date(NOV_27_MIDNIGHT)), false);
+  });
+
+  it("is the active season", () => {
+    assert.equal(activeSeason, christmas2026);
   });
 });
 
@@ -44,11 +54,13 @@ function runScript({
   search = "",
   local = new Map<string, string>(),
   session = new Map<string, string>(),
+  saveData,
 }: {
   now: string;
   search?: string;
   local?: Store;
   session?: Store;
+  saveData?: boolean;
 }) {
   const attributes = new Map<string, string>();
   const fixed = new Date(now).getTime();
@@ -76,66 +88,77 @@ function runScript({
     },
   };
 
-  runInNewContext(buildSeasonScript(halloween2026), {
-    window,
-    document,
-    Date: FixedDate,
-    Intl,
-    URLSearchParams,
-  });
+  const context: Record<string, unknown> = { window, document, Date: FixedDate, Intl, URLSearchParams };
+  if (saveData !== undefined) context.navigator = { connection: { saveData } };
+  runInNewContext(buildSeasonScript(christmas2026), context);
 
+  lastAttributes = attributes;
   return attributes.get(SEASON_ATTRIBUTE) ?? null;
 }
+let lastAttributes = new Map<string, string>();
 
 describe("buildSeasonScript", () => {
   it("turns the season on only inside the date range", () => {
-    assert.equal(runScript({ now: SEP_30_LAST_MINUTE }), null);
-    assert.equal(runScript({ now: OCT_1_MIDNIGHT }), "halloween");
-    assert.equal(runScript({ now: OCT_31_LAST_MINUTE }), "halloween");
-    assert.equal(runScript({ now: NOV_1_MIDNIGHT }), null);
+    assert.equal(runScript({ now: NOV_26_LAST_MINUTE }), null);
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT }), "christmas");
+    assert.equal(runScript({ now: DEC_31_LAST_MINUTE }), "christmas");
+    assert.equal(runScript({ now: JAN_1_MIDNIGHT }), null);
   });
 
-  it("previews out of season with ?season=halloween for the rest of the session", () => {
+  it("previews out of season with ?season=christmas for the rest of the session", () => {
     const session = new Map<string, string>();
-    assert.equal(runScript({ now: NOV_1_MIDNIGHT, search: "?season=halloween", session }), "halloween");
+    assert.equal(runScript({ now: JAN_1_MIDNIGHT, search: "?season=christmas", session }), "christmas");
     assert.equal(session.get(SEASON_PREVIEW_KEY), "1");
-    assert.equal(runScript({ now: NOV_1_MIDNIGHT, session }), "halloween");
+    assert.equal(runScript({ now: JAN_1_MIDNIGHT, session }), "christmas");
   });
 
   it("opts a browser out with ?season=off and resets with ?season=auto", () => {
     const local = new Map<string, string>();
-    assert.equal(runScript({ now: OCT_1_MIDNIGHT, search: "?season=off", local }), null);
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT, search: "?season=off", local }), null);
     assert.equal(local.get(SEASON_OPT_OUT_KEY), "off");
-    assert.equal(runScript({ now: OCT_1_MIDNIGHT, local }), null);
-    assert.equal(runScript({ now: OCT_1_MIDNIGHT, search: "?season=auto", local }), "halloween");
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT, local }), null);
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT, search: "?season=auto", local }), "christmas");
     assert.equal(local.has(SEASON_OPT_OUT_KEY), false);
   });
 
   it("an explicit ?season=off wins over an active preview", () => {
     const session = new Map([[SEASON_PREVIEW_KEY, "1"]]);
-    assert.equal(runScript({ now: OCT_1_MIDNIGHT, search: "?season=off", session }), null);
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT, search: "?season=off", session }), null);
     assert.equal(session.has(SEASON_PREVIEW_KEY), false);
   });
 
   it("still follows the calendar (and honors ?season=) when storage is blocked", () => {
-    assert.equal(runScript({ now: OCT_1_MIDNIGHT, local: "throws", session: "throws" }), "halloween");
-    assert.equal(runScript({ now: NOV_1_MIDNIGHT, local: "throws", session: "throws" }), null);
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT, local: "throws", session: "throws" }), "christmas");
+    assert.equal(runScript({ now: JAN_1_MIDNIGHT, local: "throws", session: "throws" }), null);
     assert.equal(
-      runScript({ now: NOV_1_MIDNIGHT, search: "?season=halloween", local: "throws", session: "throws" }),
-      "halloween",
+      runScript({ now: JAN_1_MIDNIGHT, search: "?season=christmas", local: "throws", session: "throws" }),
+      "christmas",
     );
   });
 
+  it("marks Save-Data visitors so every seasonal animation stays still", () => {
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT, saveData: true }), "christmas");
+    assert.equal(lastAttributes.has(`${SEASON_ATTRIBUTE}-still`), true);
+    assert.equal(runScript({ now: NOV_27_MIDNIGHT, saveData: false }), "christmas");
+    assert.equal(lastAttributes.has(`${SEASON_ATTRIBUTE}-still`), false);
+    assert.equal(runScript({ now: JAN_1_MIDNIGHT, saveData: true }), null);
+    assert.equal(lastAttributes.size, 0);
+  });
+
   it("escapes markup in the inlined config", () => {
-    assert.doesNotMatch(buildSeasonScript(halloween2026), /<\/?script/i);
+    assert.doesNotMatch(buildSeasonScript(christmas2026), /<\/?script/i);
   });
 });
 
 describe("seasonal layer boundaries", () => {
-  it("ships the seasonal favicon", () => {
+  it("ships the seasonal favicon and art", () => {
     assert.ok(activeSeason);
     assert.ok(activeSeason.startsOn <= activeSeason.endsOn);
     assert.ok(existsSync(join(process.cwd(), "public", activeSeason.icon)), `${activeSeason.icon} is missing`);
+    const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
+    for (const [, url] of css.matchAll(/url\("(\/seasonal\/[^"]+)"\)/g)) {
+      assert.ok(existsSync(join(process.cwd(), "public", url)), `${url} is missing`);
+    }
   });
 
   it("keeps decorations off the scheduler, privacy, and emergency pages", () => {

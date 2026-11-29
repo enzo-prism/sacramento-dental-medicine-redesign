@@ -2,13 +2,13 @@ import Image from "next/image";
 import { CalendarDays, MapPin, Phone } from "lucide-react";
 import { contact, imagery } from "@/data/site";
 import {
-  HarvestMoon,
-  HeroGhost,
+  HeroBough,
+  HeroLights,
+  HeroTooth,
   SeasonalGreeting,
   SeasonalUnderline,
-  harvestMoonBox,
 } from "@/components/Seasonal";
-import { HarvestBats } from "@/components/SeasonalClient";
+import { SnowFlurry } from "@/components/SeasonalClient";
 
 export function Hero() {
   return (
@@ -67,8 +67,7 @@ export function Hero() {
             aria-hidden="true"
             className="absolute -inset-6 hidden rounded-[32px] bg-brand-tint/50 blur-2xl lg:block"
           />
-          <HarvestMoon />
-          <HeroGhost />
+          <HeroTooth />
           <div className="relative h-full w-full lg:aspect-[4/3] lg:overflow-hidden lg:rounded-[22px] lg:shadow-xl">
             <Image
               src={imagery.hero}
@@ -81,7 +80,9 @@ export function Hero() {
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-canvas/20 via-canvas/80 to-canvas lg:hidden" />
           </div>
-          <HarvestBats className={harvestMoonBox} />
+          <SnowFlurry className="inset-0 rounded-[22px]" />
+          <HeroLights />
+          <HeroBough />
         </div>
       </div>
     </section>

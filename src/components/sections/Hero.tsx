@@ -17,7 +17,6 @@ export function Hero() {
   return (
     <section
       id="top"
-      data-mobile-cta-stop
       className="relative overflow-hidden pt-32 lg:pt-40"
     >
       <div className="container-x relative grid items-center gap-12 pb-16 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-24">
@@ -48,7 +47,7 @@ export function Hero() {
           </p>
 
           <div
-            data-mobile-cta-stop
+            data-mobile-cta-stop="hero"
             className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <a href={contact.bookingHref} className="btn btn-primary h-12 px-5 text-base">

@@ -61,7 +61,6 @@ export default function ReviewsPage() {
       <Header />
       <main id="main" className="flex-1">
         <section
-          data-mobile-cta-stop
           className="relative overflow-hidden pb-16 pt-32 sm:pb-20 lg:pb-24 lg:pt-40"
         >
           <div aria-hidden="true" className="absolute -right-36 top-16 size-[30rem] rounded-full bg-brand-tint/65 blur-3xl" />
@@ -75,7 +74,6 @@ export default function ReviewsPage() {
                 We read every single Google review—the kind words, the small details people noticed, and the tougher feedback too. Here is an honest breakdown of what patients experience in our chairs.
               </p>
               <div
-                data-mobile-cta-stop
                 className="mt-8 flex flex-col gap-3 sm:flex-row"
               >
                 <Link href="#review-stories" className="btn btn-primary h-12 px-5 text-base">

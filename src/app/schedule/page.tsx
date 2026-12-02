@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowUpRight,
   Clock3,
   Mail,
   MapPin,
@@ -68,12 +69,17 @@ export default function SchedulePage() {
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-white/70 md:text-lg md:leading-8">
               Book directly below—we&apos;re open until 7 PM on Wednesdays and
-              Thursdays—or call or email our front desk if you&apos;d rather talk
+              Thursdays—or <a href="#schedule-contacts" className="text-white underline underline-offset-4">call or email our front desk</a> if you&apos;d rather talk
               with a person.
             </p>
 
             <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
               <div className="scheduler-card min-w-0 overflow-hidden">
+                <div className="flex justify-end border-b border-line px-4">
+                  <a href={JARVIS_SCHEDULE_EMBED_SRC} rel="noreferrer" className="btn-text min-h-11">
+                    Open full-page booking <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                </div>
                 <iframe
                   src={JARVIS_SCHEDULE_EMBED_SRC}
                   title="Book an appointment at Sacramento Dental Medicine"

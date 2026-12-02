@@ -70,7 +70,7 @@ export default function WisdomTeethRemovalSacramentoPage() {
             aria-hidden="true"
             className="absolute -right-36 top-16 size-[30rem] rounded-full bg-brand-tint/65 blur-3xl"
           />
-          <div className="container-x relative grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
+          <div className="container-x relative grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
             <div>
               <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-soft">
                 <Link href="/" className="hover:underline">Home</Link>
@@ -121,7 +121,7 @@ export default function WisdomTeethRemovalSacramentoPage() {
               </p>
             </div>
 
-            <div id="request-visit">
+            <div id="request-visit" className="min-w-0">
               <AppointmentRequestForm />
             </div>
           </div>

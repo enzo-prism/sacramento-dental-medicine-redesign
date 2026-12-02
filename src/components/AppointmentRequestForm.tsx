@@ -160,7 +160,7 @@ export function AppointmentRequestForm() {
         <input type="hidden" name="_openai_consent_epoch" defaultValue="" />
         <input type="hidden" name="_openai_submitted_at" defaultValue="" />
 
-        <fieldset disabled={pending} className="grid gap-4">
+        <fieldset disabled={pending} className="grid min-w-0 gap-4">
           <Field
             id="appointment-name"
             label="Your name"

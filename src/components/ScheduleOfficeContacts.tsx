@@ -16,6 +16,7 @@ function onScheduleContactClick(kind: ScheduleContactKind) {
 export function ScheduleOfficeContacts() {
   return (
     <aside
+      id="schedule-contacts"
       className="scheduler-card flex h-full min-w-0 flex-col justify-center gap-4 p-5 sm:p-6"
       aria-label="Call or email the office"
     >

@@ -7,7 +7,7 @@ import { contact } from "@/data/site";
 export function OfficeEmail() {
   const [local, domain] = contact.email.split("@");
   return (
-    <span className="min-w-0 break-words">
+    <span className="min-w-0 whitespace-normal wrap-anywhere">
       {local}@<wbr />
       {domain}
     </span>

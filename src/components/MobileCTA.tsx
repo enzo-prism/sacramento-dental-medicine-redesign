@@ -14,7 +14,7 @@ export function MobileCTA({
   bookLabel?: string;
   callFirst?: boolean;
 }) {
-  const [hidden, setHidden] = useState(false);
+  const [stop, setStop] = useState<"none" | "hero" | "section">("none");
 
   useEffect(() => {
     const nodes = [
@@ -28,7 +28,12 @@ export function MobileCTA({
         for (const entry of entries) {
           seen.set(entry.target, entry.isIntersecting);
         }
-        setHidden([...seen.values()].some(Boolean));
+        const visible = [...seen].filter(([, intersects]) => intersects);
+        if (visible.some(([node]) => node.getAttribute("data-mobile-cta-stop") !== "hero")) {
+          setStop("section");
+        } else {
+          setStop(visible.length ? "hero" : "none");
+        }
       },
       { threshold: 0.12 },
     );
@@ -36,10 +41,10 @@ export function MobileCTA({
     return () => observer.disconnect();
   }, []);
 
-  if (hidden) return null;
+  if (stop === "section") return null;
 
   return (
-    <nav aria-label="Quick actions" className="mobile-cta lg:hidden">
+    <nav aria-label="Quick actions" data-hero-actions-visible={stop === "hero"} className="mobile-cta lg:hidden">
       <a href={contact.phoneHref} className={callFirst ? "mobile-cta-primary" : "mobile-cta-secondary"}>
         <Phone className="size-4" />
         {callFirst ? "Call first" : "Call"}

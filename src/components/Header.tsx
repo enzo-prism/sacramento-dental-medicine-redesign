@@ -177,7 +177,7 @@ export function Header() {
           className="group flex items-center gap-3"
           aria-label={`${contact.practiceName} home`}
         >
-          <span className="grid size-10 place-items-center rounded-xl bg-brand-tint lg:size-11">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-tint lg:size-11">
             <Image
               src={imagery.logo}
               alt=""
@@ -190,10 +190,10 @@ export function Header() {
             <span className="block text-[10px] font-semibold tracking-[0.22em] text-ink-faint lg:text-[11px]">
               ANTELOPE · CA
             </span>
-            <span className="hidden font-display text-base font-semibold tracking-tight text-ink sm:block sm:text-lg">
+            <span className="hidden font-display text-base font-semibold tracking-tight text-ink sm:block sm:text-lg lg:hidden xl:block">
               Sacramento Dental Medicine
             </span>
-            <span className="block font-display text-base font-semibold tracking-tight text-ink sm:hidden">
+            <span className="block font-display text-base font-semibold tracking-tight text-ink sm:hidden lg:block xl:hidden">
               {contact.shortName}
             </span>
           </span>
@@ -232,12 +232,12 @@ export function Header() {
           ref={toggleRef}
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
-          className="grid size-10 place-items-center rounded-xl border border-line bg-white text-ink shadow-sm lg:hidden"
+          className={`grid size-11 place-items-center rounded-xl border border-line bg-white text-ink shadow-sm lg:hidden ${menuOpen ? "invisible" : ""}`}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
         >
-          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          <Menu className="size-5" />
         </button>
       </div>
 
@@ -254,51 +254,52 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="mobile-menu-panel container-x pb-6 pt-1"
           >
-            <nav className="surface-card flex flex-col gap-1 p-3">
-              <button
-                type="button"
-                onClick={closeAndRefocus}
-                className="mb-1 flex min-h-11 items-center justify-between rounded-xl px-4 text-sm font-semibold text-ink-soft transition hover:bg-wash"
-              >
-                Close navigation
-                <X className="size-4" aria-hidden="true" />
-              </button>
-              {navItems.map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? (item.href.startsWith("/#") ? "location" : "page") : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-ink transition hover:bg-wash ${
-                      active ? "bg-wash" : ""
-                    }`}
-                  >
-                    {item.label}
-                    <ChevronRight className="size-4 text-ink-faint" />
-                  </Link>
-                );
-              })}
-              <a
-                href={contact.phoneHref}
-                onClick={() => setMenuOpen(false)}
-                className="btn btn-outline mt-2 h-12 w-full"
-              >
-                <Phone className="size-4" />
-                {contact.phoneDisplay}
-              </a>
-              <Link
-                href={contact.bookingHref}
-                onClick={() => setMenuOpen(false)}
-                className="btn btn-primary mt-2 h-12 w-full"
-              >
-                <CalendarDays className="size-4" />
-                Book online
-              </Link>
-            </nav>
+            <button
+              type="button"
+              onClick={closeAndRefocus}
+              aria-label="Close navigation"
+              className="absolute right-[clamp(1.25rem,4vw,2.5rem)] top-3.5 grid size-11 place-items-center rounded-xl border border-line bg-white text-ink shadow-sm"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+            <div className="mobile-menu-panel container-x pb-6 pt-1">
+              <nav className="surface-card flex flex-col gap-1 p-3">
+                {navItems.map((item) => {
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={active ? (item.href.startsWith("/#") ? "location" : "page") : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-ink transition hover:bg-wash ${
+                        active ? "bg-wash" : ""
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronRight className="size-4 text-ink-faint" />
+                    </Link>
+                  );
+                })}
+                <a
+                  href={contact.phoneHref}
+                  onClick={() => setMenuOpen(false)}
+                  className="btn btn-outline mt-2 h-12 w-full"
+                >
+                  <Phone className="size-4" />
+                  {contact.phoneDisplay}
+                </a>
+                <Link
+                  href={contact.bookingHref}
+                  onClick={() => setMenuOpen(false)}
+                  className="btn btn-primary mt-2 h-12 w-full"
+                >
+                  <CalendarDays className="size-4" />
+                  Book online
+                </Link>
+              </nav>
+            </div>
           </div>
         </div>
       ) : null}

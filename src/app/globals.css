@@ -442,8 +442,27 @@ summary::-webkit-details-marker {
 }
 
 /* Hide the floating CTA bar whenever the mobile menu is open */
-html[data-menu-open="true"] .mobile-cta {
+body:not(:has(.measurement-choice)) .mobile-cta[data-hero-actions-visible="true"],
+html[data-menu-open="true"] .mobile-cta,
+html[data-menu-open="true"] .measurement-choice {
   display: none;
+}
+
+.measurement-choice {
+  --choice-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  position: fixed;
+  z-index: 50;
+  inset-inline: 1rem;
+  bottom: var(--choice-bottom);
+  display: flex;
+  flex-direction: column;
+  max-width: 28rem;
+  max-height: calc(100dvh - var(--choice-bottom) - 5rem);
+}
+@media (max-width: 1023px) {
+  body:has(.mobile-cta) .measurement-choice {
+    --choice-bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem);
+  }
 }
 
 /* ==========================================================================

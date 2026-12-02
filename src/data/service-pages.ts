@@ -598,9 +598,9 @@ export const servicePages: ServicePage[] = [
           "Ask our front desk which comfort measures are included and whether any sedation service carries a separate fee. Because safety comes first, the dentist reviews your health history and treatment plan before confirming an option and written estimate.",
       },
       {
-        question: "How can I find out which sedation methods are available in Antelope?",
+        question: "Can I book IV sedation online at the Antelope office?",
         answer:
-          "Call (916) 727-6453 to ask which options are currently available for your visit. A dentist reviews your health history and procedure before confirming whether sedation is right for you, and we're happy to explain consultation fees and give you a written estimate upfront.",
+          "Online booking is for a comfort consultation. If you are seeking IV sedation, call (916) 727-6453 before scheduling treatment. Ask which options are currently available for your procedure, who would provide them, at which office, and whether a referral is needed. Your dentist will review your health history before recommending an option.",
       },
       {
         question: "Is local numbing the same thing as sedation?",

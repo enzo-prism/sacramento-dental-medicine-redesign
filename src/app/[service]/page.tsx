@@ -1,12 +1,13 @@
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
 import { Footer } from "@/components/sections/Footer";
-import { contact, hours } from "@/data/site";
+import { contact, hours, officePhotos } from "@/data/site";
 import { FaqAnswer } from "@/components/FaqAnswer";
 import { OfficeEmail } from "@/components/OfficeEmail";
 import {
@@ -65,6 +66,7 @@ export default async function ServiceRoute({ params }: Props) {
   if (!service) notFound();
 
   const isEmergency = slug === "dental-emergencies";
+  const officePhoto = officePhotos.find((photo) => photo.src === service.officePhotoSrc);
   const related = service.relatedSlugs
     .map((relatedSlug) => servicePageBySlug.get(relatedSlug))
     .filter((item): item is ServicePage => Boolean(item));
@@ -139,7 +141,7 @@ export default async function ServiceRoute({ params }: Props) {
 
             <aside className="rounded-[24px] border border-line bg-white p-6 shadow-[0_30px_80px_-55px_rgba(13,27,46,0.55)] sm:p-8">
               <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink">
-                How {service.navLabel.toLowerCase()} helps
+                {isEmergency ? "When to call our office" : `How ${service.navLabel.toLowerCase()} helps`}
               </h2>
               <ul className="mt-6 grid gap-4">
                 {service.benefits.map((benefit) => (
@@ -151,6 +153,16 @@ export default async function ServiceRoute({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              {officePhoto && (
+                <Image
+                  src={officePhoto.src}
+                  alt={officePhoto.alt}
+                  width={officePhoto.width}
+                  height={officePhoto.height}
+                  sizes="(min-width: 1024px) 430px, (min-width: 640px) 60vw, 85vw"
+                  className="mt-6 aspect-[2/1] w-full rounded-xl object-cover"
+                />
+              )}
             </aside>
           </div>
         </section>

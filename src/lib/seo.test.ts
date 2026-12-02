@@ -200,9 +200,10 @@ describe("search content integrity", () => {
     const stamped = [...sitemap.matchAll(/^\s+"([a-z-]+)": "(\d{4}-\d{2}-\d{2})",$/gm)]
       .map(([, slug, date]) => [slug, date]);
     assert.equal(stamped.length, servicePages.length);
+    const updated = new Set(["dental-emergencies", "sedation-dentistry", "orthodontics", "invisalign"]);
     for (const [slug, date] of stamped) {
       assert.ok(servicePageBySlug.has(slug), slug);
-      assert.equal(date, "2026-11-24", slug);
+      assert.equal(date, updated.has(slug) ? "2026-12-01" : "2026-11-24", slug);
     }
     assert.doesNotMatch(sitemap, /wisdom-teeth-removal-sacramento/);
     assert.deepEqual(

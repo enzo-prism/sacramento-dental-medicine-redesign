@@ -12,6 +12,7 @@ export type ServicePage = {
   searchTitle?: string;
   searchDescription?: string;
   bookingLabel?: string;
+  officePhotoSrc?: string;
   intro: string;
   benefits: string[];
   steps: { title: string; body: string }[];
@@ -558,12 +559,13 @@ export const servicePages: ServicePage[] = [
     searchTitle: "Sedation Dentistry Antelope & Sacramento | Calm Care",
     searchDescription:
       "Anxious about the dentist? Our Antelope office serves Sacramento with an unhurried pace, The Wand STA numbing, and sedation planning: (916) 727-6453.",
+    officePhotoSrc: "/images/office-waiting.webp",
     navLabel: "Comfort & sedation",
     eyebrow: "Anxious-patient care",
     description:
       "Calm, unhurried dentistry for anxious patients on Elverta Rd in Antelope—with computer-guided numbing and honest sedation planning.",
     intro:
-      "If past dental visits left you gripping the armrests—or avoiding the chair altogether—tell us what made them tough. Here in Antelope, we slow the pace, explain every step before we begin, and use The Wand STA for gentle, computer-guided local numbing. If you're interested in sedation, we'll review your medical history and walk you through what's available and safe for your procedure.",
+      "You can book a first visit just to talk about dental anxiety. At our Antelope office, we explain each step, pause when you ask, and use The Wand STA for local numbing. If you want sedation, call before booking treatment to ask which methods are available for your procedure, who would provide them, and whether you would need a referral. Ask about the consultation fee when you call.",
     benefits: [
       "Zero lectures—even if it's been years since your last visit",
       "Every step explained before anything happens",
@@ -596,7 +598,7 @@ export const servicePages: ServicePage[] = [
           "Ask our front desk which comfort measures are included and whether any sedation service carries a separate fee. Because safety comes first, the dentist reviews your health history and treatment plan before confirming an option and written estimate.",
       },
       {
-        question: "Which sedation options can I ask about?",
+        question: "How can I find out which sedation methods are available in Antelope?",
         answer:
           "Call (916) 727-6453 to ask which options are currently available for your visit. A dentist reviews your health history and procedure before confirming whether sedation is right for you, and we're happy to explain consultation fees and give you a written estimate upfront.",
       },
@@ -617,21 +619,23 @@ export const servicePages: ServicePage[] = [
       },
     ],
     sources: [{ label: "ADA: Anesthesia and sedation", url: "https://www.mouthhealthy.org/all-topics-a-z/anesthesia-and-sedation" }],
-    nearbyLinks: [{ href: "/meet-dr-narodovich", label: "Meet Dr. Narodovich" }],
+    nearbyLinks: [{ href: "/meet-dr-narodovich#licensing", label: "Dr. Narodovich’s California sedation credentials" }],
     relatedSlugs: ["dental-crowns", "tooth-extractions"],
   },
   {
     slug: "orthodontics",
     title: "Orthodontics & Clear Aligners in Antelope, CA",
-    searchTitle: "Orthodontics & Clear Aligners in Antelope & Sacramento",
+    searchTitle: "Clear Aligner Evaluation in Antelope | Orthodontics",
     searchDescription:
-      "Bite and alignment exams, kids' early checks around age seven, and Invisalign clear aligners in Antelope. Book online or call (916) 727-6453.",
+      "Book a clear aligner evaluation in Antelope. A dentist checks your bite, explains whether Invisalign fits your goals, and reviews a written estimate.",
+    bookingLabel: "Book an aligner evaluation",
+    nearbyLinks: [{ href: "/invisalign", label: "Invisalign costs, checkups and retainers" }],
     navLabel: "Orthodontics",
     eyebrow: "Straighter smiles",
     description:
       "Bite and alignment evaluations, early kids' orthodontic checks, and Invisalign clear aligner planning at our Antelope office.",
     intro:
-      "Straighter teeth aren't just about how your smile looks in photos—better alignment makes brushing and flossing easier and helps your bite wear evenly over decades. We evaluate alignment and bite for teens and adults, offer Invisalign clear aligners, and let you know honestly when another orthodontic approach is the smarter choice.",
+      "At your clear aligner evaluation in Antelope, the dentist checks where your teeth crowd or leave gaps, how your bite fits together, and what you want to change. You can discuss Invisalign, ask about other orthodontic options, and review a written estimate before deciding whether to start.",
     benefits: [
       "Thorough evaluation of crowding, spacing, and bite balance",
       "Invisalign clear aligner planning right in Antelope",
@@ -686,9 +690,9 @@ export const servicePages: ServicePage[] = [
   {
     slug: "invisalign",
     title: "Invisalign Clear Aligners in Antelope & Sacramento",
-    searchTitle: "Invisalign in Sacramento & Antelope | Is It Right for You?",
+    searchTitle: "Invisalign in Antelope | Costs, Checkups & Retainers",
     searchDescription:
-      "Find out if Invisalign clear aligners fit your teeth and bite at an Antelope exam, with a written estimate based on your plan and benefits.",
+      "Considering Invisalign in Antelope? Learn what to ask about your written estimate, progress checks, extra trays and retainers before starting treatment.",
     navLabel: "Invisalign",
     eyebrow: "Clear aligners",
     description:
@@ -724,7 +728,17 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much does Invisalign cost?",
         answer:
-          "Cost depends on your treatment plan and your dental benefits. After your alignment and bite evaluation, we provide a written estimate and help you check any orthodontic benefits with your insurer.",
+          "Cost depends on your treatment plan and your dental benefits. At your Antelope evaluation, ask us to walk through your written estimate. Check which visits, additional trays and retainers it covers and what you would pay separately.",
+      },
+      {
+        question: "What happens at an Invisalign checkup?",
+        answer:
+          "The dentist checks how your trays fit and how your teeth are moving, then explains when to change trays or whether the plan needs adjusting. Ask how often you should come back for your particular case.",
+      },
+      {
+        question: "Will I need a retainer after Invisalign?",
+        answer:
+          "Retainers help hold teeth in their new positions after active treatment. Before starting Invisalign, ask which retainer the dentist recommends, when to wear it, and whether the first set and future replacements are included in your estimate.",
       },
       {
         question: "Can I take Invisalign aligners out to eat and brush?",
@@ -1010,17 +1024,18 @@ export const servicePages: ServicePage[] = [
   {
     slug: "dental-emergencies",
     title: "Emergency Dentist in Antelope & Sacramento, CA",
-    searchTitle: "Emergency Dentist Antelope & Sacramento | Open Until 7 PM",
+    searchTitle: "Emergency Dentist in Antelope | Open Until 7 PM Wed & Thu",
     searchDescription:
       "Toothache, swelling, or broken tooth? Call (916) 727-6453 for urgent care in Antelope, serving Sacramento. Open until 7 PM Wed & Thu.",
+    officePhotoSrc: "/images/office-exterior.webp",
     navLabel: "Dental emergencies",
     eyebrow: "Urgent dental care",
     description:
       "Call (916) 727-6453 first for sudden tooth pain, swelling, a broken tooth, or a lost crown or filling at our Elverta Rd office in Antelope.",
     intro:
-      "Severe toothache, facial swelling, a knocked-out or broken tooth, or a crown that just popped off? Call our Elverta Road office before heading over. We treat urgent cases Monday through Friday—including until 7 PM on Wednesdays and Thursdays—and fit in same-day emergency visits whenever space allows.",
+      "Need a dentist after work? Our Antelope office stays open until 7 PM on Wednesdays and Thursdays. For a toothache, swelling, broken tooth or lost crown, call before driving to Elverta Road. We see urgent patients on weekdays when an appointment is available.",
     benefits: [
-      "Immediate phone guidance for severe pain, swelling, or injury",
+      "Phone guidance during office hours for pain, swelling, or injury",
       "Prompt exams for broken, chipped, or knocked-out teeth",
       "Help re-securing or repairing lost fillings and crowns",
       "Same-day weekday openings whenever schedule space permits",

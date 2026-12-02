@@ -65,7 +65,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                   Call {contact.phoneDisplay}
                 </a>
               </div>
-              {doctor.licenseRecords ? <section aria-label="Verified licensing records" className="mt-6 border-t border-line pt-5">
+              {doctor.licenseRecords ? <section id="licensing" aria-label="Verified licensing records" className="mt-6 scroll-mt-28 border-t border-line pt-5">
                 <h2 className="font-display text-xl font-semibold text-ink">California licensing records</h2>
                 <ul className="mt-3 grid gap-2 text-sm leading-7 text-brand-deep">{doctor.licenseRecords.map((record) => <li key={record.identifier}><a className="underline underline-offset-4" href={record.url}>{record.name}</a></li>)}</ul>
                 <p className="mt-3 text-sm leading-7 text-ink-soft">Each Dental Board of California record above showed current-active status when verified on November 6, 2026; check the official state links for live updates. Because a permit alone doesn&apos;t confirm which options apply to a specific visit, ask our team about your planned care.</p>

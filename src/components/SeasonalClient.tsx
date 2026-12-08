@@ -440,3 +440,153 @@ export function HeroSeasonController() {
     </>
   );
 }
+
+// ---------------------------------------------------------------------------
+// Hero light strands & coloured pools — rendered from a small client module
+// so Next does not duplicate ~160 KB of decorative SVG nodes into the RSC
+// Flight payload on `/`, while still SSR-rendering identical markup.
+// ---------------------------------------------------------------------------
+type Bulb = { x: number; y: number; angle: number; color: BulbColor; order: number };
+type BulbColor = (typeof BULB_COLORS)[number];
+type Swag = [number, number, number, number, number, number];
+const BULB_COLORS = ["gold", "berry", "peri", "pine", "warm"] as const;
+const BULB_GLASS: Record<BulbColor, [string, string, string, string]> = {
+  gold: ["#fff6d2", "#f4bd3f", "#b47c14", "255 196 72"],
+  berry: ["#ffd0d3", "#de4a57", "#8f1f2b", "255 92 104"],
+  peri: ["#eef3ff", "#86a6e6", "#3e5ea6", "128 160 255"],
+  pine: ["#d4f5e3", "#3aae7d", "#1b6146", "88 214 150"],
+  warm: ["#ffffff", "#fff1c8", "#d9b56a", "255 236 186"],
+};
+const roundCoord = (n: number) => Math.round(n * 10) / 10;
+
+function strand(swags: Swag[], perSwag: number) {
+  const bulbs: Bulb[] = swags.flatMap(([x0, y0, cx, cy, x1, y1], swag) =>
+    Array.from({ length: perSwag }, (_, i) => {
+      const t = (i + 0.5) / perSwag;
+      const x = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x1;
+      const y = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1;
+      const dx = 2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx);
+      const dy = 2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy);
+      const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+      const order = swag * perSwag + i;
+      return { x: roundCoord(x), y: roundCoord(y), angle: roundCoord(angle), color: BULB_COLORS[order % BULB_COLORS.length], order };
+    }),
+  );
+  const wire = swags.map(([x0, y0, cx, cy, x1, y1]) => `M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`).join("");
+  return { bulbs, wire };
+}
+
+const DESKTOP_STRAND = { width: 560, height: 70, ...strand([[8, 6, 146, 52, 282, 8], [282, 8, 418, 52, 552, 6]], 7) };
+const PHONE_STRAND = { width: 390, height: 64, ...strand([[38, 20, 102, 50, 166, 24], [166, 24, 236, 50, 306, 38]], 6) };
+const TABLET_STRAND = {
+  width: 768,
+  height: 64,
+  ...strand([[38, 20, 145, 50, 253, 24], [253, 24, 360, 52, 468, 24], [468, 24, 566, 52, 663, 46]], 6),
+};
+
+function LightStrand({ variant }: { variant: "d" | "m" | "t" }) {
+  const geometry = variant === "d" ? DESKTOP_STRAND : variant === "t" ? TABLET_STRAND : PHONE_STRAND;
+  const id = (name: string) => `sdm-${variant}-${name}`;
+  return (
+    <svg
+      viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+      preserveAspectRatio={variant === "d" ? undefined : "none"}
+      className="sdm-lights block h-full w-full overflow-visible"
+    >
+      <defs>
+        {BULB_COLORS.map((color) => {
+          const [hi, glass, shade] = BULB_GLASS[color];
+          return (
+            <g key={color}>
+              <radialGradient id={id(`halo-${color}`)}>
+                <stop offset="0" stopColor={glass} stopOpacity="0.95" />
+                <stop offset="0.22" stopColor={glass} stopOpacity="0.5" />
+                <stop offset="0.55" stopColor={glass} stopOpacity="0.14" />
+                <stop offset="1" stopColor={glass} stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id={id(`glass-${color}`)} cx="0.4" cy="0.42" r="0.7">
+                <stop offset="0" stopColor={hi} />
+                <stop offset="0.5" stopColor={glass} />
+                <stop offset="1" stopColor={shade} />
+              </radialGradient>
+            </g>
+          );
+        })}
+        <radialGradient id={id("flash")}>
+          <stop offset="0" stopColor="#fffdf2" stopOpacity="1" />
+          <stop offset="0.3" stopColor="#fff3c4" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#fff3c4" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <path d={geometry.wire} fill="none" stroke="#24364f" strokeWidth="1.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      {[...geometry.bulbs].reverse().map((bulb, index) => (
+        <g
+          key={`${bulb.x}-${bulb.y}`}
+          transform={`translate(${bulb.x} ${bulb.y}) rotate(${bulb.angle})`}
+          className="sdm-bulb"
+          style={{ "--i": index, "--o": bulb.order } as CSSProperties}
+        >
+          <g className="sdm-bulb-swing" data-x={roundCoord((bulb.x / geometry.width) * 100)}>
+            <circle className="sdm-bulb-glow sdm-loop" cx="0" cy="11" r={variant === "d" ? 21 : 17} fill={`url(#${id(`halo-${bulb.color}`)})`} />
+            <circle className="sdm-bulb-flash" cx="0" cy="11" r="15" fill={`url(#${id("flash")})`} />
+            <rect x="-2.5" y="0" width="5" height="4.8" rx="1" fill="#3a4a63" />
+            <path d="M-2.5 1.6h5M-2.5 3.2h5" stroke="#8796ad" strokeWidth="0.5" />
+            <path
+              className="sdm-bulb-body"
+              d="M0 3.8c3.4 0 4.6 3.4 4.6 6.4 0 3.4-2 6.6-4.6 6.6s-4.6-3.2-4.6-6.6c0-3 1.2-6.4 4.6-6.4Z"
+              fill={`url(#${id(`glass-${bulb.color}`)})`}
+              stroke="rgba(13,27,46,0.3)"
+              strokeWidth="0.5"
+            />
+            <ellipse className="sdm-bulb-core" cx="0.4" cy="11.2" rx="1.5" ry="2.7" fill="#fffbea" />
+            <ellipse cx="-1.7" cy="8.2" rx="0.8" ry="1.7" fill="#ffffff" opacity="0.75" />
+          </g>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function lightPools(geometry: typeof DESKTOP_STRAND, drop: number, size: string) {
+  return geometry.bulbs
+    .map((bulb) => {
+      const rgb = BULB_GLASS[bulb.color][3];
+      return `radial-gradient(${size} at ${roundCoord((bulb.x / geometry.width) * 100)}% ${roundCoord(bulb.y + drop)}px, rgb(${rgb} / 0.6), rgb(${rgb} / 0) 75%)`;
+    })
+    .join(",");
+}
+const DESKTOP_POOLS = lightPools(DESKTOP_STRAND, 16, "4.4% 36px");
+const PHONE_POOLS = lightPools(PHONE_STRAND, 22, "9% 46px");
+const TABLET_POOLS = lightPools(TABLET_STRAND, 22, "4.6% 46px");
+
+export function HeroLights() {
+  return (
+    <div aria-hidden="true" className="sdm-season-only pointer-events-none">
+      <div className="sdm-strand absolute inset-x-0 -top-1.5 z-[2] hidden lg:block">
+        <div className="aspect-[8/1] w-full">
+          <LightStrand variant="d" />
+        </div>
+        <span data-sdm-touch="strand" className="sdm-hit absolute left-[2%] right-[24%] top-0 h-14" />
+      </div>
+      <div className="sdm-strand absolute inset-x-0 top-[4.25rem] z-[2] h-16 sm:hidden">
+        <LightStrand variant="m" />
+        <span data-sdm-touch="strand" className="sdm-hit absolute left-14 right-28 top-1 h-10" />
+      </div>
+      <div className="sdm-strand absolute inset-x-0 top-[4.25rem] z-[2] hidden h-16 sm:block lg:hidden">
+        <LightStrand variant="t" />
+        <span data-sdm-touch="strand" className="sdm-hit absolute left-14 right-36 top-1 h-10" />
+      </div>
+    </div>
+  );
+}
+
+export function HeroGlow() {
+  return (
+    <div aria-hidden="true" className="sdm-season-only pointer-events-none absolute inset-0 overflow-hidden lg:rounded-[22px]">
+      <span className="sdm-wash absolute inset-x-0 top-0 h-[10.5rem] lg:inset-0 lg:h-auto" />
+      <span className="sdm-pools sdm-pools--m absolute inset-x-0 top-[4.25rem] h-24" style={{ backgroundImage: PHONE_POOLS }} />
+      <span className="sdm-pools sdm-pools--t absolute inset-x-0 top-[4.25rem] h-24" style={{ backgroundImage: TABLET_POOLS }} />
+      <span className="sdm-pools sdm-pools--d absolute inset-x-0 -top-1.5 hidden h-[60%] lg:block" style={{ backgroundImage: DESKTOP_POOLS }} />
+    </div>
+  );
+}

@@ -1,13 +1,37 @@
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
 import { Footer } from "@/components/sections/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { contact, hours, mediCalNotice, newPatient } from "@/data/site";
+import { contact, hours, mediCalNotice, newPatient, officePhotos } from "@/data/site";
 import { OfficeEmail } from "@/components/OfficeEmail";
 import { pageGraph } from "@/lib/structured-data";
+import { siteUrl } from "@/lib/site-url";
+
+const newPatientFaqs = [
+  {
+    question: "Are you accepting new dental patients from Antelope, Roseville, and Sacramento?",
+    answer:
+      "Yes. We welcome kids, adults, and seniors at 4320 Elverta Rd #3 in Antelope, serving Sacramento, Roseville, Citrus Heights, North Highlands, and Folsom.",
+  },
+  {
+    question: "Do you accept Medi-Cal or other dental insurance plans?",
+    answer: `${mediCalNotice} If you carry another dental plan, call ${contact.phoneDisplay} with your member details before your visit so our front desk can verify whether your plan is accepted.`,
+  },
+  {
+    question: "Can I visit Sacramento Dental Medicine without dental insurance?",
+    answer:
+      "Yes. Call our front desk before booking to ask what an initial exam costs and which payment options are currently available. We always provide a written estimate before treatment begins.",
+  },
+  {
+    question: "Do you offer evening appointments for working families?",
+    answer:
+      "Yes—our Antelope office stays open until 7 PM on Wednesdays and Thursdays (all hours Pacific; closed Saturday and Sunday).",
+  },
+];
 
 const title = "New Dental Patients in Antelope & Sacramento | First Visit";
 const description =
@@ -34,28 +58,54 @@ export const metadata: Metadata = {
 };
 
 export default function NewPatientsPage() {
+  const receptionPhoto = officePhotos.find((photo) => photo.src === "/images/office-reception.webp")!;
   return (
     <>
-      <JsonLd data={pageGraph("/new-patients", "New-patient guide")} />
+      <JsonLd
+        data={pageGraph("/new-patients", "New-patient guide", [
+          {
+            "@type": "FAQPage",
+            "@id": `${siteUrl}/new-patients#faq`,
+            mainEntity: newPatientFaqs.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          },
+        ])}
+      />
       <Header />
       <main id="main" className="flex-1">
         <section className="pb-16 pt-32 lg:pt-40">
-          <div className="container-x max-w-5xl">
-            <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
-              <Link href="/" className="hover:underline">Home</Link>
-              <span aria-hidden="true"> / </span>
-              <span aria-current="page">New patients</span>
-            </nav>
-            <p className="eyebrow mt-8 text-brand-deep">New dental patients</p>
-            <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
-              New Patients at Our Antelope Dental Office.
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-soft">
-              We welcome new patients of all ages at {contact.addressLine1}, {contact.addressLine2}. Here is what to bring along, how to verify your dental plan, and exactly what happens once you sit down with us.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href={contact.bookingHref} className="btn btn-primary">Book your first visit</Link>
-              <a href={contact.phoneHref} className="btn btn-outline">Call {contact.phoneDisplay}</a>
+          <div className="container-x grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14">
+            <div>
+              <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
+                <Link href="/" className="hover:underline">Home</Link>
+                <span aria-hidden="true"> / </span>
+                <span aria-current="page">New patients</span>
+              </nav>
+              <p className="eyebrow mt-8 text-brand-deep">New dental patients</p>
+              <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+                New Patients at Our Antelope Dental Office.
+              </h1>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-soft">
+                We welcome new patients of all ages at {contact.addressLine1}, {contact.addressLine2}. Here is what to bring along, how to verify your dental plan, and exactly what happens once you sit down with us.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href={contact.bookingHref} className="btn btn-primary">Book your first visit</Link>
+                <a href={contact.phoneHref} className="btn btn-outline">Call {contact.phoneDisplay}</a>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-[24px] border border-line bg-white shadow-sm">
+              <Image
+                src={receptionPhoto.src}
+                alt={receptionPhoto.alt}
+                width={receptionPhoto.width}
+                height={receptionPhoto.height}
+                priority
+                sizes="(min-width: 1024px) 440px, 90vw"
+                className="aspect-[4/3] w-full object-cover"
+              />
             </div>
           </div>
         </section>
@@ -116,6 +166,8 @@ export default function NewPatientsPage() {
               <div className="mt-5 flex flex-wrap gap-5">
                 <Link href="/schedule" className="btn-text">Schedule online</Link>
                 <Link href="/dental-emergencies" className="btn-text">Emergency dental care</Link>
+                <Link href="/technology" className="btn-text">Office technology</Link>
+                <Link href="/guides" className="btn-text">Patient guides</Link>
               </div>
             </div>
             <div>
@@ -144,6 +196,24 @@ export default function NewPatientsPage() {
               <p className="mt-4 text-sm leading-7 text-ink-soft">
                 All hours are Pacific time. Evening appointments run until 7 PM on Wednesdays and Thursdays.
               </p>
+            </div>
+          </div>
+        </section>
+        <section className="section bg-white" aria-labelledby="new-patient-faq-title">
+          <div className="container-x grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+            <div>
+              <p className="eyebrow text-brand-deep">Common questions</p>
+              <h2 id="new-patient-faq-title" className="mt-4 font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+                New-patient FAQs
+              </h2>
+            </div>
+            <div className="divide-y divide-line border-y border-line">
+              {newPatientFaqs.map((faq) => (
+                <article key={faq.question} className="py-6 first:pt-0 last:pb-0">
+                  <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
+                  <p className="mt-3 text-sm leading-7 text-ink-soft">{faq.answer}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>

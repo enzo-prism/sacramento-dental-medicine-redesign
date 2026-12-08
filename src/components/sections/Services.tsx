@@ -24,6 +24,7 @@ const serviceLinks: Record<string, { href: string; label: string }[]> = {
     { href: "/orthodontics", label: "Orthodontics" },
   ],
   "Restorative dentistry": [
+    { href: "/dental-fillings", label: "Dental fillings" },
     { href: "/dental-crowns", label: "Crowns & bridges" },
     { href: "/dental-implants", label: "Dental implants" },
     { href: "/dentures", label: "Dentures" },

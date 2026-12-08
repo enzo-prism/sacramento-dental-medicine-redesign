@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { imagery, technology } from "@/data/site";
 
@@ -18,6 +20,10 @@ export function Technology() {
               every tool in our Antelope rooms earns its place by making
               diagnosis sharper and treatment easier to sit through.
             </p>
+            <Link href="/technology" className="btn-text mt-5 inline-flex">
+              Explore our dental technology
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </ScrollReveal>
 
           <ScrollReveal variant="fade" className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl border border-line lg:block">

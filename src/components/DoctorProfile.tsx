@@ -68,7 +68,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
               {doctor.licenseRecords ? <section id="licensing" aria-label="Verified licensing records" className="mt-6 scroll-mt-28 border-t border-line pt-5">
                 <h2 className="font-display text-xl font-semibold text-ink">California licensing records</h2>
                 <ul className="mt-3 grid gap-2 text-sm leading-7 text-brand-deep">{doctor.licenseRecords.map((record) => <li key={record.identifier}><a className="underline underline-offset-4" href={record.url}>{record.name}</a></li>)}</ul>
-                <p className="mt-3 text-sm leading-7 text-ink-soft">Each Dental Board of California record above showed current-active status when verified on November 6, 2026; check the official state links for live updates. Because a permit alone doesn&apos;t confirm which options apply to a specific visit, ask our team about your planned care.</p>
+                <p className="mt-3 text-sm leading-7 text-ink-soft">Each Dental Board of California record above showed current-active status when verified on {doctor.licenseVerifiedDate ?? "November 6, 2026"}; check the official state links for live updates. Because a permit alone doesn&apos;t confirm which options apply to a specific visit, ask our team about your planned care.</p>
               </section> : null}
             </div>
           </div>
@@ -106,7 +106,15 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
               <Link className="underline" href={isNarodovich ? "/sedation-dentistry" : "/root-canal-therapy"}>{isNarodovich ? "Sedation & anxious-patient care" : "Root canal treatment"}</Link>
               <Link className="underline" href={isNarodovich ? "/preventive-care" : "/dental-crowns"}>{isNarodovich ? "Exams & cleanings" : "Dental crowns"}</Link>
               <Link className="underline" href={isNarodovich ? "/cosmetic" : "/dental-emergencies"}>{isNarodovich ? "Cosmetic dentistry" : "Emergency dental care"}</Link>
-              {isNarodovich ? <Link className="underline" href="/dental-implants">Dental implants</Link> : null}
+              {isNarodovich ? (
+                <>
+                  <Link className="underline" href="/dental-implants">Dental implants</Link>
+                  <Link className="underline" href="/gum-disease-treatment">Gum disease &amp; deep cleaning</Link>
+                </>
+              ) : (
+                <Link className="underline" href="/guides/root-canal-vs-tooth-extraction">Root canal vs. extraction guide</Link>
+              )}
+              <Link className="underline" href="/technology">Office technology</Link>
               <Link className="underline" href="/new-patients">Plan your first visit</Link>
             </nav>
           </div>

@@ -159,7 +159,7 @@ export const servicePages: ServicePage[] = [
       { label: "ADA: Sealants", url: "https://www.mouthhealthy.org/all-topics-a-z/sealants" },
       { label: "ADA: Oral cancer", url: "https://www.mouthhealthy.org/all-topics-a-z/oral-cancer" },
     ],
-    relatedSlugs: ["gum-disease-treatment", "dental-care-children", "bruxism"],
+    relatedSlugs: ["gum-disease-treatment", "dental-care-children", "dental-fillings", "bruxism"],
   },
   {
     slug: "dental-care-children",
@@ -482,6 +482,73 @@ export const servicePages: ServicePage[] = [
       { label: "ADA: Mouthguards", url: "https://www.mouthhealthy.org/all-topics-a-z/mouthguards" },
     ],
     relatedSlugs: ["dental-crowns", "preventive-care", "veneers"],
+  },
+  {
+    slug: "dental-fillings",
+    title: "Dental Fillings & Cavity Repair in Antelope & Sacramento",
+    searchTitle: "Dental Fillings Antelope & Sacramento | Tooth-Colored",
+    searchDescription:
+      "Tooth-colored dental fillings for cavities and chipped teeth in Antelope, serving Sacramento. Honest exam and written estimate: (916) 727-6453.",
+    navLabel: "Dental fillings",
+    eyebrow: "Restorative dentistry",
+    description:
+      "Natural-looking tooth-colored composite fillings for cavities, worn edges, and replacing worn-out fillings at our Antelope office.",
+    intro:
+      "Catching a cavity early usually means a straightforward, tooth-colored filling rather than a larger repair later. At our Elverta Road office in Antelope, we show you what we find on digital X-rays, match composite resin to your natural shade, and check your bite carefully so the tooth feels normal when you chew.",
+    benefits: [
+      "Tooth-colored composite resin blended to match natural enamel",
+      "Conservative decay removal that preserves healthy tooth structure",
+      "Gentle local numbing with The Wand STA when anesthesia is needed",
+      "Honest explanation of whether a filling or crown protects the tooth best",
+    ],
+    steps: [
+      {
+        title: "Confirm decay and review options",
+        body: "We examine the tooth and digital X-rays, show you the spot on screen, and review a written estimate before beginning.",
+      },
+      {
+        title: "Keep the tooth comfortable and clean",
+        body: "After thorough local numbing when needed, we gently remove decayed or weakened areas while preserving sound enamel.",
+      },
+      {
+        title: "Shape, polish, and check your bite",
+        body: "We bond and cure shade-matched composite resin in layers, then polish and fine-tune your bite so chewing feels natural.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I know if I need a filling or a dental crown?",
+        answer:
+          "Small to moderate cavities with solid surrounding tooth walls are typically repaired with a composite filling. Deeper fractures or large failing restorations may need a dental crown to protect the tooth from splitting.",
+        links: [{ href: "/dental-crowns", label: "dental crown" }],
+      },
+      {
+        question: "Do tooth-colored fillings hurt to get?",
+        answer:
+          "We numb the tooth beforehand when decay reaches sensitive layers, and offer computer-guided local anesthesia with The Wand STA plus an unhurried pace if dental visits make you nervous.",
+      },
+      {
+        question: "Can worn or leaking older fillings be evaluated and replaced?",
+        answer:
+          "Yes. During a routine exam we check existing fillings for cracked margins or decay underneath and only recommend replacing restorations that show real wear or leakage.",
+      },
+      {
+        question: "How do I check what a dental filling costs with my plan?",
+        answer:
+          "Call (916) 727-6453 before your visit so our front desk can check whether we work with your dental plan (note: we do not accept Medi-Cal). Exact costs depend on the exam and how many surfaces need repair, and we provide a written estimate first.",
+      },
+    ],
+    relatedSlugs: ["preventive-care", "dental-crowns", "root-canal-therapy", "sedation-dentistry"],
+    sources: [
+      {
+        label: "ADA MouthHealthy: Tooth-Colored Fillings",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/fillings-tooth-colored",
+      },
+      {
+        label: "ADA MouthHealthy: Cavities",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/cavities",
+      },
+    ],
   },
   {
     slug: "dental-crowns",

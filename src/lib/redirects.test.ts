@@ -12,6 +12,7 @@ import {
   type SiteRedirect,
 } from "./redirects.ts";
 import { servicePages } from "../data/service-pages.ts";
+import { patientGuides } from "../data/guides.ts";
 
 const CANONICAL_HOST = new URL(CANONICAL_ORIGIN).host;
 const rules = siteRedirects();
@@ -93,6 +94,13 @@ describe("legacy URL redirects", () => {
     for (const { slug } of servicePages) {
       assert.ok((trailingSlashRoutes as readonly string[]).includes(slug), `missing /${slug}/ redirect`);
     }
+    for (const { slug } of patientGuides) {
+      assert.ok((trailingSlashRoutes as readonly string[]).includes(`guides/${slug}`), `missing /guides/${slug}/ redirect`);
+    }
+    assert.ok((trailingSlashRoutes as readonly string[]).includes("technology"));
+    assert.ok((trailingSlashRoutes as readonly string[]).includes("guides"));
+    assert.equal(match(rules, CANONICAL_HOST, "/preroll-lp"), "/our-services");
+    assert.equal(match(rules, CANONICAL_HOST, "/services/dental-implants/"), "/dental-implants");
     for (const { source } of legacyRedirects) {
       assert.ok(slashSources.has(source), source);
       assert.ok(slashSources.has(`${source}/`), `${source}/`);

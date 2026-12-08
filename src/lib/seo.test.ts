@@ -10,7 +10,9 @@ import {
   servicePages,
   serviceSearchCopy,
 } from "../data/service-pages.ts";
-import { contact, mediCalNotice, officeHours, structuredData } from "../data/site.ts";
+import { contact, doctors, mediCalNotice, officeHours, officePhotos, structuredData } from "../data/site.ts";
+import { patientGuides } from "../data/guides.ts";
+import { serviceEnrichments } from "../data/service-enrichments.ts";
 import { wisdomTeethLanding } from "../data/wisdom-teeth-landing.ts";
 
 function faqsToJsonLd(faqs: { question: string; answer: string }[]) {
@@ -200,16 +202,50 @@ describe("search content integrity", () => {
     const stamped = [...sitemap.matchAll(/^\s+"([a-z-]+)": "(\d{4}-\d{2}-\d{2})",$/gm)]
       .map(([, slug, date]) => [slug, date]);
     assert.equal(stamped.length, servicePages.length);
-    const updated = new Set(["dental-emergencies", "sedation-dentistry", "orthodontics", "invisalign"]);
+    const updatedDec1 = new Set(["dental-emergencies", "sedation-dentistry", "orthodontics", "invisalign"]);
+    const updatedDec7 = new Set(["dental-fillings"]);
     for (const [slug, date] of stamped) {
       assert.ok(servicePageBySlug.has(slug), slug);
-      assert.equal(date, updated.has(slug) ? "2026-12-01" : "2026-11-24", slug);
+      assert.equal(
+        date,
+        updatedDec7.has(slug) ? "2026-12-07" : updatedDec1.has(slug) ? "2026-12-01" : "2026-11-24",
+        slug,
+      );
     }
     assert.doesNotMatch(sitemap, /wisdom-teeth-removal-sacramento/);
     assert.deepEqual(
       wisdomTeethLanding.relatedLinks.map((link) => link.href),
       ["/wisdom-teeth", "/tooth-extractions"],
     );
+  });
+
+  it("pairs every service page with a real Elverta Road office photo and validates patient guides", () => {
+    const photoSet = new Set(officePhotos.map((photo) => photo.src));
+    for (const page of servicePages) {
+      const src = page.officePhotoSrc ?? serviceEnrichments[page.slug]?.officePhotoSrc;
+      assert.ok(src && photoSet.has(src), `missing verified office photo for ${page.slug}`);
+    }
+    const forbidden = /\u2014|\$|\d+%|(?<!-)\bfree\b|guarantee|24\/7|24-hour|CareCredit|financing|discount|Medi-Cal/i;
+    const guideSlugs = new Set(patientGuides.map((g) => g.slug));
+    assert.equal(guideSlugs.size, patientGuides.length);
+    assert.equal(new Set(patientGuides.map((g) => g.searchTitle)).size, patientGuides.length);
+    assert.equal(new Set(patientGuides.map((g) => g.searchDescription)).size, patientGuides.length);
+    for (const guide of patientGuides) {
+      assert.ok(photoSet.has(guide.officePhotoSrc), `invalid photo on guide ${guide.slug}`);
+      assert.ok(guide.searchTitle.length <= 60, `guide title > 60: ${guide.searchTitle}`);
+      assert.ok(
+        guide.searchDescription.length >= 120 && guide.searchDescription.length <= 155,
+        `guide desc length ${guide.searchDescription.length}: ${guide.slug}`,
+      );
+      assert.doesNotMatch(`${guide.searchTitle} ${guide.searchDescription}`, forbidden, guide.slug);
+      assert.ok(guide.faqs.length >= 3, guide.slug);
+      for (const rel of guide.relatedGuides) assert.ok(guideSlugs.has(rel), rel);
+      for (const faq of guide.faqs) {
+        for (const link of faq.links ?? []) {
+          assert.ok(faq.answer.includes(link.label), `${guide.slug}: ${faq.question} missing ${link.label}`);
+        }
+      }
+    }
   });
   it("publishes a noindex Sacramento wisdom-teeth landing with FAQ copy", () => {
     assert.equal(wisdomTeethLanding.slug, "wisdom-teeth-removal-sacramento");
@@ -220,7 +256,10 @@ describe("search content integrity", () => {
 
   it("keeps practice schema truthful and consistent with scheduling hours", () => {
     assert.ok(!("aggregateRating" in structuredData));
+    const structuredSource = readFileSync(join(process.cwd(), "src/lib/structured-data.ts"), "utf8");
+    assert.match(structuredSource, /"@context":\s*_practiceContext,\s*\.\.\.practiceEntity/);
     assert.ok(structuredData.image.endsWith("/images/office-exterior.webp"));
+    assert.ok(doctors.every((doctor) => (doctor.licenseRecords?.length ?? 0) >= 1));
     assert.equal(contact.email, "office@sacramentodentalmedicine.com");
     assert.equal(contact.emailHref, "mailto:office@sacramentodentalmedicine.com");
     assert.equal(structuredData.email, contact.email);

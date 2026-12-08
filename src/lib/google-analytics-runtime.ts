@@ -32,7 +32,7 @@ export function createGoogleAnalyticsController(env: AnalyticsEnvironment) {
       lastObservedPath = pathname;
       const isLanding = acquisition === null;
       const incoming = acquisition ?? safeGoogleAnalyticsAcquisition(search, referrer);
-      const aiReferrer = isLanding ? aiReferrerFromReferrer(referrer) : "";
+      const aiReferrer = isLanding ? aiReferrerFromReferrer(referrer, search) : "";
       const page = googleAnalyticsPageParameters(pathname, previousLocation || incoming.page_referrer);
       if (!page) {
         env.setDisabled(true);

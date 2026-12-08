@@ -1,11 +1,11 @@
 {
-  "base": "http://localhost:3100",
+  "base": "http://127.0.0.1:3107",
   "pages": [
     {
       "path": "/meet-dr-sheppard",
       "status": 200,
-      "title": "Dr. Lucas L. Sheppard, DMD | Antelope Root Canal Care",
-      "descriptionLength": 152,
+      "title": "Dr. Lucas L. Sheppard, DMD | Antelope Endodontist",
+      "descriptionLength": 150,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -17,20 +17,47 @@
     {
       "path": "/new-patients",
       "status": 200,
-      "title": "New Patients in Antelope | Sacramento Dental Medicine",
-      "descriptionLength": 132,
+      "title": "New Dental Patients in Antelope & Sacramento | First Visit",
+      "descriptionLength": 144,
       "schemaTypes": [
         "Dentist",
         "WebSite",
         "WebPage",
-        "BreadcrumbList"
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/technology",
+      "status": 200,
+      "title": "Dental Technology in Antelope & Sacramento | CBCT & The Wand",
+      "descriptionLength": 142,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides",
+      "status": 200,
+      "title": "Dental Patient Guides | Antelope & Sacramento, CA",
+      "descriptionLength": 149,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "ItemList"
       ]
     },
     {
       "path": "/",
       "status": 200,
-      "title": "Antelope, CA Dentist | Sacramento Dental Medicine",
-      "descriptionLength": 140,
+      "title": "Antelope & Sacramento Dentist | Sacramento Dental Medicine",
+      "descriptionLength": 149,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -42,7 +69,7 @@
       "path": "/reviews",
       "status": 200,
       "title": "Sacramento Dental Medicine Reviews | 4.8 on Google",
-      "descriptionLength": 141,
+      "descriptionLength": 129,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -53,8 +80,8 @@
     {
       "path": "/schedule",
       "status": 200,
-      "title": "Schedule a Dentist Appointment | Sacramento Dental Medicine",
-      "descriptionLength": 93,
+      "title": "Book a Dentist in Antelope & Sacramento | Schedule Online",
+      "descriptionLength": 142,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -65,8 +92,8 @@
     {
       "path": "/meet-dr-narodovich",
       "status": 200,
-      "title": "Dr. Michael Narodovich, DMD | Sacramento Dentist",
-      "descriptionLength": 143,
+      "title": "Dr. Michael Narodovich, DMD | Antelope & Sacramento Dentist",
+      "descriptionLength": 142,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -78,8 +105,8 @@
     {
       "path": "/our-services",
       "status": 200,
-      "title": "Dental Services in Sacramento & Antelope, CA",
-      "descriptionLength": 128,
+      "title": "Dental Services in Antelope & Sacramento | All Care",
+      "descriptionLength": 144,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -92,7 +119,7 @@
     {
       "path": "/preventive-care",
       "status": 200,
-      "title": "Teeth Cleaning & Dental Exam in Antelope, CA",
+      "title": "Teeth Cleaning & Dental Exam | Antelope & Sacramento",
       "descriptionLength": 141,
       "schemaTypes": [
         "Dentist",
@@ -106,8 +133,8 @@
     {
       "path": "/dental-care-children",
       "status": 200,
-      "title": "Kids Dentist in Antelope, CA | Family Dental Care",
-      "descriptionLength": 143,
+      "title": "Kids & Family Dentist | Antelope & Sacramento, CA",
+      "descriptionLength": 141,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -120,8 +147,8 @@
     {
       "path": "/cosmetic",
       "status": 200,
-      "title": "Cosmetic Dentist in Antelope, CA | Whitening & Veneers",
-      "descriptionLength": 140,
+      "title": "Cosmetic Dentist Antelope & Sacramento | Veneers & More",
+      "descriptionLength": 141,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -134,8 +161,8 @@
     {
       "path": "/teeth-whitening",
       "status": 200,
-      "title": "Professional Teeth Whitening in Antelope, CA",
-      "descriptionLength": 147,
+      "title": "Professional Teeth Whitening | Antelope & Sacramento",
+      "descriptionLength": 142,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -149,7 +176,7 @@
       "path": "/veneers",
       "status": 200,
       "title": "Porcelain Veneers in Antelope & Sacramento | Smile Design",
-      "descriptionLength": 143,
+      "descriptionLength": 137,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -162,8 +189,22 @@
     {
       "path": "/bruxism",
       "status": 200,
-      "title": "Teeth Grinding (Bruxism) & Night Guards | Antelope, CA",
-      "descriptionLength": 135,
+      "title": "Teeth Grinding & Night Guards | Antelope & Sacramento",
+      "descriptionLength": 136,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/dental-fillings",
+      "status": 200,
+      "title": "Dental Fillings Antelope & Sacramento | Tooth-Colored",
+      "descriptionLength": 143,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -177,7 +218,7 @@
       "path": "/dental-crowns",
       "status": 200,
       "title": "Dental Crowns Sacramento & Antelope | Cracked Tooth Repair",
-      "descriptionLength": 138,
+      "descriptionLength": 129,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -190,8 +231,8 @@
     {
       "path": "/sedation-dentistry",
       "status": 200,
-      "title": "Sedation Dentistry Sacramento | Care for Anxious Patients",
-      "descriptionLength": 147,
+      "title": "Sedation Dentistry Antelope & Sacramento | Calm Care",
+      "descriptionLength": 149,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -204,8 +245,8 @@
     {
       "path": "/orthodontics",
       "status": 200,
-      "title": "Orthodontics & Clear Aligners in Sacramento, CA",
-      "descriptionLength": 136,
+      "title": "Clear Aligner Evaluation in Antelope | Orthodontics",
+      "descriptionLength": 149,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -218,8 +259,8 @@
     {
       "path": "/invisalign",
       "status": 200,
-      "title": "Invisalign in Sacramento & Antelope | Is It Right for You?",
-      "descriptionLength": 151,
+      "title": "Invisalign in Antelope | Costs, Checkups & Retainers",
+      "descriptionLength": 152,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -232,8 +273,8 @@
     {
       "path": "/tooth-extractions",
       "status": 200,
-      "title": "Tooth Extraction & Oral Surgery Evaluation | Sacramento",
-      "descriptionLength": 157,
+      "title": "Tooth Extraction Antelope & Sacramento | Oral Surgery",
+      "descriptionLength": 141,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -246,8 +287,8 @@
     {
       "path": "/dental-implants",
       "status": 200,
-      "title": "Dental Implants in Sacramento & Antelope, CA",
-      "descriptionLength": 149,
+      "title": "Dental Implants Sacramento & Antelope | 3D-Guided Care",
+      "descriptionLength": 140,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -261,7 +302,7 @@
       "path": "/dentures",
       "status": 200,
       "title": "Dentures in Antelope & Sacramento | Full & Partial",
-      "descriptionLength": 149,
+      "descriptionLength": 140,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -274,8 +315,8 @@
     {
       "path": "/gum-disease-treatment",
       "status": 200,
-      "title": "Gum Disease Treatment in Sacramento & Antelope",
-      "descriptionLength": 153,
+      "title": "Gum Disease & Deep Cleaning | Sacramento & Antelope",
+      "descriptionLength": 142,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -288,8 +329,8 @@
     {
       "path": "/dental-emergencies",
       "status": 200,
-      "title": "Emergency Dentist in Antelope, CA | Weekday & Evening Hours",
-      "descriptionLength": 142,
+      "title": "Emergency Dentist in Antelope | Open Until 7 PM Wed & Thu",
+      "descriptionLength": 133,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -302,8 +343,8 @@
     {
       "path": "/root-canal-therapy",
       "status": 200,
-      "title": "Root Canal Treatment in Antelope & Sacramento, CA",
-      "descriptionLength": 150,
+      "title": "Root Canal Specialist & Endodontist | Antelope & Sacramento",
+      "descriptionLength": 142,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -317,7 +358,7 @@
       "path": "/wisdom-teeth",
       "status": 200,
       "title": "Wisdom Teeth Removal in Antelope & Sacramento, CA",
-      "descriptionLength": 152,
+      "descriptionLength": 141,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -330,8 +371,8 @@
     {
       "path": "/platelet-rich-fibrin",
       "status": 200,
-      "title": "PRF & Grafting in Antelope & Sacramento, CA",
-      "descriptionLength": 140,
+      "title": "PRF & Bone Grafting | Antelope & Sacramento Oral Surgery",
+      "descriptionLength": 145,
       "schemaTypes": [
         "Dentist",
         "WebSite",
@@ -340,8 +381,92 @@
         "Service",
         "FAQPage"
       ]
+    },
+    {
+      "path": "/guides/dental-implant-cost-factors-sacramento",
+      "status": 200,
+      "title": "Dental Implant Cost Factors | Antelope & Sacramento",
+      "descriptionLength": 146,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/root-canal-vs-tooth-extraction",
+      "status": 200,
+      "title": "Root Canal vs. Tooth Extraction | Antelope Endodontist",
+      "descriptionLength": 143,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/deep-cleaning-vs-regular-dental-cleaning",
+      "status": 200,
+      "title": "Deep Cleaning vs. Regular Cleaning | Antelope Dentist",
+      "descriptionLength": 144,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/toothache-broken-tooth-what-to-do",
+      "status": 200,
+      "title": "Toothache or Broken Tooth Guide | Antelope Dentist",
+      "descriptionLength": 135,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/wisdom-teeth-recovery-timeline",
+      "status": 200,
+      "title": "Wisdom Teeth Recovery Timeline | Antelope Dentist",
+      "descriptionLength": 143,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/dental-anxiety-comfort-options-antelope",
+      "status": 200,
+      "title": "Dental Anxiety & Comfort Guide | Antelope Dentist",
+      "descriptionLength": 143,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
     }
   ],
-  "internalDestinations": 26,
+  "internalDestinations": 35,
   "checks": "metadata, canonical, social metadata, H1, image alts, JSON-LD, visible FAQ parity, reachability, links, fragments, robots, 404, privacy noindex, Googlebot parity"
 }

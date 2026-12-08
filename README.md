@@ -50,9 +50,12 @@ src/
 │   ├── page.tsx          # composes the sections + JSON-LD
 │   ├── favicon.ico, icon.png, apple-icon.png
 │   ├── opengraph-image.tsx, twitter-image.tsx
+│   ├── guides/            # patient dental guides index + /guides/[slug]
+│   ├── technology/        # dedicated CBCT, The Wand STA & office technology page
+│   ├── [service]/         # 20 treatment & service-directory pages
 │   ├── reviews/           # review page + route-specific social cards
 │   ├── schedule/          # dedicated appointment page + route metadata
-│   ├── sitemap.ts        # generated sitemap
+│   ├── sitemap.ts        # generated sitemap (34 indexable routes)
 │   ├── robots.ts         # generated robots.txt
 │   └── globals.css        # design system (tokens, components, motion)
 ├── components/
@@ -62,8 +65,11 @@ src/
 │   └── sections/         # page order: Hero, ReviewProof, TrustBand, Emergency,
 │                          # Intro, Services, Technology, Doctors, Reviews,
 │                          # NewPatients (+ FAQ), ScheduleCTA, Footer
-├── data/site.ts          # copy, hours, services, reviews,
-│                          # schema.org data, seo title/description
+├── data/
+│   ├── site.ts           # copy, hours, services, doctors, reviews, schema
+│   ├── service-pages.ts  # 20 treatment pages + metadata + FAQs
+│   ├── service-enrichments.ts # office photos, review excerpts, comparison tables
+│   └── guides.ts         # 6 evergreen patient dental guides + FAQs
 └── lib/
     ├── analytics.ts      # Vercel path sanitization + custom event allowlist
     ├── seasonal.ts       # season dates + pre-paint head script (tested)

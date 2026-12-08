@@ -10,6 +10,7 @@ import {
 } from "./google-analytics.ts";
 import { createGoogleAnalyticsController } from "./google-analytics-runtime.ts";
 import { servicePages } from "../data/service-pages.ts";
+import { patientGuides } from "../data/guides.ts";
 
 describe("Google Analytics measurement boundary", () => {
   it("uses only the authorized stream and production hosts", () => {
@@ -24,6 +25,11 @@ describe("Google Analytics measurement boundary", () => {
     assert.equal(sanitizeGoogleAnalyticsPath("/meet-dr-narodovich"), "/team");
     assert.equal(sanitizeGoogleAnalyticsPath("/meet-dr-sheppard?name=private"), "/team");
     assert.equal(sanitizeGoogleAnalyticsPath("/new-patients"), "/new-patients");
+    assert.equal(sanitizeGoogleAnalyticsPath("/technology/"), "/technology");
+    assert.equal(sanitizeGoogleAnalyticsPath("/guides/"), "/guides");
+    for (const guide of patientGuides) {
+      assert.equal(sanitizeGoogleAnalyticsPath(`/guides/${guide.slug}`), "/guides");
+    }
     for (const service of servicePages) {
       assert.equal(sanitizeGoogleAnalyticsPath(`/${service.slug}`), service.slug === "our-services" ? "/our-services" : "/care");
     }
@@ -41,6 +47,9 @@ describe("Google Analytics measurement boundary", () => {
   });
   it("maps approved source/medium values and drops all free-form attribution", () => {
     assert.deepEqual(safeGoogleAnalyticsAcquisition("?utm_source=FB&utm_medium=paid-social&utm_campaign=private&utm_content=private&utm_term=private&gclid=private", ""), {page_referrer:"", campaign_source:"facebook", campaign_medium:"paid_social"});
+    assert.deepEqual(safeGoogleAnalyticsAcquisition("?utm_source=chatgpt.com", ""), {page_referrer:"", campaign_source:"chatgpt.com", campaign_medium:"referral"});
+    assert.deepEqual(safeGoogleAnalyticsAcquisition("?utm_source=chatgpt.com&oppref=abc123", ""), {page_referrer:""});
+    assert.deepEqual(safeGoogleAnalyticsAcquisition("?utm_source=chatgpt.com&utm_medium=cpc&click_id=abc123", ""), {page_referrer:"", campaign_source:"chatgpt.com", campaign_medium:"cpc"});
     for (const search of ["?utm_source=patient@example.com&utm_medium=cpc", "?utm_source=google&utm_medium=private", "?utm_source=constructor&utm_medium=organic", "?utm_source=google"]) assert.deepEqual(safeGoogleAnalyticsAcquisition(search, ""), {page_referrer:""});
   });
   it("uses fixed safe titles and content groups instead of document titles", () => {
@@ -69,6 +78,9 @@ describe("Google Analytics measurement boundary", () => {
     for (const referrer of ["", "https://www.google.com/", "javascript:alert(1)", "https://user:pass@chatgpt.com/", "https://chatgpt.com.evil.com/"]) {
       assert.equal(aiReferrerFromReferrer(referrer), "");
     }
+    assert.equal(aiReferrerFromReferrer("", "?utm_source=chatgpt.com"), "chatgpt.com");
+    assert.equal(aiReferrerFromReferrer("", "?utm_source=chatgpt.com&oppref=123"), "");
+    assert.equal(aiReferrerFromReferrer("", "?utm_source=chatgpt.com&utm_medium=cpc"), "");
   });
 });
 

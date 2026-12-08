@@ -13,18 +13,28 @@ const PUBLIC_PAGES: Record<string, { path: string; title: string; group: string 
   "/reviews": { path: "/reviews", title: "Reviews", group: "Reviews" },
   "/our-services": { path: "/our-services", title: "Care overview", group: "Care overview" },
   "/new-patients": { path: "/new-patients", title: "Visit information", group: "Visit information" },
+  "/technology": { path: "/technology", title: "Dental technology", group: "Technology" },
+  "/guides": { path: "/guides", title: "Patient guides", group: "Patient guides" },
   "/meet-dr-narodovich": { path: "/team", title: "Team", group: "Team" },
   "/meet-dr-sheppard": { path: "/team", title: "Team", group: "Team" },
   "/schedule": { path: "/conversion", title: "Contact page", group: "Contact page" },
   "/wisdom-teeth-removal-sacramento": { path: "/campaign", title: "Campaign landing", group: "Campaign landing" },
 };
 const TREATMENT_PATHS = new Set([
-  "/dental-crowns", "/sedation-dentistry", "/orthodontics", "/invisalign",
+  "/dental-crowns", "/dental-fillings", "/sedation-dentistry", "/orthodontics", "/invisalign",
   "/tooth-extractions", "/dental-implants", "/gum-disease-treatment",
   "/dental-emergencies", "/root-canal-therapy",
   "/wisdom-teeth", "/platelet-rich-fibrin",
   "/preventive-care", "/dental-care-children", "/cosmetic", "/teeth-whitening",
   "/veneers", "/bruxism", "/dentures",
+]);
+const GUIDE_PATHS = new Set([
+  "/guides/dental-implant-cost-factors-sacramento",
+  "/guides/root-canal-vs-tooth-extraction",
+  "/guides/deep-cleaning-vs-regular-dental-cleaning",
+  "/guides/toothache-broken-tooth-what-to-do",
+  "/guides/wisdom-teeth-recovery-timeline",
+  "/guides/dental-anxiety-comfort-options-antelope",
 ]);
 
 function normalizedPathname(value: string) {
@@ -42,6 +52,9 @@ export function googleAnalyticsPage(pathname: string) {
   if (!path) return null;
   if (TREATMENT_PATHS.has(path)) {
     return { path: "/care", title: "Care information", group: "Care information" };
+  }
+  if (GUIDE_PATHS.has(path)) {
+    return { path: "/guides", title: "Patient guides", group: "Patient guides" };
   }
   return Object.hasOwn(PUBLIC_PAGES, path) ? PUBLIC_PAGES[path] : null;
 }
@@ -105,24 +118,44 @@ const AI_REFERRER_HOSTS = new Map([
   ["www.you.com", "you.com"],
 ]);
 
+const PAID_CLICK_PARAMS = ["gclid", "fbclid", "ttclid", "msclkid", "oppref", "click_id"] as const;
+
+function hasPaidClickMarker(params: URLSearchParams) {
+  return PAID_CLICK_PARAMS.some((key) => Boolean(params.get(key)?.trim()));
+}
+
 /**
- * Fixed `ai_referrer` label from `document.referrer`'s host, or "".
+ * Narrow organic AI fallback for OpenAI's documented `utm_source=chatgpt.com`
+ * link tag when `document.referrer` is stripped. Paid markers always take priority.
+ */
+function isUnpaidChatGptSourceOnly(params: URLSearchParams) {
+  const source = params.get("utm_source")?.trim().toLowerCase() ?? "";
+  const medium = params.get("utm_medium")?.trim().toLowerCase() ?? "";
+  return source === "chatgpt.com" && !medium && !hasPaidClickMarker(params);
+}
+
+/**
+ * Fixed `ai_referrer` label from `document.referrer`'s host (or OpenAI's
+ * documented unpaid `utm_source=chatgpt.com` fallback), or "".
  * Paths, queries, credentials, and unknown hosts are dropped.
  */
-export function aiReferrerFromReferrer(referrer: string) {
+export function aiReferrerFromReferrer(referrer: string, search = "") {
   try {
     const url = new URL(referrer);
     if (
-      !["http:", "https:"].includes(url.protocol) ||
-      url.username ||
-      url.password
+      ["http:", "https:"].includes(url.protocol) &&
+      !url.username &&
+      !url.password
     ) {
-      return "";
+      const hostLabel = AI_REFERRER_HOSTS.get(url.hostname.toLowerCase());
+      if (hostLabel) return hostLabel;
     }
-    return AI_REFERRER_HOSTS.get(url.hostname.toLowerCase()) ?? "";
-  } catch {
-    return "";
+  } catch { /* Empty or malformed referrer: check documented source-only tag below. */ }
+  if (search) {
+    const params = new URLSearchParams(search);
+    if (isUnpaidChatGptSourceOnly(params)) return "chatgpt.com";
   }
+  return "";
 }
 
 export function safeGoogleAnalyticsAcquisition(search: string, referrer: string) {
@@ -131,6 +164,7 @@ export function safeGoogleAnalyticsAcquisition(search: string, referrer: string)
   const mediumKey = params.get("utm_medium")?.trim().toLowerCase() ?? "";
   const source = Object.hasOwn(SOURCE_LABELS, sourceKey) ? SOURCE_LABELS[sourceKey] : "";
   const medium = Object.hasOwn(MEDIUM_LABELS, mediumKey) ? MEDIUM_LABELS[mediumKey] : "";
+  const unpaidChatGptFallback = isUnpaidChatGptSourceOnly(params);
   let pageReferrer = "";
   let otherReferral = false;
   try {
@@ -144,8 +178,13 @@ export function safeGoogleAnalyticsAcquisition(search: string, referrer: string)
   } catch { /* Empty or malformed referrer: do not manufacture a source. */ }
   return {
     page_referrer: pageReferrer,
-    ...(source && medium ? { campaign_source: source, campaign_medium: medium } :
-      otherReferral ? { campaign_source: "other-referral", campaign_medium: "referral" } : {}),
+    ...(source && medium
+      ? { campaign_source: source, campaign_medium: medium }
+      : unpaidChatGptFallback && !pageReferrer
+        ? { campaign_source: "chatgpt.com", campaign_medium: "referral" }
+        : otherReferral
+          ? { campaign_source: "other-referral", campaign_medium: "referral" }
+          : {}),
   };
 }
 

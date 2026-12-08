@@ -7,7 +7,8 @@ import { ArrowRight, Check, Phone } from "lucide-react";
 import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
 import { Footer } from "@/components/sections/Footer";
-import { contact, hours, officePhotos } from "@/data/site";
+import { contact, googleReviewExcerpts, hours, officePhotos, socialProof } from "@/data/site";
+import { serviceEnrichments } from "@/data/service-enrichments";
 import { FaqAnswer } from "@/components/FaqAnswer";
 import { OfficeEmail } from "@/components/OfficeEmail";
 import {
@@ -66,7 +67,22 @@ export default async function ServiceRoute({ params }: Props) {
   if (!service) notFound();
 
   const isEmergency = slug === "dental-emergencies";
-  const officePhoto = officePhotos.find((photo) => photo.src === service.officePhotoSrc);
+  const enrichment = serviceEnrichments[service.slug];
+  const photoSrc = service.officePhotoSrc ?? enrichment?.officePhotoSrc;
+  const officePhoto = officePhotos.find((photo) => photo.src === photoSrc);
+  const reviewQuote = enrichment
+    ? googleReviewExcerpts.find((item) => item.theme === enrichment.reviewTheme)
+    : undefined;
+  const showSheppard = [
+    "root-canal-therapy",
+    "dental-emergencies",
+    "our-services",
+    "tooth-extractions",
+    "dental-crowns",
+    "dental-fillings",
+    "dental-implants",
+    "preventive-care",
+  ].includes(service.slug);
   const related = service.relatedSlugs
     .map((relatedSlug) => servicePageBySlug.get(relatedSlug))
     .filter((item): item is ServicePage => Boolean(item));
@@ -234,6 +250,43 @@ export default async function ServiceRoute({ params }: Props) {
           </div>
         </section>
 
+        {enrichment?.comparison ? (
+          <section className="section bg-wash" aria-labelledby="comparison-title">
+            <div className="container-x">
+              <p className="eyebrow text-brand-deep">Compare options</p>
+              <h2
+                id="comparison-title"
+                className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl"
+              >
+                {enrichment.comparison.heading}
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">
+                {enrichment.comparison.intro}
+              </p>
+              <div className="mt-8 overflow-x-auto rounded-[20px] border border-line bg-white">
+                <table className="w-full min-w-[560px] text-left text-sm">
+                  <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                    <tr>
+                      {enrichment.comparison.columns.map((col) => (
+                        <th key={col} className="px-5 py-4">{col}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {enrichment.comparison.rows.map(([col1, col2, col3]) => (
+                      <tr key={col1}>
+                        <td className="px-5 py-4 font-semibold text-ink">{col1}</td>
+                        <td className="px-5 py-4 text-ink-soft">{col2}</td>
+                        <td className="px-5 py-4 text-ink-soft">{col3}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         <section className="section bg-canvas" aria-labelledby="faq-title">
           <div className="container-x grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
             <div>
@@ -241,6 +294,28 @@ export default async function ServiceRoute({ params }: Props) {
               <h2 id="faq-title" className="mt-4 font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
                 {service.navLabel} FAQs
               </h2>
+              {enrichment?.guideLink ? (
+                <p className="mt-5 text-sm leading-7 text-ink-soft">
+                  Want a deeper walkthrough?{" "}
+                  <Link href={enrichment.guideLink.href} className="font-semibold text-brand-deep underline underline-offset-4">
+                    {enrichment.guideLink.label}
+                  </Link>
+                  .
+                </p>
+              ) : null}
+              {reviewQuote ? (
+                <figure className="mt-6 rounded-2xl border border-line bg-white p-5">
+                  <blockquote className="text-sm leading-6 text-ink">
+                    &ldquo;{reviewQuote.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-3 text-xs text-ink-faint">
+                    — {reviewQuote.name} (Google review · {socialProof.rating}★ across {socialProof.totalReviews} reviews as of {socialProof.checkedDate}) ·{" "}
+                    <Link href="/reviews" className="font-semibold text-brand-deep underline underline-offset-4">
+                      Read patient reviews
+                    </Link>
+                  </figcaption>
+                </figure>
+              ) : null}
             </div>
             <div className="divide-y divide-line border-y border-line">
               {service.faqs.map((faq, index) => (
@@ -265,9 +340,10 @@ export default async function ServiceRoute({ params }: Props) {
               <p className="mt-4 text-sm leading-7 text-ink-soft">Get to know Dr. Michael Narodovich and our in-house endodontist Dr. Lucas L. Sheppard before you arrive. Every treatment plan starts with an exam and a straightforward walkthrough of your options.</p>
               <div className="mt-5 flex flex-wrap gap-5">
                 <Link href="/meet-dr-narodovich" className="btn-text">Meet Dr. Narodovich</Link>
-                {(service.slug === "root-canal-therapy" || service.slug === "dental-emergencies" || service.slug === "our-services") ? (
+                {showSheppard ? (
                   <Link href="/meet-dr-sheppard" className="btn-text">Meet Dr. Sheppard</Link>
                 ) : null}
+                <Link href="/technology" className="btn-text">Office technology</Link>
               </div>
               {service.sources?.length ? <p className="mt-5 text-sm leading-7 text-ink-soft">Clinical background: {service.sources.map((source, index) => <span key={source.url}>{index > 0 ? "; " : ""}<a className="underline underline-offset-4" href={source.url}>{source.label}</a></span>)}. General patient education; your personal plan always follows an exam.</p> : null}
             </div>

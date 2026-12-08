@@ -128,11 +128,27 @@ export const officePhotos: OfficePhoto[] = [
 // Primary navigation ---------------------------------------------------------
 export const navItems = [
   { label: "Care", href: "/our-services" },
-  { label: "Technology", href: "/#technology" },
+  { label: "Technology", href: "/technology" },
   { label: "Doctors", href: "/#doctors" },
+  { label: "Guides", href: "/guides" },
   { label: "Reviews", href: "/reviews" },
   { label: "Schedule", href: "/schedule" },
 ];
+
+export const featuredServiceNav = [
+  { label: "Dental implants", href: "/dental-implants" },
+  { label: "Root canal specialist", href: "/root-canal-therapy" },
+  { label: "Emergency dentist", href: "/dental-emergencies" },
+  { label: "Invisalign aligners", href: "/invisalign" },
+  { label: "Comfort & sedation", href: "/sedation-dentistry" },
+  { label: "Wisdom teeth removal", href: "/wisdom-teeth" },
+  { label: "Gum disease & deep cleaning", href: "/gum-disease-treatment" },
+  { label: "Crowns & bridges", href: "/dental-crowns" },
+  { label: "Exams & cleanings", href: "/preventive-care" },
+  { label: "Dental fillings", href: "/dental-fillings" },
+  { label: "Kids & family dentistry", href: "/dental-care-children" },
+  { label: "All dental services", href: "/our-services" },
+] as const;
 
 // Emergency pathway (high-intent, time-sensitive) ----------------------------
 export const emergency = {
@@ -225,11 +241,11 @@ export const services: Service[] = [
     index: "03",
     title: "Restorative dentistry",
     blurb:
-      "Crowns, bridges, implants, dentures, and in-house root canal care built to restore real chewing strength and look completely natural.",
+      "Tooth-colored fillings, crowns, bridges, implants, dentures, and in-house root canal care built to restore real chewing strength and look completely natural.",
     details: [
+      "Tooth-colored fillings",
       "Crowns & bridges",
-      "Dental implants",
-      "Full & partial dentures",
+      "Dental implants & dentures",
       "Specialist root canal therapy",
     ],
     icon: SmilePlus,
@@ -301,6 +317,7 @@ export type Doctor = {
   href: string;
   bio: string[];
   education?: string[];
+  licenseVerifiedDate?: string;
   licenseRecords?: { name: string; identifier: string; category: string; url: string }[];
 };
 
@@ -314,6 +331,7 @@ export const doctors: Doctor[] = [
       "Most patients know him simply as Dr. Mike. People ask for him by name—especially when it's been years since their last cleaning—because he pairs a calm, careful hand with straight answers and zero lectures.",
     highlights: "Known as Dr. Mike · Anxious-patient friendly",
     href: "/meet-dr-narodovich",
+    licenseVerifiedDate: "November 6, 2026",
     licenseRecords: [
     {
         "name": "California dentist license #57101",
@@ -350,9 +368,19 @@ export const doctors: Doctor[] = [
       "An endodontic specialist and U.S. Air Force veteran, Dr. Sheppard focuses on saving compromised teeth and handling complex root canal cases. His thorough diagnosis and step-by-step explanations take the fear out of root canal care.",
     highlights: "Endodontic specialist · U.S. Air Force veteran",
     href: "/meet-dr-sheppard",
+    licenseVerifiedDate: "December 7, 2026",
+    licenseRecords: [
+      {
+        name: "California dentist license #106930",
+        identifier: "106930",
+        category: "Professional license",
+        url: "https://search.dca.ca.gov/profile/440/4401/106930/DDS",
+      },
+    ],
     bio: [
       "Dr. Lucas L. Sheppard is our in-house endodontic specialist and a U.S. Air Force veteran. While many neighborhood offices automatically send complex toothaches across town to an unfamiliar clinic, having Dr. Sheppard right here in Antelope means you can stay with a team that already knows you.",
-      "Dr. Sheppard focuses on diagnosing the true source of deep tooth pain, treating infections inside the root canals, and preserving natural teeth whenever they can be predictably saved. After examining your tooth and reviewing imaging, he walks you through what's happening, whether saving the tooth makes sense, and how we'll coordinate any follow-up filling or crown.",
+      "Dr. Sheppard focuses on diagnosing the true source of deep tooth pain, treating infections inside the root canals, and preserving natural teeth whenever they can be predictably saved. After examining your tooth and reviewing imaging—including CBCT 3D scans when a root's anatomy needs a closer look—he walks you through what's happening, whether saving the tooth makes sense, and how we'll coordinate any follow-up filling or protective crown.",
+      "Because Dr. Sheppard works directly alongside Dr. Narodovich in the same Elverta Road office, your diagnostic images, treatment notes, and final restoration stay under one roof instead of bouncing between multiple clinics.",
     ],
   },
 ];

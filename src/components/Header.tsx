@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CalendarDays, ChevronRight, Menu, Phone, X } from "lucide-react";
-import { contact, imagery, navItems } from "@/data/site";
+import { ArrowRight, CalendarDays, ChevronDown, ChevronRight, Menu, Phone, X } from "lucide-react";
+import { contact, featuredServiceNav, imagery, navItems } from "@/data/site";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -20,11 +20,13 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [careOpen, setCareOpen] = useState(false);
   const [activeSectionHref, setActiveSectionHref] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const topBarRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const careMenuRef = useRef<HTMLDivElement>(null);
 
   const closeAndRefocus = () => {
     setMenuOpen(false);
@@ -65,8 +67,27 @@ export function Header() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    if (!careOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setCareOpen(false);
+    };
+    const onPointerDown = (event: MouseEvent) => {
+      if (careMenuRef.current && !careMenuRef.current.contains(event.target as Node)) {
+        setCareOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [careOpen]);
+
   function isActive(href: string) {
     if (href.startsWith("/#")) return pathname === "/" && href === activeSectionHref;
+    if (href === "/guides") return pathname === "/guides" || pathname.startsWith("/guides/");
     return href === pathname;
   }
 
@@ -202,6 +223,66 @@ export function Header() {
         <nav className="hidden items-center gap-1 text-sm font-medium text-ink-soft lg:flex">
           {navItems.map((item) => {
             const active = isActive(item.href);
+            if (item.href === "/our-services") {
+              return (
+                <div
+                  key={item.href}
+                  ref={careMenuRef}
+                  className="relative flex items-center"
+                  onMouseEnter={() => setCareOpen(true)}
+                  onMouseLeave={() => setCareOpen(false)}
+                >
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`rounded-l-lg py-2 pl-3 pr-1.5 transition hover:bg-wash hover:text-ink ${
+                      active ? "bg-wash text-ink" : ""
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setCareOpen((open) => !open)}
+                    aria-label="Browse dental services"
+                    aria-expanded={careOpen}
+                    aria-controls="desktop-care-menu"
+                    className={`rounded-r-lg py-2 pl-1 pr-2 transition hover:bg-wash hover:text-ink ${
+                      careOpen ? "bg-wash text-ink" : ""
+                    }`}
+                  >
+                    <ChevronDown
+                      className={`size-3.5 transition-transform ${careOpen ? "rotate-180" : ""}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <div
+                    id="desktop-care-menu"
+                    className={`absolute left-0 top-full z-40 w-[30rem] pt-2 transition ${
+                      careOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+                    }`}
+                  >
+                    <div className="rounded-2xl border border-line bg-white p-3 shadow-[0_24px_60px_-30px_rgba(13,27,46,0.45)]">
+                      <ul className="grid grid-cols-2 gap-1">
+                        {featuredServiceNav.map((service) => (
+                          <li key={service.href}>
+                            <Link
+                              href={service.href}
+                              onClick={() => setCareOpen(false)}
+                              className={`block rounded-xl px-3 py-2 text-sm transition hover:bg-wash hover:text-ink ${
+                                pathname === service.href ? "bg-wash font-semibold text-ink" : "text-ink-soft"
+                              }`}
+                            >
+                              {service.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              );
+            }
             return (
               <Link
                 key={item.href}

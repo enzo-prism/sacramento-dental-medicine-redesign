@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { patientGuides } from "@/data/guides";
 import { servicePages } from "@/data/service-pages";
 import { siteUrl } from "@/lib/site-url";
 
@@ -9,6 +10,7 @@ const serviceLastModified: Record<string, string> = {
   "dental-emergencies": "2026-12-01",
   "gum-disease-treatment": "2026-11-24",
   "invisalign": "2026-12-01",
+  "dental-fillings": "2026-12-07",
   "dental-crowns": "2026-11-24",
   "sedation-dentistry": "2026-12-01",
   "our-services": "2026-11-24",
@@ -27,11 +29,13 @@ const serviceLastModified: Record<string, string> = {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const coreRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/meet-dr-sheppard`, lastModified: new Date("2026-11-24"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${siteUrl}/new-patients`, lastModified: new Date("2026-11-24"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/meet-dr-sheppard`, lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/new-patients`, lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/technology`, lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/guides`, lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.8 },
     {
       url: siteUrl,
-      lastModified: new Date("2026-11-24"),
+      lastModified: new Date("2026-12-07"),
       changeFrequency: "monthly",
       priority: 1,
     },
@@ -62,5 +66,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...coreRoutes, ...serviceRoutes];
+  const guideRoutes: MetadataRoute.Sitemap = patientGuides.map(({ slug, updatedDate }) => ({
+    url: `${siteUrl}/guides/${slug}`,
+    lastModified: new Date(updatedDate),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...coreRoutes, ...serviceRoutes, ...guideRoutes];
 }

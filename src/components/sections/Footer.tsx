@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Mail, MapPin, Phone } from "lucide-react";
-import { contact, hours, imagery, navItems } from "@/data/site";
+import { contact, featuredServiceNav, hours, imagery, navItems } from "@/data/site";
 import { OfficeEmail } from "@/components/OfficeEmail";
 import { FooterGreeting } from "@/components/Seasonal";
 
@@ -10,7 +10,7 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-night pb-24 text-white lg:pb-0">
       <div className="container-x relative py-16 md:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.1fr_0.85fr_1fr_0.9fr_1fr]">
           <div>
             <Link
               href="/"
@@ -45,12 +45,35 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
               Explore
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {[...navItems, { label: "New patients", href: "/new-patients" }, { label: "Emergency dentist", href: "/dental-emergencies" }].map((item) => (
+            <ul className="mt-4 space-y-2 text-sm">
+              {[
+                ...navItems,
+                { label: "New patients", href: "/new-patients" },
+                { label: "Dr. Narodovich", href: "/meet-dr-narodovich" },
+                { label: "Dr. Sheppard", href: "/meet-dr-sheppard" },
+              ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-block py-2 text-white/70 transition hover:text-white"
+                    className="inline-block py-1.5 text-white/70 transition hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
+              Services
+            </p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {featuredServiceNav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-block py-1.5 text-white/70 transition hover:text-white"
                   >
                     {item.label}
                   </Link>

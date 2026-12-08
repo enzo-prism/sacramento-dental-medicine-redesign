@@ -5,12 +5,15 @@ import { siteUrl } from "@/lib/site-url";
 export const practiceId = structuredData["@id"];
 const websiteId = `${siteUrl}/#website`;
 
+const { "@context": _practiceContext, ...practiceEntity } = structuredData;
+void _practiceContext;
+
 // Every route refers to one practice. Its image is the actual office exterior.
 export const practiceGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      ...structuredData,
+      ...practiceEntity,
       // Ties the practice to every reviewed treatment page's Service entity.
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -60,10 +63,12 @@ export function pageGraph(
 ) {
   const url = path === "/" ? siteUrl : `${siteUrl}${path}`;
   const isService = entities.some((entity) => "@type" in entity && entity["@type"] === "Service");
+  const isGuideDetail = path.startsWith("/guides/");
   const crumbs = [
     { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
     ...(isService ? [{ "@type": "ListItem", position: 2, name: "Dental services", item: `${siteUrl}/our-services` }] : []),
-    ...(path !== "/" ? [{ "@type": "ListItem", position: isService ? 3 : 2, name, item: url }] : []),
+    ...(isGuideDetail ? [{ "@type": "ListItem", position: 2, name: "Patient guides", item: `${siteUrl}/guides` }] : []),
+    ...(path !== "/" ? [{ "@type": "ListItem", position: isService || isGuideDetail ? 3 : 2, name, item: url }] : []),
   ];
   return {
     "@context": "https://schema.org",

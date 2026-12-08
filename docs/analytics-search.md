@@ -62,10 +62,12 @@ loaded tag as well as skipping manual views.
 | Reviews | `/reviews` | Reviews |
 | Services directory | `/our-services` | Care overview |
 | New patients | `/new-patients` | Visit information |
+| Dental technology | `/technology` | Technology |
+| Patient guides (index & articles) | `/guides` | Patient guides |
 | Doctor biography | `/team` | Team |
 | Scheduling | `/conversion` | Contact page |
 | Wisdom-teeth paid landing | `/campaign` | Campaign landing |
-| Reviewed treatment pages | `/care` | Care information |
+| Reviewed treatment pages (including `/dental-fillings`) | `/care` | Care information |
 
 `/conversion` is a legacy aggregate path, **not a completed lead or key event**.
 Privacy, unknown routes and nonproduction hosts are excluded. No form values,
@@ -122,10 +124,15 @@ Raw campaign names, campaign IDs, terms and content stay suppressed. See
 The landing `page_view` also sets a fixed `ai_referrer` event parameter when
 `document.referrer`'s host is one of `chatgpt.com` (including `chat.openai.com`),
 `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com`, `claude.ai`, or
-`you.com`. The value is the canonical host label only. It is not set on tag-wide
-`set` calls or later route-change hits. Creating a GA4 custom channel group
-named **AI referrals** that matches those sources is an account-side step; the
-website cannot create it.
+`you.com`. As of December 7, 2026, when `document.referrer` is empty and a
+landing carries OpenAI's documented unpaid `utm_source=chatgpt.com` tag with no
+`utm_medium` and no paid click-ID markers (`gclid`, `fbclid`, `ttclid`,
+`msclkid`, `oppref`, `click_id`), acquisition falls back to `chatgpt.com /
+referral` and sets `ai_referrer = "chatgpt.com"` on the landing `page_view`
+(paid tags retain priority). The value is the canonical host label only. It is
+not set on tag-wide `set` calls or later route-change hits. Creating a GA4
+custom channel group named **AI referrals** that matches those sources is an
+account-side step; the website cannot create it.
 
 
 Click-ID-only paid visits cannot reliably be distinguished from organic visits;

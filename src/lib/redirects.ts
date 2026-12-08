@@ -29,6 +29,7 @@ export const trailingSlashRoutes = [
   "platelet-rich-fibrin",
   "our-services",
   "dental-crowns",
+  "dental-fillings",
   "sedation-dentistry",
   "orthodontics",
   "invisalign",
@@ -43,6 +44,14 @@ export const trailingSlashRoutes = [
   "veneers",
   "bruxism",
   "dentures",
+  "technology",
+  "guides",
+  "guides/dental-implant-cost-factors-sacramento",
+  "guides/root-canal-vs-tooth-extraction",
+  "guides/deep-cleaning-vs-regular-dental-cleaning",
+  "guides/toothache-broken-tooth-what-to-do",
+  "guides/wisdom-teeth-recovery-timeline",
+  "guides/dental-anxiety-comfort-options-antelope",
 ] as const;
 
 /**
@@ -54,15 +63,23 @@ export const canonicalSlashPaths = ["/privacy-practices/"] as const;
 /** Old site paths. Each also redirects with a trailing slash. */
 export const legacyRedirects = [
   { source: "/home", destination: "/" },
+  { source: "/services", destination: "/our-services" },
   { source: "/services/crowns-bridges", destination: "/dental-crowns" },
+  { source: "/services/dental-implants", destination: "/dental-implants" },
+  { source: "/services/dental-fillings", destination: "/dental-fillings" },
+  { source: "/services/root-canal-therapy", destination: "/root-canal-therapy" },
+  { source: "/services/dental-emergencies", destination: "/dental-emergencies" },
+  { source: "/services/sedation-dentistry", destination: "/sedation-dentistry" },
+  { source: "/services/wisdom-teeth", destination: "/wisdom-teeth" },
+  { source: "/services/invisalign", destination: "/invisalign" },
   { source: "/about-us", destination: "/#doctors" },
   { source: "/appointments", destination: "/schedule" },
   { source: "/contact-us", destination: "/schedule" },
   { source: "/deep-cleanings", destination: "/gum-disease-treatment" },
-  { source: "/dental-blog", destination: servicesDestination },
-  { source: "/dental-blog/archive-202508", destination: servicesDestination },
-  { source: "/dental-blog/archive-202606", destination: servicesDestination },
-  { source: "/dental-blog/archive-202607", destination: servicesDestination },
+  { source: "/dental-blog", destination: "/guides" },
+  { source: "/dental-blog/archive-202508", destination: "/guides" },
+  { source: "/dental-blog/archive-202606", destination: "/guides" },
+  { source: "/dental-blog/archive-202607", destination: "/guides" },
   {
     source: "/dental-blog/category/sedation-dentistry",
     destination: "/sedation-dentistry",
@@ -94,7 +111,7 @@ export const legacyRedirects = [
   { source: "/grafting", destination: "/platelet-rich-fibrin" },
   { source: "/restorations", destination: "/dental-crowns" },
   { source: "/sedation-dentistry-guide", destination: "/sedation-dentistry" },
-  { source: "/technology", destination: "/#technology" },
+  { source: "/preroll-lp", destination: servicesDestination },
 ] as const;
 
 /** Redirects on the canonical host. Every destination is a final URL. */

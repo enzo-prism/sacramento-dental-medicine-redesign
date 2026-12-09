@@ -73,7 +73,28 @@ export default function SchedulePage() {
               with a person.
             </p>
 
-            <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+            <div className="mt-7 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-4">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#d5e1f4]">Routine &amp; new patients</p>
+                <p className="mt-1.5 text-sm leading-6 text-white/80">
+                  Pick a new-patient exam or checkup below—evening slots run until 7 PM Wed &amp; Thu.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-4">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#d5e1f4]">Crowns, implants &amp; aligners</p>
+                <p className="mt-1.5 text-sm leading-6 text-white/80">
+                  Start with an exam or consultation so we can review imaging and write an itemized estimate.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-ember/40 bg-ember/10 p-4">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-white">Toothache or sedation check</p>
+                <p className="mt-1.5 text-sm leading-6 text-white/80">
+                  Call <a href={contact.phoneHref} className="font-semibold text-white underline underline-offset-4">{contact.phoneDisplay}</a> first for same-day urgent openings or Antelope sedation questions.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
               <div className="scheduler-card min-w-0 overflow-hidden">
                 <div className="flex justify-end border-b border-line px-4">
                   <a href={JARVIS_SCHEDULE_EMBED_SRC} rel="noreferrer" className="btn-text min-h-11">

@@ -63,12 +63,24 @@ export function pageGraph(
 ) {
   const url = path === "/" ? siteUrl : `${siteUrl}${path}`;
   const isService = entities.some((entity) => "@type" in entity && entity["@type"] === "Service");
-  const isGuideDetail = path.startsWith("/guides/");
+  const parentHub =
+    path.startsWith("/guides/")
+      ? { name: "Patient guides", item: `${siteUrl}/guides` }
+      : path.startsWith("/tools/")
+        ? { name: "Interactive tools", item: `${siteUrl}/tools` }
+        : path.startsWith("/post-op/")
+          ? { name: "Post-op recovery", item: `${siteUrl}/post-op` }
+          : path.startsWith("/symptoms/")
+            ? { name: "Dental symptoms", item: `${siteUrl}/symptoms` }
+            : path.startsWith("/areas-we-serve/")
+              ? { name: "Areas we serve", item: `${siteUrl}/areas-we-serve` }
+              : isService
+                ? { name: "Dental services", item: `${siteUrl}/our-services` }
+                : null;
   const crumbs = [
     { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-    ...(isService ? [{ "@type": "ListItem", position: 2, name: "Dental services", item: `${siteUrl}/our-services` }] : []),
-    ...(isGuideDetail ? [{ "@type": "ListItem", position: 2, name: "Patient guides", item: `${siteUrl}/guides` }] : []),
-    ...(path !== "/" ? [{ "@type": "ListItem", position: isService || isGuideDetail ? 3 : 2, name, item: url }] : []),
+    ...(parentHub ? [{ "@type": "ListItem", position: 2, name: parentHub.name, item: parentHub.item }] : []),
+    ...(path !== "/" ? [{ "@type": "ListItem", position: parentHub ? 3 : 2, name, item: url }] : []),
   ];
   return {
     "@context": "https://schema.org",

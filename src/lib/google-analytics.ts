@@ -15,13 +15,20 @@ const PUBLIC_PAGES: Record<string, { path: string; title: string; group: string 
   "/new-patients": { path: "/new-patients", title: "Visit information", group: "Visit information" },
   "/technology": { path: "/technology", title: "Dental technology", group: "Technology" },
   "/guides": { path: "/guides", title: "Patient guides", group: "Patient guides" },
+  "/tools": { path: "/tools", title: "Interactive tools", group: "Interactive tools" },
+  "/post-op": { path: "/post-op", title: "Recovery guides", group: "Recovery guides" },
+  "/symptoms": { path: "/symptoms", title: "Symptom guides", group: "Symptom guides" },
+  "/areas-we-serve": { path: "/areas-we-serve", title: "Areas served", group: "Areas served" },
+  "/facts": { path: "/facts", title: "Practice facts", group: "Practice facts" },
   "/meet-dr-narodovich": { path: "/team", title: "Team", group: "Team" },
   "/meet-dr-sheppard": { path: "/team", title: "Team", group: "Team" },
   "/schedule": { path: "/conversion", title: "Contact page", group: "Contact page" },
   "/wisdom-teeth-removal-sacramento": { path: "/campaign", title: "Campaign landing", group: "Campaign landing" },
 };
 const TREATMENT_PATHS = new Set([
-  "/dental-crowns", "/dental-fillings", "/sedation-dentistry", "/orthodontics", "/invisalign",
+  "/dental-crowns", "/dental-fillings", "/dental-bridges", "/dental-bonding",
+  "/evening-dentist-antelope", "/emergency-root-canal",
+  "/sedation-dentistry", "/orthodontics", "/invisalign",
   "/tooth-extractions", "/dental-implants", "/gum-disease-treatment",
   "/dental-emergencies", "/root-canal-therapy",
   "/wisdom-teeth", "/platelet-rich-fibrin",
@@ -35,6 +42,44 @@ const GUIDE_PATHS = new Set([
   "/guides/toothache-broken-tooth-what-to-do",
   "/guides/wisdom-teeth-recovery-timeline",
   "/guides/dental-anxiety-comfort-options-antelope",
+  "/guides/invisalign-vs-braces-for-adults",
+  "/guides/how-to-use-dental-benefits-before-year-end",
+  "/guides/how-long-do-dental-crowns-and-fillings-last",
+  "/guides/signs-you-need-a-root-canal-beyond-pain",
+  "/guides/single-tooth-implant-vs-dental-bridge",
+  "/guides/child-first-dental-visit-and-age-7-bite-check",
+]);
+const TOOL_PATHS = new Set([
+  "/tools/dental-emergency-checker",
+  "/tools/save-or-replace-tooth",
+  "/tools/comfort-planner",
+  "/tools/dental-cost-factors",
+]);
+const POST_OP_PATHS = new Set([
+  "/post-op/wisdom-teeth",
+  "/post-op/tooth-extraction",
+  "/post-op/root-canal",
+  "/post-op/dental-implants",
+]);
+const SYMPTOM_PATHS = new Set([
+  "/symptoms/chipped-or-broken-tooth",
+  "/symptoms/throbbing-tooth-pain-at-night",
+  "/symptoms/swollen-gums-or-cheek",
+  "/symptoms/crown-or-filling-fell-out",
+  "/symptoms/bleeding-gums-when-brushing",
+  "/symptoms/sensitive-teeth-cold-hot",
+  "/symptoms/jaw-clicking-and-morning-headaches",
+  "/symptoms/wisdom-tooth-pain-and-swelling",
+]);
+const AREA_PATHS = new Set([
+  "/areas-we-serve/citrus-heights",
+  "/areas-we-serve/north-highlands",
+  "/areas-we-serve/west-roseville",
+  "/areas-we-serve/rio-linda-elverta",
+  "/areas-we-serve/carmichael",
+  "/areas-we-serve/fair-oaks",
+  "/areas-we-serve/orangevale",
+  "/areas-we-serve/folsom",
 ]);
 
 function normalizedPathname(value: string) {
@@ -55,6 +100,18 @@ export function googleAnalyticsPage(pathname: string) {
   }
   if (GUIDE_PATHS.has(path)) {
     return { path: "/guides", title: "Patient guides", group: "Patient guides" };
+  }
+  if (TOOL_PATHS.has(path)) {
+    return { path: "/tools", title: "Interactive tools", group: "Interactive tools" };
+  }
+  if (POST_OP_PATHS.has(path)) {
+    return { path: "/post-op", title: "Recovery guides", group: "Recovery guides" };
+  }
+  if (SYMPTOM_PATHS.has(path)) {
+    return { path: "/symptoms", title: "Symptom guides", group: "Symptom guides" };
+  }
+  if (AREA_PATHS.has(path)) {
+    return { path: "/areas-we-serve", title: "Areas served", group: "Areas served" };
   }
   return Object.hasOwn(PUBLIC_PAGES, path) ? PUBLIC_PAGES[path] : null;
 }

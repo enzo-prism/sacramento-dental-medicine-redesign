@@ -513,6 +513,447 @@ export const patientGuides: PatientGuide[] = [
       },
     ],
   },
+  {
+    slug: "invisalign-vs-braces-for-adults",
+    title: "Invisalign vs. Braces for Adults: How to Decide in Antelope & Sacramento",
+    searchTitle: "Invisalign vs. Braces for Adults | Antelope Dentist",
+    searchDescription:
+      "Comparing Invisalign clear aligners and traditional braces as an adult in Antelope or Sacramento? Compare daily wear, bite fit, checkups & retainers.",
+    eyebrow: "Clear aligners guide",
+    summary:
+      "Adult teeth move predictably at any age—the real decision is whether removable clear aligners fit your specific bite and daily habits better than fixed brackets.",
+    publishedDate: "2026-12-09",
+    updatedDate: "2026-12-09",
+    officePhotoSrc: "/images/office-scanner.webp",
+    takeaways: [
+      "Invisalign trays are discreet and removable for meals and flossing, but require consistent daily wear.",
+      "Complex bite corrections or severe rotations sometimes favor braces or orthodontic specialist coordination.",
+      "Every orthodontic option requires retainers afterward to keep teeth from shifting back.",
+    ],
+    sections: [
+      {
+        heading: "How clear aligners fit adult routines",
+        paragraphs: [
+          "Adults in Antelope and Sacramento often choose Invisalign because the trays are low-profile in meetings and photos and slip out for meals, brushing, and normal flossing—without metal brackets or food restrictions.",
+          "The trade-off is personal consistency: aligners only move teeth while they are in your mouth, so keeping trays in as directed and attending periodic checkups directly drives your timeline.",
+        ],
+      },
+      {
+        heading: "When an evaluation checks beyond straight front teeth",
+        paragraphs: [
+          "Before recommending aligners, our Antelope team checks gum health, existing crowns or fillings, jaw alignment, and crowding severity. Some bite patterns respond predictably to Invisalign, while complex jaw or skeletal shifts may call for fixed braces or specialist orthodontic care.",
+        ],
+        bullets: [
+          "Ask whether refinement (extra) trays are included in your written estimate.",
+          "Ask how often progress checkups are scheduled and what retainer style follows treatment.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can adults straighten teeth that shifted years after teenage braces?",
+        answer:
+          "Yes—orthodontic relapse from stopped retainer wear is one of the most common reasons adults book an Invisalign evaluation at our Antelope office.",
+        links: [{ href: "/invisalign", label: "Invisalign evaluation" }],
+      },
+      {
+        question: "Will I need retainers after Invisalign or braces?",
+        answer:
+          "Yes. Teeth naturally drift over time without retention, so wearing custom retainers as instructed protects your new alignment long term.",
+      },
+      {
+        question: "Where can I learn more about bite checks for both kids and adults?",
+        answer:
+          "Visit our orthodontics page to see how we evaluate alignment and bite balance for growing kids and adults.",
+        links: [{ href: "/orthodontics", label: "orthodontics" }],
+      },
+    ],
+    relatedServices: [
+      { href: "/invisalign", label: "Invisalign aligners" },
+      { href: "/orthodontics", label: "Orthodontics" },
+      { href: "/cosmetic", label: "Cosmetic dentistry" },
+    ],
+    relatedGuides: [
+      "child-first-dental-visit-and-age-7-bite-check",
+      "dental-implant-cost-factors-sacramento",
+    ],
+    sources: [
+      {
+        label: "ADA MouthHealthy: Braces and Aligners",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/braces",
+      },
+    ],
+  },
+  {
+    slug: "how-to-use-dental-benefits-before-year-end",
+    title: "How to Plan Dental Care Before Your Annual Benefits Renew",
+    searchTitle: "Plan Dental Benefits Before Renewal | Antelope Dentist",
+    searchDescription:
+      "Planning checkups or restorative dental work in Antelope & Sacramento before year-end? Practical steps to check your plan, deductible & written estimate.",
+    eyebrow: "Patient planning guide",
+    summary:
+      "Many employer dental plans reset on January 1. Checking your remaining coverage early—and booking before holiday schedules tighten—helps you avoid rushing treatment.",
+    publishedDate: "2026-12-09",
+    updatedDate: "2026-12-09",
+    officePhotoSrc: "/images/office-reception.webp",
+    takeaways: [
+      "Check your plan's exact renewal date, remaining annual maximum, and whether your deductible is already met.",
+      "Multi-step treatments like crowns, deep cleanings, or implants often take more than one appointment—book early rather than the final week of December.",
+      "Always call (916) 727-6453 to verify your dental plan with our Antelope desk (we do not accept Medi-Cal).",
+    ],
+    sections: [
+      {
+        heading: "Three quick checks with your dental insurer",
+        paragraphs: [
+          "Because every dental policy has its own rules, a 5-minute look at your member portal or call to your insurer gives you clarity before scheduling:",
+        ],
+        bullets: [
+          "Confirm your plan's renewal date (most reset January 1, though some follow a fiscal year).",
+          "Check whether you have unused preventive cleanings or remaining annual maximum dollars.",
+          "Ask whether you have already met your annual deductible this year—especially if you have a recommended crown, filling, or deep cleaning waiting.",
+        ],
+      },
+      {
+        heading: "Phasing multi-visit dental care calmly",
+        paragraphs: [
+          "If your exam shows multiple needs, we separate urgent issues from items that can safely wait—and provide a written estimate upfront so you can plan visits around both your oral health and your schedule, including Wednesday and Thursday evenings until 7 PM.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I check if Sacramento Dental Medicine works with my dental plan?",
+        answer:
+          "Call (916) 727-6453 with your member card details before your appointment. Please note we do not accept Medi-Cal.",
+      },
+      {
+        question: "Can I use our estimate planner before calling the office?",
+        answer:
+          "Yes—try our dental estimate planner to see which clinical steps and plan details shape a written estimate.",
+        links: [{ href: "/tools/dental-cost-factors", label: "dental estimate planner" }],
+      },
+      {
+        question: "Are evening appointments available if work is busy before year-end?",
+        answer:
+          "Yes—our Elverta Road office stays open until 7 PM Wednesdays and Thursdays. Explore our evening dentist page for full weekday hours.",
+        links: [{ href: "/evening-dentist-antelope", label: "evening dentist" }],
+      },
+    ],
+    relatedServices: [
+      { href: "/new-patients", label: "New patients & coverage" },
+      { href: "/preventive-care", label: "Exams & cleanings" },
+      { href: "/evening-dentist-antelope", label: "Evening dentist" },
+    ],
+    relatedGuides: [
+      "dental-implant-cost-factors-sacramento",
+      "how-long-do-dental-crowns-and-fillings-last",
+    ],
+    sources: [
+      {
+        label: "ADA MouthHealthy: Cavities",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/cavities",
+      },
+    ],
+  },
+  {
+    slug: "how-long-do-dental-crowns-and-fillings-last",
+    title: "How Long Do Dental Crowns & Fillings Last—and What Makes Them Wear Out?",
+    searchTitle: "How Long Do Crowns & Fillings Last? | Antelope Dentist",
+    searchDescription:
+      "Learn what affects the lifespan of tooth-colored fillings and dental crowns in Antelope & Sacramento, warning signs of wear, and how night guards help.",
+    eyebrow: "Restorative care guide",
+    summary:
+      "Crowns and tooth-colored fillings do not expire on a fixed calendar date—their real lifespan depends on bite pressure, gumline hygiene, and routine exams.",
+    publishedDate: "2026-12-09",
+    updatedDate: "2026-12-09",
+    officePhotoSrc: "/images/office-treatment.webp",
+    takeaways: [
+      "Good home brushing/flossing protects the seam where a crown or filling meets natural tooth enamel—the #1 spot where new decay starts.",
+      "Nighttime teeth grinding (bruxism) and chewing ice shorten the life of both natural enamel and restorations.",
+      "Routine digital X-rays catch tiny leaking margins early, often before pain ever begins.",
+    ],
+    sections: [
+      {
+        heading: "Why some restorations last decades while others wear sooner",
+        paragraphs: [
+          "Two identical crowns or composite fillings can age very differently depending on everyday habits. Heavy nighttime clenching, frequent sugary or acidic drinks, and skipped cleanings put far more stress on the edges where restoration meets enamel.",
+          "During routine checkups at our Antelope office, we inspect existing crowns and fillings visually and on crisp digital X-rays—only recommending replacement when we see real leakage, fractures, or decay underneath.",
+        ],
+      },
+      {
+        heading: "Signs an older filling or crown should be checked",
+        paragraphs: [
+          "Schedule an exam promptly if you notice any of these early warnings:",
+        ],
+        bullets: [
+          "New cold, sweet, or biting sensitivity on a tooth that already has a filling or crown.",
+          "Floss shredding or catching repeatedly around the same tooth edge.",
+          "A rough corner, hairline chip, or a crown that feels slightly mobile when chewing.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a tooth with a dental crown still get a cavity?",
+        answer:
+          "Yes—while the ceramic cap itself cannot decay, the natural tooth edge at the gumline underneath can still develop decay if plaque collects there. Daily flossing and preventive exams keep margins clean.",
+        links: [{ href: "/preventive-care", label: "preventive exams" }],
+      },
+      {
+        question: "How does a night guard protect dental crowns and veneers?",
+        answer:
+          "A custom night guard cushions clenching and grinding forces while you sleep so porcelain crowns, veneers, and fillings don't bear direct enamel-on-enamel impact.",
+        links: [{ href: "/bruxism", label: "custom night guard" }],
+      },
+      {
+        question: "What should I do if an old crown or filling suddenly falls out?",
+        answer:
+          "Keep the crown safe, skip superglue, and read our lost crown or filling symptom guide before calling (916) 727-6453.",
+        links: [{ href: "/symptoms/crown-or-filling-fell-out", label: "lost crown or filling symptom guide" }],
+      },
+    ],
+    relatedServices: [
+      { href: "/dental-crowns", label: "Dental crowns" },
+      { href: "/dental-fillings", label: "Dental fillings" },
+      { href: "/bruxism", label: "Night guards & grinding" },
+    ],
+    relatedGuides: [
+      "single-tooth-implant-vs-dental-bridge",
+      "root-canal-vs-tooth-extraction",
+    ],
+    sources: [
+      {
+        label: "ADA MouthHealthy: Crowns",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/crowns",
+      },
+      {
+        label: "ADA MouthHealthy: Tooth-Colored Fillings",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/fillings-tooth-colored",
+      },
+    ],
+  },
+  {
+    slug: "signs-you-need-a-root-canal-beyond-pain",
+    title: "Signs You May Need a Root Canal (Beyond Just a Toothache)",
+    searchTitle: "Signs You Need a Root Canal | Antelope Endodontist",
+    searchDescription:
+      "Not every root canal starts with unbearable pain. Learn the quieter warning signs like lingering cold sensitivity, gum bumps & darkening teeth in Antelope.",
+    eyebrow: "Endodontics guide",
+    summary:
+      "Severe throbbing pain is the classic warning sign, but infected tooth nerves also send quieter signals that an exam and X-ray can catch before swelling hits.",
+    publishedDate: "2026-12-09",
+    updatedDate: "2026-12-09",
+    officePhotoSrc: "/images/office-operatory.webp",
+    takeaways: [
+      "Lingering pain after hot or cold drinks—lasting 30 seconds or longer—often points to deep nerve irritation.",
+      "A small pimple on the gums, biting tenderness, or a single tooth turning darker gray can signal infection even without constant aching.",
+      "In-house endodontist Dr. Lucas L. Sheppard evaluates complex root canal cases directly on Elverta Road in Antelope.",
+    ],
+    sections: [
+      {
+        heading: "Five clues a tooth nerve deserves a closer look",
+        paragraphs: [
+          "Only diagnostic testing and dental imaging can confirm whether root canal treatment is needed, but these five symptoms are the most common reasons patients see our Antelope team:",
+        ],
+        bullets: [
+          "Hot or cold sensitivity that lingers well after you finish sipping.",
+          "Sharp pain when biting down or releasing pressure on one specific tooth.",
+          "A recurring pimple-like bump on the gums near a tooth root.",
+          "One tooth gradually darkening compared with neighboring teeth after past trauma.",
+          "Deep throbbing that wakes you up at night or radiates toward your jaw or ear.",
+        ],
+      },
+      {
+        heading: "Why diagnosing early makes saving the tooth easier",
+        paragraphs: [
+          "Treating an irritated or infected root before infection expands into surrounding bone generally makes appointments smoother and improves long-term predictability. Having endodontist Dr. Lucas L. Sheppard in-house means complex root diagnosis and your final protective restoration stay coordinated in one clinic.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can a tooth need a root canal even if it doesn't hurt?",
+        answer:
+          "Yes—sometimes a nerve dies silently after deep decay or an old bump, and infection only appears on a routine digital X-ray or as a small gum pimple.",
+      },
+      {
+        question: "Who performs complex root canal care at Sacramento Dental Medicine?",
+        answer:
+          "In-house endodontic specialist Dr. Lucas L. Sheppard focuses on diagnosing deep tooth pain and saving compromised teeth in Antelope. Visit our root canal therapy page for visit steps.",
+        links: [
+          { href: "/meet-dr-sheppard", label: "Dr. Lucas L. Sheppard" },
+          { href: "/root-canal-therapy", label: "root canal therapy" },
+        ],
+      },
+      {
+        question: "What if I'm waking up with throbbing tooth pain tonight?",
+        answer:
+          "Check our emergency triage tool for immediate red flags and call (916) 727-6453 during weekday hours—open until 7 PM Wed & Thu.",
+        links: [{ href: "/tools/dental-emergency-checker", label: "emergency triage tool" }],
+      },
+    ],
+    relatedServices: [
+      { href: "/root-canal-therapy", label: "Root canal therapy" },
+      { href: "/emergency-root-canal", label: "Emergency root canal" },
+      { href: "/meet-dr-sheppard", label: "Meet Dr. Sheppard" },
+    ],
+    relatedGuides: [
+      "root-canal-vs-tooth-extraction",
+      "toothache-broken-tooth-what-to-do",
+    ],
+    sources: [
+      {
+        label: "ADA MouthHealthy: Root Canals",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/root-canals",
+      },
+    ],
+  },
+  {
+    slug: "single-tooth-implant-vs-dental-bridge",
+    title: "Single-Tooth Dental Implant vs. Dental Bridge: Honest Pros & Cons",
+    searchTitle: "Dental Implant vs. Bridge | Antelope & Sacramento",
+    searchDescription:
+      "Missing one tooth in Antelope or Sacramento? Compare single-tooth dental implants and fixed bridges by neighboring teeth, bone support & timeline.",
+    eyebrow: "Tooth replacement guide",
+    summary:
+      "Both a single dental implant and a fixed bridge close a missing-tooth gap permanently—but they affect neighboring teeth, jawbone, and timelines very differently.",
+    publishedDate: "2026-12-09",
+    updatedDate: "2026-12-09",
+    officePhotoSrc: "/images/office-scanner.webp",
+    takeaways: [
+      "A dental implant replaces the root independently without reshaping healthy adjacent teeth, and helps stimulate underlying jawbone.",
+      "A fixed dental bridge avoids implant surgery and can make strong sense when the neighboring anchor teeth already need crowns.",
+      "CBCT 3D imaging at our Antelope office clarifies bone volume and adjacent tooth health before you decide.",
+    ],
+    sections: [
+      {
+        heading: "How neighboring teeth often tip the decision",
+        paragraphs: [
+          "If the two teeth beside an empty space are completely untouched and healthy, a single-tooth dental implant lets you replace the missing tooth without grinding down healthy enamel on either side.",
+          "Conversely, if those neighboring teeth already have large worn fillings or cracks and would benefit from full-coverage crowns anyway, a custom dental bridge can restore all three units cleanly without surgical placement.",
+        ],
+      },
+      {
+        heading: "Timeline, hygiene, and bone support",
+        paragraphs: [
+          "Dental implants take longer upfront because the jawbone bonds to the implant post before the final crown attaches, but brushing and flossing afterward feels just like a natural tooth. A dental bridge finishes faster without surgery and is cleaned underneath daily using floss threaders or a water flosser.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can we compare implants, bridges, and partial dentures at one consultation?",
+        answer:
+          "Yes—we review your digital X-rays or CBCT 3D scan and compare dental implants against dental bridges and partial dentures side by side with written estimates.",
+        links: [
+          { href: "/dental-implants", label: "dental implants" },
+          { href: "/dental-bridges", label: "dental bridges" },
+          { href: "/dentures", label: "partial dentures" },
+        ],
+      },
+      {
+        question: "Does a dental bridge require oral surgery?",
+        answer:
+          "No—a traditional tooth-supported bridge does not require implant surgery in the jawbone, which is why some patients prefer it when neighboring teeth are suitable anchors.",
+      },
+      {
+        question: "How can I preview my tooth replacement options before my visit?",
+        answer:
+          "Try our interactive save-or-replace tooth explorer to compare clinical trade-offs before booking.",
+        links: [{ href: "/tools/save-or-replace-tooth", label: "save-or-replace tooth explorer" }],
+      },
+    ],
+    relatedServices: [
+      { href: "/dental-implants", label: "Dental implants" },
+      { href: "/dental-bridges", label: "Dental bridges" },
+      { href: "/dentures", label: "Full & partial dentures" },
+    ],
+    relatedGuides: [
+      "dental-implant-cost-factors-sacramento",
+      "root-canal-vs-tooth-extraction",
+    ],
+    sources: [
+      {
+        label: "ADA MouthHealthy: Implants",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/implants",
+      },
+      {
+        label: "ADA MouthHealthy: Bridges",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/bridges",
+      },
+    ],
+  },
+  {
+    slug: "child-first-dental-visit-and-age-7-bite-check",
+    title: "Your Child's First Dental Visit (Age 1) & Early Bite Check (Age 7)",
+    searchTitle: "Kids First Dental Visit & Age 7 Check | Antelope, CA",
+    searchDescription:
+      "When should kids first see a dentist in Antelope & Sacramento? Learn what happens at a calm age-1 checkup, cleanings, sealants & early age-7 bite checks.",
+    eyebrow: "Family & kids guide",
+    summary:
+      "Early, low-pressure visits help children grow up seeing the dental office as a normal, friendly neighborhood stop rather than something scary.",
+    publishedDate: "2026-12-09",
+    updatedDate: "2026-12-09",
+    officePhotoSrc: "/images/office-lounge.webp",
+    takeaways: [
+      "A gentle first visit around age one (or when the first teeth appear) builds comfort and lets parents ask brushing and teething questions.",
+      "As permanent back molars arrive, fluoride and protective sealants help shield deep chewing grooves from cavities.",
+      "An early orthodontic bite check around age seven spots crowding or jaw growth patterns calmly while kids are still growing.",
+    ],
+    sections: [
+      {
+        heading: "What a toddler's first dental checkup really looks like",
+        paragraphs: [
+          "Parents sometimes worry a one- or two-year-old won't sit still in a big dental chair—and we never expect them to. Early visits on Elverta Road are short, friendly look-arounds focused on counting teeth, checking healthy gum growth, letting your child get comfortable with our team, and answering everyday brushing and diet questions.",
+        ],
+      },
+      {
+        heading: "Growing smiles: sealants, fluoride & the age-7 bite check",
+        paragraphs: [
+          "As baby teeth make way for permanent molars, routine cleanings, topical fluoride, and dental sealants protect deep chewing grooves that tiny toothbrushes easily miss. Around age seven, we also weave in a simple bite check to watch how upper and lower jaws are developing—most kids only need calm monitoring, not immediate braces.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can parents and kids be cared for at the same Antelope dental office?",
+        answer:
+          "Yes—Sacramento Dental Medicine welcomes toddlers, kids, teens, adults, and seniors under one roof. Visit our children's dentistry page for family visit details.",
+        links: [{ href: "/dental-care-children", label: "children's dentistry" }],
+      },
+      {
+        question: "Do you offer after-school dental appointments for kids?",
+        answer:
+          "Yes—we stay open until 7 PM on Wednesdays and Thursdays so school-age kids don't have to miss class. Check our evening dentist page.",
+        links: [{ href: "/evening-dentist-antelope", label: "evening dentist" }],
+      },
+      {
+        question: "What happens if an age-7 bite check shows crowding?",
+        answer:
+          "We show you what we see, explain whether watchful monitoring or early orthodontic guidance makes sense, and never rush unnecessary appliances. Learn more on our orthodontics page.",
+        links: [{ href: "/orthodontics", label: "orthodontics" }],
+      },
+    ],
+    relatedServices: [
+      { href: "/dental-care-children", label: "Kids & family dentistry" },
+      { href: "/preventive-care", label: "Exams & cleanings" },
+      { href: "/orthodontics", label: "Orthodontics" },
+    ],
+    relatedGuides: [
+      "invisalign-vs-braces-for-adults",
+      "dental-anxiety-comfort-options-antelope",
+    ],
+    sources: [
+      {
+        label: "ADA MouthHealthy: Sealants",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/sealants",
+      },
+      {
+        label: "ADA MouthHealthy: Braces and Aligners",
+        url: "https://www.mouthhealthy.org/all-topics-a-z/braces",
+      },
+    ],
+  },
 ];
 
 export const patientGuideBySlug = new Map(

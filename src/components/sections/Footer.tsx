@@ -49,6 +49,11 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
               {[
                 ...navItems,
                 { label: "New patients", href: "/new-patients" },
+                { label: "Interactive tools", href: "/tools" },
+                { label: "Symptoms guide", href: "/symptoms" },
+                { label: "Post-op recovery", href: "/post-op" },
+                { label: "Areas we serve", href: "/areas-we-serve" },
+                { label: "Practice facts", href: "/facts" },
                 { label: "Dr. Narodovich", href: "/meet-dr-narodovich" },
                 { label: "Dr. Sheppard", href: "/meet-dr-sheppard" },
               ].map((item) => (

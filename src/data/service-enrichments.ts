@@ -387,4 +387,36 @@ export const serviceEnrichments: Record<string, ServiceEnrichment> = {
       label: "Read: Wisdom teeth & extraction recovery timeline",
     },
   },
+  "evening-dentist-antelope": {
+    officePhotoSrc: "/images/office-exterior.webp",
+    reviewTheme: "Team",
+    guideLink: {
+      href: "/areas-we-serve",
+      label: "See driving routes from neighboring cities",
+    },
+  },
+  "emergency-root-canal": {
+    officePhotoSrc: "/images/office-operatory.webp",
+    reviewTheme: "Urgent care",
+    guideLink: {
+      href: "/guides/signs-you-need-a-root-canal-beyond-pain",
+      label: "Read: Signs you may need a root canal",
+    },
+  },
+  "dental-bridges": {
+    officePhotoSrc: "/images/office-scanner.webp",
+    reviewTheme: "Communication",
+    guideLink: {
+      href: "/guides/single-tooth-implant-vs-dental-bridge",
+      label: "Read: Single-tooth implant vs. dental bridge",
+    },
+  },
+  "dental-bonding": {
+    officePhotoSrc: "/images/office-treatment.webp",
+    reviewTheme: "Communication",
+    guideLink: {
+      href: "/symptoms/chipped-or-broken-tooth",
+      label: "Read: Chipped or broken tooth repair steps",
+    },
+  },
 };

@@ -66,7 +66,7 @@ export default async function ServiceRoute({ params }: Props) {
   const service = servicePageBySlug.get(slug);
   if (!service) notFound();
 
-  const isEmergency = slug === "dental-emergencies";
+  const isEmergency = slug === "dental-emergencies" || slug === "emergency-root-canal";
   const enrichment = serviceEnrichments[service.slug];
   const photoSrc = service.officePhotoSrc ?? enrichment?.officePhotoSrc;
   const officePhoto = officePhotos.find((photo) => photo.src === photoSrc);
@@ -75,10 +75,12 @@ export default async function ServiceRoute({ params }: Props) {
     : undefined;
   const showSheppard = [
     "root-canal-therapy",
+    "emergency-root-canal",
     "dental-emergencies",
     "our-services",
     "tooth-extractions",
     "dental-crowns",
+    "dental-bridges",
     "dental-fillings",
     "dental-implants",
     "preventive-care",
@@ -183,7 +185,7 @@ export default async function ServiceRoute({ params }: Props) {
           </div>
         </section>
 
-        {service.slug === "dental-emergencies" && (
+        {isEmergency && (
           <section className="section bg-wash" aria-labelledby="urgent-access-title">
             <div className="container-x grid gap-10 lg:grid-cols-2">
               <div>
@@ -333,7 +335,7 @@ export default async function ServiceRoute({ params }: Props) {
             <div>
               <h2 id="visit-details-title" className="font-display text-2xl font-semibold text-ink">Visit our Antelope dental office</h2>
               <p className="mt-4 text-sm leading-7 text-ink-soft">Sacramento Dental Medicine is at {contact.addressLine1}, {contact.addressLine2}, serving patients from {contact.serviceArea.slice(0, -1).join(", ")}, and {contact.serviceArea.at(-1)}. Open weekdays, until 7 PM Wed &amp; Thu. Call {contact.phoneDisplay} or email <a className="underline underline-offset-4" href={contact.emailHref}><OfficeEmail /></a> to check your dental plan or schedule.</p>
-              <div className="mt-5 flex flex-wrap gap-5"><a href={contact.mapsHref} className="btn-text">Get directions</a><a href={contact.emailHref} className="btn-text">Email our desk</a><Link href="/new-patients" className="btn-text">New-patient guide</Link></div>
+              <div className="mt-5 flex flex-wrap gap-5"><a href={contact.mapsHref} className="btn-text">Get directions</a><a href={contact.emailHref} className="btn-text">Email our desk</a><Link href="/new-patients" className="btn-text">New-patient guide</Link><Link href="/areas-we-serve" className="btn-text">Areas we serve</Link></div>
             </div>
             <div>
               <h2 className="font-display text-2xl font-semibold text-ink">Meet your Antelope dental team</h2>
@@ -369,7 +371,7 @@ export default async function ServiceRoute({ params }: Props) {
           </div>
         </section>
       </main>
-      <Footer seasonal={slug !== "dental-emergencies"} />
+      <Footer seasonal={!isEmergency} />
       <MobileCTA callFirst={isEmergency} />
     </>
   );

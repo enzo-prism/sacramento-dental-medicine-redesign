@@ -1343,6 +1343,235 @@ export const servicePages: ServicePage[] = [
     ],
     relatedSlugs: ["tooth-extractions", "wisdom-teeth", "dental-implants"],
   },
+  {
+    slug: "evening-dentist-antelope",
+    title: "Evening Dentist in Antelope & Sacramento | Open Until 7 PM",
+    searchTitle: "Evening Dentist Antelope & Sacramento | Open Until 7 PM",
+    searchDescription:
+      "Need an after-work or after-school dentist in Antelope or Sacramento? We stay open until 7 PM Wednesdays & Thursdays on Elverta Rd: (916) 727-6453.",
+    navLabel: "Evening dentist",
+    eyebrow: "Extended weekday hours",
+    description:
+      "After-work and after-school dental appointments until 7:00 PM on Wednesdays and Thursdays at our Elverta Road office in Antelope.",
+    intro:
+      "Taking half a day off work or pulling kids out of school for a checkup shouldn't be your only option. Sacramento Dental Medicine stays open until 7:00 PM on Wednesdays and Thursdays—and opens at 8:00 AM Tuesdays and Fridays—so families across Antelope, Citrus Heights, North Highlands, and Roseville can fit dental care around real schedules.",
+    benefits: [
+      "Evening appointments available until 7:00 PM Wednesdays & Thursdays",
+      "Early 8:00 AM openings on Tuesdays and Fridays before work",
+      "Routine cleanings, fillings, crowns, Invisalign, and urgent weekday exams",
+      "Easy surface parking right at 4320 Elverta Rd #3 in Antelope",
+    ],
+    steps: [
+      {
+        title: "Choose an evening or early-morning slot",
+        body: "Book online anytime or call (916) 727-6453 to find the next Wednesday or Thursday evening opening up to 7 PM Pacific.",
+      },
+      {
+        title: "Handle checkups or urgent pain after work",
+        body: "We reserve space for routine cleanings, restorative exams, and urgent weekday toothaches whenever schedule space allows.",
+      },
+      {
+        title: "Leave with a clear, unhurried plan",
+        body: "Even at the end of the day, we take time to show digital X-rays and review a written estimate before any treatment.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Which evenings is Sacramento Dental Medicine open until 7 PM?",
+        answer:
+          "Our Antelope office stays open until 7:00 PM Pacific on Wednesdays (10 AM – 7 PM) and Thursdays (11 AM – 7 PM). We are closed Saturday and Sunday.",
+      },
+      {
+        question: "Can I book a Wednesday or Thursday evening cleaning online?",
+        answer:
+          "Yes—use our online scheduling page to browse available weekday and evening openings, or call (916) 727-6453 for help coordinating family visits.",
+        links: [{ href: "/schedule", label: "online scheduling" }],
+      },
+      {
+        question: "What if I have an after-work toothache or broken tooth?",
+        answer:
+          "Call (916) 727-6453 before driving over so our desk can advise you and check remaining same-day openings. Visit our emergency dentist page for full urgent-care details.",
+        links: [{ href: "/dental-emergencies", label: "emergency dentist" }],
+      },
+    ],
+    relatedSlugs: ["dental-emergencies", "preventive-care", "dental-care-children", "sedation-dentistry"],
+  },
+  {
+    slug: "emergency-root-canal",
+    title: "Emergency Root Canal & Endodontist in Antelope & Sacramento",
+    searchTitle: "Emergency Root Canal Antelope & Sacramento | Endodontist",
+    searchDescription:
+      "Throbbing toothache or abscess in Antelope or Sacramento? In-house endodontist Dr. Lucas Sheppard diagnoses urgent root canals: call (916) 727-6453.",
+    navLabel: "Emergency root canal",
+    eyebrow: "Urgent endodontic care",
+    description:
+      "Urgent toothache diagnosis and complex root canal care with in-house endodontic specialist Dr. Lucas L. Sheppard on Elverta Rd in Antelope.",
+    intro:
+      "When deep tooth pain strikes, being told to wait weeks for an outside endodontist across town only drags out the discomfort. At Sacramento Dental Medicine in Antelope, in-house endodontist Dr. Lucas L. Sheppard, DMD diagnoses complex tooth infections and coordinates directly with Dr. Narodovich on your follow-up restoration.",
+    benefits: [
+      "In-house endodontic specialist Dr. Lucas L. Sheppard, DMD in Antelope",
+      "Digital X-rays and CBCT 3D imaging to map root anatomy accurately",
+      "Same-day weekday urgent exams accommodated whenever schedule space allows",
+      "Seamless follow-up filling or protective crown under the same roof",
+    ],
+    steps: [
+      {
+        title: "Call our Antelope desk first",
+        body: "Call (916) 727-6453 during weekday hours—open until 7 PM Wed & Thu—so we can check urgent exam openings and share immediate comfort guidance.",
+      },
+      {
+        title: "Pinpoint the true source of pain",
+        body: "We examine the tooth and review digital X-rays or 3D imaging to verify whether root canal care can predictably save the tooth.",
+      },
+      {
+        title: "Relieve infection and plan protection",
+        body: "Before treatment begins, we review a written estimate and explain any follow-up buildup or crown needed to keep the saved tooth strong.",
+      },
+    ],
+    faqs: [
+      {
+        question: "When does severe tooth pain require 911 instead of a dental office?",
+        answer:
+          "Call 911 or visit an emergency room immediately for trouble breathing or swallowing, uncontrolled bleeding, or swelling spreading toward your eye or neck. We are a weekday dental clinic, not a 24-hour ER.",
+      },
+      {
+        question: "Do I need an outside referral to see endodontist Dr. Lucas L. Sheppard?",
+        answer:
+          "No outside referral is required—you can call (916) 727-6453 directly to arrange an evaluation at 4320 Elverta Rd #3. Meet Dr. Lucas L. Sheppard to read his background and verified California license.",
+        links: [{ href: "/meet-dr-sheppard", label: "Dr. Lucas L. Sheppard" }],
+      },
+      {
+        question: "How do you decide between an emergency root canal and extraction?",
+        answer:
+          "Exam findings and imaging show whether enough solid tooth remains to support a lasting restoration. Explore our root canal therapy and tooth extractions pages to compare both paths.",
+        links: [
+          { href: "/root-canal-therapy", label: "root canal therapy" },
+          { href: "/tooth-extractions", label: "tooth extractions" },
+        ],
+      },
+    ],
+    relatedSlugs: ["root-canal-therapy", "dental-emergencies", "dental-crowns", "tooth-extractions"],
+    sources: [
+      { label: "ADA MouthHealthy: Root Canals", url: "https://www.mouthhealthy.org/all-topics-a-z/root-canals" },
+      { label: "ADA MouthHealthy: Dental Emergencies", url: "https://www.mouthhealthy.org/all-topics-a-z/dental-emergencies" },
+    ],
+  },
+  {
+    slug: "dental-bridges",
+    title: "Dental Bridges in Antelope & Sacramento, CA",
+    searchTitle: "Dental Bridges Antelope & Sacramento | Missing Teeth",
+    searchDescription:
+      "Replace one or more missing teeth with a custom dental bridge in Antelope, serving Sacramento. Compare bridges, implants & dentures: (916) 727-6453.",
+    navLabel: "Dental bridges",
+    eyebrow: "Restorative dentistry",
+    description:
+      "Custom fixed dental bridges to close missing-tooth gaps, restore comfortable chewing, and keep neighboring teeth from shifting in Antelope.",
+    intro:
+      "A missing tooth does more than leave a visible gap—neighboring teeth can drift into the space and throw off your bite. A custom fixed dental bridge anchors a lifelike replacement tooth securely to neighboring support teeth or implants, giving you a non-removable option we compare honestly alongside dental implants and partial dentures.",
+    benefits: [
+      "Fixed, non-removable replacement matched to your natural tooth shade",
+      "Helps stop neighboring teeth from tilting into an empty chewing space",
+      "Non-surgical alternative when dental implants aren't preferred or indicated",
+      "Compared side by side with implants and partial dentures at your exam",
+    ],
+    steps: [
+      {
+        title: "Evaluate the gap and support teeth",
+        body: "We examine the neighboring teeth, gums, and digital X-rays to confirm whether a bridge, implant, or partial denture gives the best long-term support.",
+      },
+      {
+        title: "Shape support teeth and scan accurately",
+        body: "After gentle numbing, we prepare the anchor teeth, capture precise digital impressions, and place a protective temporary bridge while the lab crafts your custom restoration.",
+      },
+      {
+        title: "Fit, cement, and fine-tune your bite",
+        body: "Once your custom bridge arrives, we verify shade, gumline margins, and chewing balance—then show you simple tools for cleaning cleanly underneath it.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do I choose between a dental bridge and a dental implant?",
+        answer:
+          "A bridge uses neighboring teeth for fixed support without implant surgery, while a dental implant replaces the missing root independently without reshaping adjacent teeth. Read our implant vs. bridge guide for a full comparison.",
+        links: [
+          { href: "/dental-implants", label: "dental implant" },
+          { href: "/guides/single-tooth-implant-vs-dental-bridge", label: "implant vs. bridge guide" },
+        ],
+      },
+      {
+        question: "How do you clean under a fixed dental bridge?",
+        answer:
+          "Floss threaders, interdental brushes, or a water flosser slide cleanly beneath the replacement tooth so the gums and anchor teeth stay healthy at home and during preventive cleanings at our office.",
+        links: [{ href: "/preventive-care", label: "preventive cleanings" }],
+      },
+      {
+        question: "Does a dental bridge look natural when I smile?",
+        answer:
+          "Yes—we match porcelain or ceramic shading carefully to surrounding enamel so the bridge blends naturally with your teeth and bite.",
+      },
+    ],
+    relatedSlugs: ["dental-crowns", "dental-implants", "dentures", "preventive-care"],
+    sources: [
+      { label: "ADA MouthHealthy: Bridges", url: "https://www.mouthhealthy.org/all-topics-a-z/bridges" },
+    ],
+  },
+  {
+    slug: "dental-bonding",
+    title: "Dental Bonding for Chipped & Gapped Teeth in Antelope, CA",
+    searchTitle: "Dental Bonding Antelope & Sacramento | Chipped Teeth",
+    searchDescription:
+      "Conservative tooth-colored dental bonding to smooth chipped edges, small gaps, or worn front teeth in Antelope, serving Sacramento: (916) 727-6453.",
+    navLabel: "Dental bonding",
+    eyebrow: "Cosmetic & restorative",
+    description:
+      "Conservative, shade-matched composite resin bonding to repair chipped front edges, small spaces, and uneven enamel at our Antelope office.",
+    intro:
+      "Small chips, tiny gaps between front teeth, or uneven biting edges do not always need veneers or crowns. Conservative dental bonding layers tooth-colored composite resin directly onto your natural enamel, shaped and polished right in the chair—often in a single visit.",
+    benefits: [
+      "Preserves your natural enamel with minimal or no tooth reduction",
+      "Custom shade-matched to blend seamlessly with surrounding teeth",
+      "Frequently completed in a single visit at our Elverta Road office",
+      "Honest comparison with whitening, veneers, and Invisalign before starting",
+    ],
+    steps: [
+      {
+        title: "Check your bite and enamel",
+        body: "We confirm the chip or gap isn't driven by heavy grinding forces or hidden decay and review whether bonding or veneers fits best.",
+      },
+      {
+        title: "Sculpt and cure shade-matched resin",
+        body: "Dr. Narodovich blends composite resin to match your tooth color, shapes natural contours carefully, and hardens it with a curing light.",
+      },
+      {
+        title: "Polish for a natural luster",
+        body: "We fine-tune your bite and polish the edge smooth so it feels and reflects light like natural enamel.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How is dental bonding different from porcelain veneers?",
+        answer:
+          "Bonding is a conservative, single-visit composite resin touch-up ideal for small chips or gaps, while porcelain veneers are custom lab-crafted ceramic shells often chosen for broader smile redesigns or heavier wear.",
+        links: [{ href: "/veneers", label: "porcelain veneers" }],
+      },
+      {
+        question: "Should I whiten my teeth before getting dental bonding?",
+        answer:
+          "If you plan to brighten your smile, completing teeth whitening first lets us match the bonding resin to your brighter enamel shade since composite resin does not lighten later.",
+        links: [{ href: "/teeth-whitening", label: "teeth whitening" }],
+      },
+      {
+        question: "What if I grind my teeth at night after getting front-tooth bonding?",
+        answer:
+          "Heavy nighttime clenching can chip bonding just like natural enamel. If we see wear patterns, we may recommend a custom night guard to protect your repair.",
+        links: [{ href: "/bruxism", label: "custom night guard" }],
+      },
+    ],
+    relatedSlugs: ["cosmetic", "veneers", "teeth-whitening", "dental-fillings"],
+    sources: [
+      { label: "ADA MouthHealthy: Tooth-Colored Fillings", url: "https://www.mouthhealthy.org/all-topics-a-z/fillings-tooth-colored" },
+    ],
+  },
 ];
 
 export const highlightedServiceSlugs = [

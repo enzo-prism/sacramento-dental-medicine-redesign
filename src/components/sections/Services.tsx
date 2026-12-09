@@ -19,6 +19,7 @@ const serviceLinks: Record<string, { href: string; label: string }[]> = {
   "Cosmetic dentistry": [
     { href: "/cosmetic", label: "Cosmetic dentistry" },
     { href: "/teeth-whitening", label: "Teeth whitening" },
+    { href: "/dental-bonding", label: "Dental bonding" },
     { href: "/veneers", label: "Porcelain veneers" },
     { href: "/invisalign", label: "Invisalign" },
     { href: "/orthodontics", label: "Orthodontics" },
@@ -26,9 +27,11 @@ const serviceLinks: Record<string, { href: string; label: string }[]> = {
   "Restorative dentistry": [
     { href: "/dental-fillings", label: "Dental fillings" },
     { href: "/dental-crowns", label: "Crowns & bridges" },
+    { href: "/dental-bridges", label: "Dental bridges" },
     { href: "/dental-implants", label: "Dental implants" },
     { href: "/dentures", label: "Dentures" },
     { href: "/root-canal-therapy", label: "Root canal treatment" },
+    { href: "/emergency-root-canal", label: "Emergency root canal" },
   ],
   "Oral surgery": [
     { href: "/wisdom-teeth", label: "Wisdom teeth" },

@@ -50,26 +50,37 @@ src/
 │   ├── page.tsx          # composes the sections + JSON-LD
 │   ├── favicon.ico, icon.png, apple-icon.png
 │   ├── opengraph-image.tsx, twitter-image.tsx
-│   ├── guides/            # patient dental guides index + /guides/[slug]
+│   ├── areas-we-serve/    # Northeast Sacramento hub + 8 community pages
+│   ├── facts/             # canonical practice fact sheet for search & AI
+│   ├── guides/            # patient dental guides index + 12 /guides/[slug] pages
+│   ├── post-op/           # interactive recovery trackers index + 4 /post-op/[slug]
+│   ├── symptoms/          # dental symptoms hub + 8 /symptoms/[slug] pages
 │   ├── technology/        # dedicated CBCT, The Wand STA & office technology page
-│   ├── [service]/         # 20 treatment & service-directory pages
+│   ├── tools/             # interactive zero-PII patient tools + 4 /tools/[slug]
+│   ├── [service]/         # 24 treatment & service-directory pages
 │   ├── reviews/           # review page + route-specific social cards
 │   ├── schedule/          # dedicated appointment page + route metadata
-│   ├── sitemap.ts        # generated sitemap (34 indexable routes)
-│   ├── robots.ts         # generated robots.txt
+│   ├── sitemap.ts         # generated sitemap (73 indexable routes)
+│   ├── robots.ts          # generated robots.txt (welcomes search & AI crawlers)
 │   └── globals.css        # design system (tokens, components, motion)
 ├── components/
 │   ├── ScheduleOfficeContacts.tsx  # /schedule phone + email with analytics
+│   ├── PostOpTracker.tsx           # interactive day-by-day post-op recovery UI
+│   ├── tools/InteractiveToolWidget.tsx  # interactive zero-PII tool widgets
 │   ├── Header.tsx, MobileCTA.tsx, SectionLabel.tsx, ScrollReveal.tsx
 │   ├── Seasonal.tsx, SeasonalClient.tsx  # seasonal layer (date-gated art)
 │   └── sections/         # page order: Hero, ReviewProof, TrustBand, Emergency,
 │                          # Intro, Services, Technology, Doctors, Reviews,
 │                          # NewPatients (+ FAQ), ScheduleCTA, Footer
 ├── data/
-│   ├── site.ts           # copy, hours, services, doctors, reviews, schema
-│   ├── service-pages.ts  # 20 treatment pages + metadata + FAQs
+│   ├── site.ts            # copy, hours, services, doctors, reviews, schema
+│   ├── service-pages.ts   # 24 treatment & hub pages + metadata + FAQs
 │   ├── service-enrichments.ts # office photos, review excerpts, comparison tables
-│   └── guides.ts         # 6 evergreen patient dental guides + FAQs
+│   ├── guides.ts          # 12 evergreen patient dental guides + FAQs
+│   ├── tools.ts           # 4 interactive patient tool definitions + FAQs
+│   ├── post-op.ts         # 4 day-by-day recovery trackers + FAQs
+│   ├── symptoms.ts        # 8 dental symptom triage pages + FAQs
+│   └── areas.ts           # 8 Northeast Sacramento community pages + FAQs
 └── lib/
     ├── analytics.ts      # Vercel path sanitization + custom event allowlist
     ├── seasonal.ts       # season dates + pre-paint head script (tested)

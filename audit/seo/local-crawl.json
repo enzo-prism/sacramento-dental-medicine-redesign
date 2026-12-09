@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:3107",
+  "base": "http://127.0.0.1:3109",
   "pages": [
     {
       "path": "/meet-dr-sheppard",
@@ -51,6 +51,71 @@
         "CollectionPage",
         "BreadcrumbList",
         "ItemList"
+      ]
+    },
+    {
+      "path": "/tools",
+      "status": 200,
+      "title": "Interactive Dental Planning Tools | Antelope & Sacramento",
+      "descriptionLength": 162,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "ItemList"
+      ]
+    },
+    {
+      "path": "/post-op",
+      "status": 200,
+      "title": "Dental Post-Op & Recovery Guides | Antelope & Sacramento",
+      "descriptionLength": 145,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "ItemList"
+      ]
+    },
+    {
+      "path": "/symptoms",
+      "status": 200,
+      "title": "Dental Symptoms & Tooth Pain Guide | Antelope & Sacramento",
+      "descriptionLength": 149,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "ItemList"
+      ]
+    },
+    {
+      "path": "/areas-we-serve",
+      "status": 200,
+      "title": "Areas We Serve Around Antelope & Sacramento, CA",
+      "descriptionLength": 153,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "ItemList"
+      ]
+    },
+    {
+      "path": "/facts",
+      "status": 200,
+      "title": "Verified Practice Facts | Sacramento Dental Medicine",
+      "descriptionLength": 151,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
       ]
     },
     {
@@ -383,6 +448,62 @@
       ]
     },
     {
+      "path": "/evening-dentist-antelope",
+      "status": 200,
+      "title": "Evening Dentist Antelope & Sacramento | Open Until 7 PM",
+      "descriptionLength": 147,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/emergency-root-canal",
+      "status": 200,
+      "title": "Emergency Root Canal Antelope & Sacramento | Endodontist",
+      "descriptionLength": 148,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/dental-bridges",
+      "status": 200,
+      "title": "Dental Bridges Antelope & Sacramento | Missing Teeth",
+      "descriptionLength": 148,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/dental-bonding",
+      "status": 200,
+      "title": "Dental Bonding Antelope & Sacramento | Chipped Teeth",
+      "descriptionLength": 147,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
       "path": "/guides/dental-implant-cost-factors-sacramento",
       "status": 200,
       "title": "Dental Implant Cost Factors | Antelope & Sacramento",
@@ -465,8 +586,420 @@
         "Article",
         "FAQPage"
       ]
+    },
+    {
+      "path": "/guides/invisalign-vs-braces-for-adults",
+      "status": 200,
+      "title": "Invisalign vs. Braces for Adults | Antelope Dentist",
+      "descriptionLength": 149,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/how-to-use-dental-benefits-before-year-end",
+      "status": 200,
+      "title": "Plan Dental Benefits Before Renewal | Antelope Dentist",
+      "descriptionLength": 153,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/how-long-do-dental-crowns-and-fillings-last",
+      "status": 200,
+      "title": "How Long Do Crowns & Fillings Last? | Antelope Dentist",
+      "descriptionLength": 151,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/signs-you-need-a-root-canal-beyond-pain",
+      "status": 200,
+      "title": "Signs You Need a Root Canal | Antelope Endodontist",
+      "descriptionLength": 155,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/single-tooth-implant-vs-dental-bridge",
+      "status": 200,
+      "title": "Dental Implant vs. Bridge | Antelope & Sacramento",
+      "descriptionLength": 146,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/guides/child-first-dental-visit-and-age-7-bite-check",
+      "status": 200,
+      "title": "Kids First Dental Visit & Age 7 Check | Antelope, CA",
+      "descriptionLength": 153,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/tools/dental-emergency-checker",
+      "status": 200,
+      "title": "Dental Emergency Checker | Antelope & Sacramento",
+      "descriptionLength": 146,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "WebApplication",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/tools/save-or-replace-tooth",
+      "status": 200,
+      "title": "Root Canal vs. Implant Explorer | Antelope Dentist",
+      "descriptionLength": 148,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "WebApplication",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/tools/comfort-planner",
+      "status": 200,
+      "title": "Dental Anxiety Comfort Planner | Antelope Dentist",
+      "descriptionLength": 147,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "WebApplication",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/tools/dental-cost-factors",
+      "status": 200,
+      "title": "Dental Estimate & Coverage Planner | Antelope, CA",
+      "descriptionLength": 145,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "WebApplication",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/post-op/wisdom-teeth",
+      "status": 200,
+      "title": "Wisdom Teeth Post-Op Care | Antelope & Sacramento",
+      "descriptionLength": 150,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/post-op/tooth-extraction",
+      "status": 200,
+      "title": "Tooth Extraction Post-Op Care | Antelope Dentist",
+      "descriptionLength": 147,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/post-op/root-canal",
+      "status": 200,
+      "title": "Root Canal Post-Op Instructions | Antelope Endodontist",
+      "descriptionLength": 146,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/post-op/dental-implants",
+      "status": 200,
+      "title": "Dental Implant Post-Op Care | Antelope & Sacramento",
+      "descriptionLength": 147,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/chipped-or-broken-tooth",
+      "status": 200,
+      "title": "Chipped or Broken Tooth Repair | Antelope Dentist",
+      "descriptionLength": 154,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/throbbing-tooth-pain-at-night",
+      "status": 200,
+      "title": "Throbbing Tooth Pain at Night | Antelope Dentist",
+      "descriptionLength": 147,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/swollen-gums-or-cheek",
+      "status": 200,
+      "title": "Swollen Gums or Cheek From a Tooth | Antelope, CA",
+      "descriptionLength": 150,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/crown-or-filling-fell-out",
+      "status": 200,
+      "title": "Crown or Filling Fell Out | Antelope Dentist",
+      "descriptionLength": 155,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/bleeding-gums-when-brushing",
+      "status": 200,
+      "title": "Bleeding Gums When Brushing | Antelope Dentist",
+      "descriptionLength": 154,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/sensitive-teeth-cold-hot",
+      "status": 200,
+      "title": "Sensitive Teeth to Cold or Hot | Antelope Dentist",
+      "descriptionLength": 151,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/jaw-clicking-and-morning-headaches",
+      "status": 200,
+      "title": "Jaw Clicking & Morning Headaches | Antelope Dentist",
+      "descriptionLength": 153,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/symptoms/wisdom-tooth-pain-and-swelling",
+      "status": 200,
+      "title": "Wisdom Tooth Pain & Swelling | Antelope Dentist",
+      "descriptionLength": 150,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "MedicalWebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/citrus-heights",
+      "status": 200,
+      "title": "Dentist Near Citrus Heights, CA | Open Until 7 PM",
+      "descriptionLength": 145,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/north-highlands",
+      "status": 200,
+      "title": "Dentist Near North Highlands, CA | Antelope Office",
+      "descriptionLength": 150,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/west-roseville",
+      "status": 200,
+      "title": "Dentist Near West Roseville | Evening & Root Canal Care",
+      "descriptionLength": 148,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/rio-linda-elverta",
+      "status": 200,
+      "title": "Dentist Near Rio Linda & Elverta, CA | Elverta Rd",
+      "descriptionLength": 140,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/carmichael",
+      "status": 200,
+      "title": "Dentist Near Carmichael, CA | Antelope Office",
+      "descriptionLength": 154,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/fair-oaks",
+      "status": 200,
+      "title": "Dentist Near Fair Oaks, CA | Antelope & Sacramento",
+      "descriptionLength": 150,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/orangevale",
+      "status": 200,
+      "title": "Dentist Near Orangevale, CA | Evening & Family Care",
+      "descriptionLength": 151,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
+    },
+    {
+      "path": "/areas-we-serve/folsom",
+      "status": 200,
+      "title": "Dentist Serving Folsom, CA | Antelope Endodontics & Care",
+      "descriptionLength": 151,
+      "schemaTypes": [
+        "Dentist",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ]
     }
   ],
-  "internalDestinations": 35,
+  "internalDestinations": 74,
   "checks": "metadata, canonical, social metadata, H1, image alts, JSON-LD, visible FAQ parity, reachability, links, fragments, robots, 404, privacy noindex, Googlebot parity"
 }

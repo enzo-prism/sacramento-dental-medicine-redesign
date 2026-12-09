@@ -63,11 +63,16 @@ loaded tag as well as skipping manual views.
 | Services directory | `/our-services` | Care overview |
 | New patients | `/new-patients` | Visit information |
 | Dental technology | `/technology` | Technology |
-| Patient guides (index & articles) | `/guides` | Patient guides |
+| Patient guides (index & 12 articles) | `/guides` | Patient guides |
+| Interactive tools (index & 4 tools) | `/tools` | Interactive tools |
+| Post-op recovery guides (index & 4 trackers) | `/post-op` | Recovery guides |
+| Dental symptom guides (index & 8 pages) | `/symptoms` | Symptom guides |
+| Areas served (index & 8 community pages) | `/areas-we-serve` | Areas served |
+| Canonical practice fact sheet | `/facts` | Practice facts |
 | Doctor biography | `/team` | Team |
 | Scheduling | `/conversion` | Contact page |
 | Wisdom-teeth paid landing | `/campaign` | Campaign landing |
-| Reviewed treatment pages (including `/dental-fillings`) | `/care` | Care information |
+| Reviewed treatment pages (23 treatment routes, incl. `/dental-fillings`, `/dental-bridges`, `/dental-bonding`, `/evening-dentist-antelope`, `/emergency-root-canal`) | `/care` | Care information |
 
 `/conversion` is a legacy aggregate path, **not a completed lead or key event**.
 Privacy, unknown routes and nonproduction hosts are excluded. No form values,

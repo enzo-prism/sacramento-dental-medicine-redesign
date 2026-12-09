@@ -11,8 +11,12 @@ import {
   trailingSlashRoutes,
   type SiteRedirect,
 } from "./redirects.ts";
+import { serviceAreaPages } from "../data/areas.ts";
 import { servicePages } from "../data/service-pages.ts";
 import { patientGuides } from "../data/guides.ts";
+import { postOpGuides } from "../data/post-op.ts";
+import { symptomPages } from "../data/symptoms.ts";
+import { interactiveTools } from "../data/tools.ts";
 
 const CANONICAL_HOST = new URL(CANONICAL_ORIGIN).host;
 const rules = siteRedirects();
@@ -97,10 +101,25 @@ describe("legacy URL redirects", () => {
     for (const { slug } of patientGuides) {
       assert.ok((trailingSlashRoutes as readonly string[]).includes(`guides/${slug}`), `missing /guides/${slug}/ redirect`);
     }
-    assert.ok((trailingSlashRoutes as readonly string[]).includes("technology"));
-    assert.ok((trailingSlashRoutes as readonly string[]).includes("guides"));
+    for (const { slug } of interactiveTools) {
+      assert.ok((trailingSlashRoutes as readonly string[]).includes(`tools/${slug}`), `missing /tools/${slug}/ redirect`);
+    }
+    for (const { slug } of postOpGuides) {
+      assert.ok((trailingSlashRoutes as readonly string[]).includes(`post-op/${slug}`), `missing /post-op/${slug}/ redirect`);
+    }
+    for (const { slug } of symptomPages) {
+      assert.ok((trailingSlashRoutes as readonly string[]).includes(`symptoms/${slug}`), `missing /symptoms/${slug}/ redirect`);
+    }
+    for (const { slug } of serviceAreaPages) {
+      assert.ok((trailingSlashRoutes as readonly string[]).includes(`areas-we-serve/${slug}`), `missing /areas-we-serve/${slug}/ redirect`);
+    }
+    for (const hub of ["technology", "guides", "tools", "post-op", "symptoms", "areas-we-serve", "facts"]) {
+      assert.ok((trailingSlashRoutes as readonly string[]).includes(hub), `missing /${hub}/ redirect`);
+    }
     assert.equal(match(rules, CANONICAL_HOST, "/preroll-lp"), "/our-services");
     assert.equal(match(rules, CANONICAL_HOST, "/services/dental-implants/"), "/dental-implants");
+    assert.equal(match(rules, CANONICAL_HOST, "/tmj"), "/bruxism");
+    assert.equal(match(rules, CANONICAL_HOST, "/evening-dentist"), "/evening-dentist-antelope");
     for (const { source } of legacyRedirects) {
       assert.ok(slashSources.has(source), source);
       assert.ok(slashSources.has(`${source}/`), `${source}/`);

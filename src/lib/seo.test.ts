@@ -11,8 +11,12 @@ import {
   serviceSearchCopy,
 } from "../data/service-pages.ts";
 import { contact, doctors, mediCalNotice, officeHours, officePhotos, structuredData } from "../data/site.ts";
+import { serviceAreaPages } from "../data/areas.ts";
 import { patientGuides } from "../data/guides.ts";
+import { postOpGuides } from "../data/post-op.ts";
 import { serviceEnrichments } from "../data/service-enrichments.ts";
+import { symptomPages } from "../data/symptoms.ts";
+import { interactiveTools } from "../data/tools.ts";
 import { wisdomTeethLanding } from "../data/wisdom-teeth-landing.ts";
 
 function faqsToJsonLd(faqs: { question: string; answer: string }[]) {
@@ -204,11 +208,23 @@ describe("search content integrity", () => {
     assert.equal(stamped.length, servicePages.length);
     const updatedDec1 = new Set(["dental-emergencies", "sedation-dentistry", "orthodontics", "invisalign"]);
     const updatedDec7 = new Set(["dental-fillings"]);
+    const updatedDec9 = new Set([
+      "evening-dentist-antelope",
+      "emergency-root-canal",
+      "dental-bridges",
+      "dental-bonding",
+    ]);
     for (const [slug, date] of stamped) {
       assert.ok(servicePageBySlug.has(slug), slug);
       assert.equal(
         date,
-        updatedDec7.has(slug) ? "2026-12-07" : updatedDec1.has(slug) ? "2026-12-01" : "2026-11-24",
+        updatedDec9.has(slug)
+          ? "2026-12-09"
+          : updatedDec7.has(slug)
+            ? "2026-12-07"
+            : updatedDec1.has(slug)
+              ? "2026-12-01"
+              : "2026-11-24",
         slug,
       );
     }
@@ -243,6 +259,31 @@ describe("search content integrity", () => {
       for (const faq of guide.faqs) {
         for (const link of faq.links ?? []) {
           assert.ok(faq.answer.includes(link.label), `${guide.slug}: ${faq.question} missing ${link.label}`);
+        }
+      }
+    }
+    for (const [label, items] of [
+      ["tools", interactiveTools],
+      ["post-op", postOpGuides],
+      ["symptoms", symptomPages],
+      ["areas", serviceAreaPages],
+    ] as const) {
+      assert.equal(new Set(items.map((item) => item.slug)).size, items.length, label);
+      assert.equal(new Set(items.map((item) => item.searchTitle)).size, items.length, label);
+      assert.equal(new Set(items.map((item) => item.searchDescription)).size, items.length, label);
+      for (const item of items) {
+        assert.ok(photoSet.has(item.officePhotoSrc), `${label}/${item.slug} invalid photo`);
+        assert.ok(item.searchTitle.length <= 60, `${label}/${item.slug} title > 60: ${item.searchTitle}`);
+        assert.ok(
+          item.searchDescription.length >= 120 && item.searchDescription.length <= 155,
+          `${label}/${item.slug} desc length ${item.searchDescription.length}`,
+        );
+        assert.ok(item.answerCapsule.length >= 120, `${label}/${item.slug} short answer capsule`);
+        assert.ok(item.faqs.length >= 3, `${label}/${item.slug} faqs`);
+        for (const faq of item.faqs) {
+          for (const link of faq.links ?? []) {
+            assert.ok(faq.answer.includes(link.label), `${label}/${item.slug}: missing ${link.label}`);
+          }
         }
       }
     }

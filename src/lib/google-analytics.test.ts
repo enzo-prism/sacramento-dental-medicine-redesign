@@ -9,8 +9,12 @@ import {
   sanitizeGoogleAnalyticsPath,
 } from "./google-analytics.ts";
 import { createGoogleAnalyticsController } from "./google-analytics-runtime.ts";
+import { serviceAreaPages } from "../data/areas.ts";
 import { servicePages } from "../data/service-pages.ts";
 import { patientGuides } from "../data/guides.ts";
+import { postOpGuides } from "../data/post-op.ts";
+import { symptomPages } from "../data/symptoms.ts";
+import { interactiveTools } from "../data/tools.ts";
 
 describe("Google Analytics measurement boundary", () => {
   it("uses only the authorized stream and production hosts", () => {
@@ -27,8 +31,25 @@ describe("Google Analytics measurement boundary", () => {
     assert.equal(sanitizeGoogleAnalyticsPath("/new-patients"), "/new-patients");
     assert.equal(sanitizeGoogleAnalyticsPath("/technology/"), "/technology");
     assert.equal(sanitizeGoogleAnalyticsPath("/guides/"), "/guides");
+    assert.equal(sanitizeGoogleAnalyticsPath("/tools/"), "/tools");
+    assert.equal(sanitizeGoogleAnalyticsPath("/post-op/"), "/post-op");
+    assert.equal(sanitizeGoogleAnalyticsPath("/symptoms/"), "/symptoms");
+    assert.equal(sanitizeGoogleAnalyticsPath("/areas-we-serve/"), "/areas-we-serve");
+    assert.equal(sanitizeGoogleAnalyticsPath("/facts/"), "/facts");
     for (const guide of patientGuides) {
       assert.equal(sanitizeGoogleAnalyticsPath(`/guides/${guide.slug}`), "/guides");
+    }
+    for (const tool of interactiveTools) {
+      assert.equal(sanitizeGoogleAnalyticsPath(`/tools/${tool.slug}`), "/tools");
+    }
+    for (const postOp of postOpGuides) {
+      assert.equal(sanitizeGoogleAnalyticsPath(`/post-op/${postOp.slug}`), "/post-op");
+    }
+    for (const symptom of symptomPages) {
+      assert.equal(sanitizeGoogleAnalyticsPath(`/symptoms/${symptom.slug}`), "/symptoms");
+    }
+    for (const area of serviceAreaPages) {
+      assert.equal(sanitizeGoogleAnalyticsPath(`/areas-we-serve/${area.slug}`), "/areas-we-serve");
     }
     for (const service of servicePages) {
       assert.equal(sanitizeGoogleAnalyticsPath(`/${service.slug}`), service.slug === "our-services" ? "/our-services" : "/care");

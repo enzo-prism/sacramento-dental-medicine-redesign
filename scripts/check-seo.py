@@ -2,6 +2,7 @@
 Usage: python3 scripts/check-seo.py [base URL] [JSON output path]
 """
 import concurrent.futures
+from datetime import date, datetime
 from html.parser import HTMLParser
 import json
 import sys
@@ -66,21 +67,32 @@ def flatten(data):
 
 status, sitemap, _, _ = fetch("/sitemap.xml")
 assert status == 200
-urls = [node.text for node in ET.fromstring(sitemap).iter() if node.tag.endswith("}loc")]
+entries = ET.fromstring(sitemap).findall("{*}url")
+urls = [entry.findtext("{*}loc") for entry in entries]
+for entry in entries:
+    modified = entry.findtext("{*}lastmod")
+    assert modified, ("missing lastmod", entry.findtext("{*}loc"))
+    modified_date = datetime.fromisoformat(modified.replace("Z", "+00:00")).date()
+    assert modified_date <= date.today(), (entry.findtext("{*}loc"), modified)
 assert urls and len(set(urls)) == len(urls)
-assert all(url.startswith(ORIGIN) for url in urls)
 paths = [urlsplit(url).path or "/" for url in urls]
+assert len(set(paths)) == len(paths), "duplicate sitemap paths"
+for url, path in zip(urls, paths):
+    assert url == ORIGIN + path or (path == "/" and url == ORIGIN), ("noncanonical sitemap URL", url)
 pages = {}
 results = []
 for path, (status, html, headers, final) in zip(paths, concurrent.futures.ThreadPoolExecutor(max_workers=6).map(fetch, paths)):
     assert status == 200, (path, status)
-    assert urlsplit(final).path in (path, "" if path == "/" else path), (path, final)
+    assert final == BASE + path, (path, "unexpected redirect", final)
     page = Page(html)
     pages[path] = page
     assert page.h1 == 1, (path, "h1", page.h1)
     assert page.title and page.meta.get("description"), (path, "missing metadata")
     assert len(page.canonicals) == 1 and page.canonicals[0].rstrip("/") == (ORIGIN + path).rstrip("/"), (path, page.canonicals)
-    assert "noindex" not in page.meta.get("robots", "") + headers.get("X-Robots-Tag", ""), path
+    directives = [page.meta.get("robots", ""), page.meta.get("googlebot", "")]
+    directives.extend(value for key, value in headers.items() if key.lower() == "x-robots-tag")
+    for directive in directives:
+        assert not {"noindex", "none"}.intersection(directive.lower().replace(",", " ").split()), (path, directive)
     assert page.meta.get("og:url", "").rstrip("/") == (ORIGIN + path).rstrip("/"), (path, "og:url")
     assert page.meta.get("og:image") and page.meta.get("twitter:image"), (path, "social images")
     assert all("alt" in image for image in page.images), (path, "missing image alt")
@@ -128,13 +140,14 @@ status, robots, _, _ = fetch("/robots.txt")
 assert status == 200 and "Disallow: /" not in robots and ORIGIN + "/sitemap.xml" in robots
 status, _, _, _ = fetch("/definitely-not-a-real-dental-page")
 assert status == 404, ("soft 404", status)
-status, privacy, _, _ = fetch("/privacy-practices/")
-assert status == 200 and "noindex" in Page(privacy).meta.get("robots", "")
+for excluded in ("/privacy-practices/", "/wisdom-teeth-removal-sacramento"):
+    status, html, _, _ = fetch(excluded)
+    assert excluded not in paths and status == 200 and "noindex" in Page(html).meta.get("robots", ""), excluded
 for path in ("/", "/dental-implants", "/new-patients"):
     status, html, _, _ = fetch(path, "Googlebot")
     page = Page(html)
     assert status == 200 and page.title == pages[path].title and page.canonicals == pages[path].canonicals
-summary = {"base": BASE, "pages": results, "internalDestinations": len(internal), "checks": "metadata, canonical, social metadata, H1, image alts, JSON-LD, visible FAQ parity, reachability, links, fragments, robots, 404, privacy noindex, Googlebot parity"}
+summary = {"base": BASE, "pages": results, "internalDestinations": len(internal), "checks": "metadata, canonical, social metadata, H1, image alts, JSON-LD, visible FAQ parity, reachability, links, fragments, robots, 404, privacy and campaign noindex, Googlebot parity"}
 if len(sys.argv) > 2:
     with open(sys.argv[2], "w") as file: json.dump(summary, file, indent=2)
 print(f"PASS: {len(paths)} indexable pages, {len(internal)} internal destinations; {summary['checks']}")

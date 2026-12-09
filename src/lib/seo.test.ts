@@ -206,28 +206,14 @@ describe("search content integrity", () => {
     const stamped = [...sitemap.matchAll(/^\s+"([a-z-]+)": "(\d{4}-\d{2}-\d{2})",$/gm)]
       .map(([, slug, date]) => [slug, date]);
     assert.equal(stamped.length, servicePages.length);
-    const updatedDec1 = new Set(["dental-emergencies", "sedation-dentistry", "orthodontics", "invisalign"]);
-    const updatedDec7 = new Set(["dental-fillings"]);
-    const updatedDec9 = new Set([
-      "evening-dentist-antelope",
-      "emergency-root-canal",
-      "dental-bridges",
-      "dental-bonding",
-    ]);
-    for (const [slug, date] of stamped) {
-      assert.ok(servicePageBySlug.has(slug), slug);
-      assert.equal(
-        date,
-        updatedDec9.has(slug)
-          ? "2026-12-09"
-          : updatedDec7.has(slug)
-            ? "2026-12-07"
-            : updatedDec1.has(slug)
-              ? "2026-12-01"
-              : "2026-11-24",
-        slug,
-      );
+    const dates = new Map(stamped.map(([slug, date]) => [slug, date]));
+    for (const { slug } of servicePages) {
+      const date = dates.get(slug);
+      assert.ok(date, `Missing sitemap date for ${slug}`);
+      assert.equal(new Date(date).toISOString().slice(0, 10), date, slug);
+      assert.ok(date >= "2026-12-07", `Predates the service content update: ${slug}`);
     }
+    assert.equal(dates.get("our-services"), "2026-12-09");
     assert.doesNotMatch(sitemap, /wisdom-teeth-removal-sacramento/);
     assert.deepEqual(
       wisdomTeethLanding.relatedLinks.map((link) => link.href),

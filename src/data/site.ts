@@ -23,13 +23,26 @@ export const formspreeEndpoint = "https://formspree.io/f/xvkpdvyz";
 export const seo = {
   title: "Antelope & Sacramento Dentist | Sacramento Dental Medicine",
   description:
-    "Family, cosmetic, implant, root canal & emergency dentist in Antelope, CA, serving Sacramento & Roseville. Open until 7 PM Wed & Thu: (916) 727-6453.",
+    "Privately owned by Dr. Narodovich. Family, implant, wisdom teeth & emergency dentist in Antelope, serving Sacramento. Open until 7 PM Wed & Thu: (916) 727-6453.",
   ogTitle: "Family & Cosmetic Dentist in Antelope, CA | Sacramento Dental Medicine",
   ogDescription:
     "Calm, honest family, cosmetic, implant, root canal, and emergency dental care at 4320 Elverta Rd #3 in Antelope, serving Greater Sacramento.",
   ogImageAlt:
     "Sacramento Dental Medicine: Family, cosmetic, restorative, and emergency dentist in Antelope, California.",
 };
+
+/**
+ * Ownership lines for patients. Always "Dr. Narodovich"; never Mike/Michael.
+ * Warm and confident — a reason to choose this office, not a swipe at others.
+ */
+export const ownership = {
+  hero:
+    "Privately owned and locally run by Dr. Narodovich. No corporate or private-equity owners, just your neighborhood dental team.",
+  doctor:
+    "Sacramento Dental Medicine is privately owned and locally run by Dr. Narodovich — no corporate or private-equity owners, just your neighborhood dental team.",
+  doctorsIntro:
+    "Privately owned and locally run by Dr. Narodovich, with two familiar doctors under one roof in Antelope — family and cosmetic dentistry plus in-house specialist root canal care.",
+} as const;
 
 // Contact + conversion targets ----------------------------------------------
 export const contact = {
@@ -355,6 +368,7 @@ export const doctors: Doctor[] = [
     education: ["The Ohio State University, Bachelor of Science", "Temple University, Doctor of Dental Medicine"],
     bio: [
       "Dr. Michael Narodovich grew up in Cleveland, Ohio, earned his Bachelor of Science at The Ohio State University, and completed his Doctor of Dental Medicine degree at Temple University in Philadelphia before putting down roots in Northern California.",
+      ownership.doctor,
       "Here on Elverta Road, Dr. Mike cares for whole families—from a toddler's first look-around to cosmetic smile planning and long-overdue checkups. If dental visits have ever left you tense, brushed off, or embarrassed about how much time has passed, tell us upfront. We start with a real conversation, not a lecture.",
       "Every plan begins with an honest exam: we show you what we find, separate what needs attention now from what can wait, and walk through comfort choices—including computer-guided local numbing and any sedation options appropriate for your health history and procedure—before you commit to a thing.",
     ],
@@ -655,6 +669,8 @@ export const structuredData = {
   // (socialProof.moreReviewsUrl), not a geocoded estimate.
   geo: { "@type": "GeoCoordinates", latitude: 38.7122668, longitude: -121.3634404 },
   name: contact.practiceName,
+  description:
+    "Sacramento Dental Medicine is privately owned and locally run by Dr. Narodovich in Antelope, CA. Family, implant, wisdom teeth, and emergency dental care for Sacramento and nearby communities — no corporate or private-equity owners, just your neighborhood dental team.",
   telephone: "+1-916-727-6453",
   email: contact.email,
   contactPoint: {

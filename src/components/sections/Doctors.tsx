@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionLabel } from "@/components/SectionLabel";
-import { contact, doctors } from "@/data/site";
+import { contact, doctors, ownership } from "@/data/site";
 
 export function Doctors() {
   return (
@@ -11,7 +11,7 @@ export function Doctors() {
         <SectionLabel
           eyebrow="Meet your Antelope dentists"
           title="Dr. Michael Narodovich and endodontist Dr. Lucas Sheppard."
-          intro="No corporate conveyor belt or rotating cast of strangers—just two familiar doctors under one roof in Antelope, combining family and cosmetic dentistry with in-house specialist root canal care."
+          intro={ownership.doctorsIntro}
         />
 
         <div className="mt-12 flex flex-col gap-8 md:gap-10">

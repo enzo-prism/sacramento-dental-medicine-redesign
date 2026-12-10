@@ -10,7 +10,7 @@ import {
   servicePages,
   serviceSearchCopy,
 } from "../data/service-pages.ts";
-import { contact, doctors, mediCalNotice, officeHours, officePhotos, structuredData } from "../data/site.ts";
+import { contact, doctors, mediCalNotice, officeHours, officePhotos, ownership, seo, structuredData } from "../data/site.ts";
 import { serviceAreaPages } from "../data/areas.ts";
 import { patientGuides } from "../data/guides.ts";
 import { postOpGuides } from "../data/post-op.ts";
@@ -298,5 +298,48 @@ describe("search content integrity", () => {
       assert.equal(minutes(day.opens), officeHours[index + 1]?.open);
       assert.equal(minutes(day.closes), officeHours[index + 1]?.close);
     }
+  });
+
+  it("names private local ownership in home meta, Dentist JSON-LD, and doctor copy", () => {
+    assert.ok(
+      seo.description.length >= 150 && seo.description.length <= 160,
+      `home meta length ${seo.description.length}: ${seo.description}`,
+    );
+    for (const keyword of ["Antelope", "Sacramento", "implant", "wisdom teeth", "emergency", "Dr. Narodovich"]) {
+      assert.match(seo.description, new RegExp(keyword.replace(".", "\\.")));
+    }
+    assert.match(structuredData.description, /privately owned and locally run by Dr\. Narodovich/i);
+    assert.match(structuredData.description, /Antelope/);
+    assert.match(structuredData.description, /Sacramento/);
+    assert.match(structuredData.description, /implant/i);
+    assert.match(structuredData.description, /wisdom teeth/i);
+    assert.match(structuredData.description, /emergency/i);
+    assert.equal(
+      ownership.hero,
+      "Privately owned and locally run by Dr. Narodovich. No corporate or private-equity owners, just your neighborhood dental team.",
+    );
+    assert.equal(
+      ownership.doctor,
+      "Sacramento Dental Medicine is privately owned and locally run by Dr. Narodovich — no corporate or private-equity owners, just your neighborhood dental team.",
+    );
+    assert.ok(doctors[0]?.bio.includes(ownership.doctor));
+    assert.equal(doctors[0]?.bio.filter((paragraph) => paragraph === ownership.doctor).length, 1);
+    assert.ok(!doctors[1]?.bio.includes(ownership.doctor));
+
+    const newCopy = [
+      seo.description,
+      structuredData.description,
+      ownership.hero,
+      ownership.doctor,
+      ownership.doctorsIntro,
+    ].join("\n");
+    assert.doesNotMatch(newCopy, /\bMike\b|\bMichael\b|Prism|DSO|Aspen|Heartland|Pacific Dental/i);
+
+    const hero = readFileSync(join(process.cwd(), "src/components/sections/Hero.tsx"), "utf8");
+    const doctorsSection = readFileSync(join(process.cwd(), "src/components/sections/Doctors.tsx"), "utf8");
+    assert.match(hero, /data-ownership-line/);
+    assert.match(hero, /ownership\.hero/);
+    assert.match(doctorsSection, /ownership\.doctorsIntro/);
+    assert.doesNotMatch(doctorsSection, /corporate conveyor belt/);
   });
 });

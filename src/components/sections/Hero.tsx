@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { CalendarDays, MapPin, Phone } from "lucide-react";
-import { contact, imagery } from "@/data/site";
+import { CalendarDays, Home, MapPin, Phone } from "lucide-react";
+import { contact, imagery, ownership } from "@/data/site";
 import {
   HeroBough,
   HeroEve,
@@ -25,6 +25,13 @@ export function Hero() {
           <p className="flex items-center gap-2 text-sm font-medium text-ink-faint">
             <MapPin className="size-4 shrink-0 text-brand-deep" aria-hidden="true" />
             Sacramento Dental Medicine · {contact.addressLine1}, Antelope, CA
+          </p>
+          <p
+            data-ownership-line
+            className="mt-3 flex max-w-xl items-start gap-2 text-pretty text-sm font-medium leading-6 text-brand-ink"
+          >
+            <Home className="mt-0.5 size-4 shrink-0 text-brand-deep" aria-hidden="true" />
+            {ownership.hero}
           </p>
 
           <h1 className="mt-5 font-display text-[clamp(1.85rem,8vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink text-balance lg:text-[clamp(2.6rem,4.4vw,3.6rem)]">

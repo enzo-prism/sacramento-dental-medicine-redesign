@@ -44,6 +44,8 @@ describe("llms.txt", () => {
       assert.equal(text.includes(`${productionDomain}${path}/`), false, `trailing slash on ${path}`);
     }
     assert.match(text, /\[Dr\. Narodovich\]/);
+    assert.ok(text.includes(`${productionDomain}/wisdom-teeth`));
+    assert.doesNotMatch(text, /wisdom-teeth-removal-sacramento/);
     assert.doesNotMatch(text, forbidden);
   });
 
@@ -70,6 +72,8 @@ describe("llms.txt", () => {
     assert.ok(text.includes(`${productionDomain}/llms.txt`));
     assert.ok(text.includes("CBCT 3D imaging"));
     assert.ok(text.includes("The Wand STA"));
+    assert.ok(text.includes(`${productionDomain}/wisdom-teeth`));
+    assert.doesNotMatch(text, /wisdom-teeth-removal-sacramento/);
     assert.doesNotMatch(text, forbidden);
   });
 });

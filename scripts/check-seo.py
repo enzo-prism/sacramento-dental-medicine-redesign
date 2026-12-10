@@ -13,9 +13,6 @@ import xml.etree.ElementTree as ET
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3100").rstrip("/")
 ORIGIN = "https://sacramentodentalmedicine.com"
-# Paid campaign landing: listed in sitemap.xml, still noindex, and not
-# required to be reachable from the rest of the site.
-CAMPAIGN_LANDING = "/wisdom-teeth-removal-sacramento"
 
 class Page(HTMLParser):
     def __init__(self, html):
@@ -94,11 +91,8 @@ for path, (status, html, headers, final) in zip(paths, concurrent.futures.Thread
     assert len(page.canonicals) == 1 and page.canonicals[0].rstrip("/") == (ORIGIN + path).rstrip("/"), (path, page.canonicals)
     directives = [page.meta.get("robots", ""), page.meta.get("googlebot", "")]
     directives.extend(value for key, value in headers.items() if key.lower() == "x-robots-tag")
-    if path == CAMPAIGN_LANDING:
-        assert "noindex" in page.meta.get("robots", "").lower(), (path, "campaign landing must stay noindex")
-    else:
-        for directive in directives:
-            assert not {"noindex", "none"}.intersection(directive.lower().replace(",", " ").split()), (path, directive)
+    for directive in directives:
+        assert not {"noindex", "none"}.intersection(directive.lower().replace(",", " ").split()), (path, directive)
     assert page.meta.get("og:url", "").rstrip("/") == (ORIGIN + path).rstrip("/"), (path, "og:url")
     assert page.meta.get("og:image") and page.meta.get("twitter:image"), (path, "social images")
     assert all("alt" in image for image in page.images), (path, "missing image alt")
@@ -138,8 +132,7 @@ while True:
                 found.add(target.path or "/")
     if found == reachable: break
     reachable = found
-orphans = set(paths) - reachable
-assert orphans <= {CAMPAIGN_LANDING}, ("orphan routes", orphans)
+assert reachable == set(paths), ("orphan routes", set(paths) - reachable)
 for path in internal - set(paths):
     status, _, _, _ = fetch(path)
     assert status == 200, (path, "broken internal link", status)
@@ -147,16 +140,14 @@ status, robots, _, _ = fetch("/robots.txt")
 assert status == 200 and "Disallow: /" not in robots and ORIGIN + "/sitemap.xml" in robots
 status, _, _, _ = fetch("/definitely-not-a-real-dental-page")
 assert status == 404, ("soft 404", status)
-for excluded in ("/privacy-practices/",):
+for excluded in ("/privacy-practices/", "/wisdom-teeth-removal-sacramento"):
     status, html, _, _ = fetch(excluded)
     assert excluded not in paths and status == 200 and "noindex" in Page(html).meta.get("robots", ""), excluded
-status, html, _, _ = fetch(CAMPAIGN_LANDING)
-assert CAMPAIGN_LANDING in paths and status == 200 and "noindex" in Page(html).meta.get("robots", ""), CAMPAIGN_LANDING
 for path in ("/", "/dental-implants", "/new-patients"):
     status, html, _, _ = fetch(path, "Googlebot")
     page = Page(html)
     assert status == 200 and page.title == pages[path].title and page.canonicals == pages[path].canonicals
-summary = {"base": BASE, "pages": results, "internalDestinations": len(internal), "checks": "metadata, canonical, social metadata, H1, image alts, JSON-LD, visible FAQ parity, reachability, links, fragments, robots, 404, privacy noindex, campaign landing listed but noindex, Googlebot parity"}
+summary = {"base": BASE, "pages": results, "internalDestinations": len(internal), "checks": "metadata, canonical, social metadata, H1, image alts, JSON-LD, visible FAQ parity, reachability, links, fragments, robots, 404, privacy and campaign noindex, Googlebot parity"}
 if len(sys.argv) > 2:
     with open(sys.argv[2], "w") as file: json.dump(summary, file, indent=2)
 print(f"PASS: {len(paths)} indexable pages, {len(internal)} internal destinations; {summary['checks']}")

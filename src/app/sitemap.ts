@@ -5,7 +5,6 @@ import { postOpGuides } from "@/data/post-op";
 import { servicePages } from "@/data/service-pages";
 import { symptomPages } from "@/data/symptoms";
 import { interactiveTools } from "@/data/tools";
-import { WISDOM_TEETH_LANDING_PATH } from "@/data/wisdom-teeth-landing";
 import { siteUrl } from "@/lib/site-url";
 
 // Bump a date only when that page's own content or search listing changes.
@@ -68,12 +67,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${siteUrl}/meet-dr-narodovich`,
       lastModified: "2026-12-07",
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}${WISDOM_TEETH_LANDING_PATH}`,
-      lastModified: "2026-12-10",
       changeFrequency: "monthly",
       priority: 0.8,
     },

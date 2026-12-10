@@ -15,6 +15,12 @@ describe("wisdom teeth landing content", () => {
     assert.match(page, /robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/);
     assert.match(sitemap, /WISDOM_TEETH_LANDING_PATH/);
     assert.match(sitemap, /\$\{siteUrl\}\$\{WISDOM_TEETH_LANDING_PATH\}/);
+    const checker = readFileSync(join(process.cwd(), "scripts/check-seo.py"), "utf8");
+    assert.match(checker, /CAMPAIGN_LANDING = "\/wisdom-teeth-removal-sacramento"/);
+    assert.match(checker, /CAMPAIGN_LANDING in paths/);
+    assert.match(checker, /campaign landing must stay noindex/);
+    assert.match(checker, /orphans <= \{CAMPAIGN_LANDING\}/);
+    assert.doesNotMatch(checker, /"\/privacy-practices\/", "\/wisdom-teeth-removal-sacramento"/);
     assert.doesNotMatch(sitemap, /2026-10-23/);
     assert.match(sitemap, /2026-11-24/);
     assert.match(page, /Ready to get checked\?/);

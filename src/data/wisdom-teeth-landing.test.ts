@@ -13,7 +13,8 @@ describe("wisdom teeth landing content", () => {
     );
     const sitemap = readFileSync(join(process.cwd(), "src/app/sitemap.ts"), "utf8");
     assert.match(page, /robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/);
-    assert.doesNotMatch(sitemap, /wisdom-teeth-removal-sacramento/);
+    assert.match(sitemap, /WISDOM_TEETH_LANDING_PATH/);
+    assert.match(sitemap, /\$\{siteUrl\}\$\{WISDOM_TEETH_LANDING_PATH\}/);
     assert.doesNotMatch(sitemap, /2026-10-23/);
     assert.match(sitemap, /2026-11-24/);
     assert.match(page, /Ready to get checked\?/);

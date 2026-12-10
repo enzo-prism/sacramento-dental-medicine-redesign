@@ -214,7 +214,10 @@ describe("search content integrity", () => {
       assert.ok(date >= "2026-12-07", `Predates the service content update: ${slug}`);
     }
     assert.equal(dates.get("our-services"), "2026-12-09");
-    assert.doesNotMatch(sitemap, /wisdom-teeth-removal-sacramento/);
+    assert.match(sitemap, /from "@\/lib\/site-url"/);
+    assert.match(sitemap, /\$\{siteUrl\}\$\{WISDOM_TEETH_LANDING_PATH\}/);
+    assert.match(sitemap, /lastModified: "2026-12-10"/);
+    assert.doesNotMatch(sitemap, /privacy-practices|preroll-lp|contact-us/);
     assert.deepEqual(
       wisdomTeethLanding.relatedLinks.map((link) => link.href),
       ["/wisdom-teeth", "/tooth-extractions"],

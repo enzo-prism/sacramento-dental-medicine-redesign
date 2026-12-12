@@ -74,6 +74,7 @@ export const imagery = {
   logo: "/images/logo-mark.png",
   logoFull: "/images/logo-full-on-dark.png",
   hero: "/images/hero.webp",
+  team: "/images/team-group.webp",
   care: "/images/waiting.webp",
   stillLife: "/images/still-life.webp",
   narodovich: "/images/dr-narodovich.webp",

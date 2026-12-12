@@ -21,6 +21,11 @@ describe("office photos", () => {
     }
   });
 
+  it("has a dedicated team photo for the home hero", () => {
+    assert.equal(imagery.team, "/images/team-group.webp");
+    assert.ok(existsSync(join(process.cwd(), "public", imagery.team)));
+  });
+
   it("does not replace portraits or the logo", () => {
     assert.equal(imagery.logo, "/images/logo-mark.png");
     assert.equal(imagery.logoFull, "/images/logo-full-on-dark.png");

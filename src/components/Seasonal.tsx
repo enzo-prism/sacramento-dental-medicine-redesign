@@ -124,7 +124,7 @@ export function HeroBough() {
   return (
     <div
       aria-hidden="true"
-      className="sdm-season-only sdm-bough pointer-events-none absolute right-1 top-[3.85rem] z-[3] w-[6.5rem] sm:w-32 lg:-right-6 lg:-top-12 lg:w-56 xl:-right-16 xl:-top-14 xl:w-64"
+      className="sdm-season-only sdm-bough pointer-events-none absolute -right-3 -top-5 z-[3] w-[28%] sm:-top-7 lg:-right-8 lg:-top-10 lg:w-[31%]"
     >
       <span className="sdm-bough-sway sdm-loop block">
         <span data-sdm-touch="bough" className="sdm-hit sdm-art sdm-art-bough block w-full" />
@@ -142,7 +142,7 @@ export function HeroTooth() {
   return (
     <div
       aria-hidden="true"
-      className="sdm-season-only sdm-tooth pointer-events-none absolute right-3 top-[7.35rem] z-[11] w-[2.9rem] sm:right-4 sm:top-[7.6rem] sm:w-[3.5rem] lg:-left-[3.4rem] lg:bottom-8 lg:right-auto lg:top-auto lg:z-auto lg:w-[4.75rem] xl:-left-[4.5rem] xl:w-[5.5rem]"
+      className="sdm-season-only sdm-tooth pointer-events-none absolute -right-2 bottom-3 z-[11] w-[11%] sm:-right-3 lg:-left-[3.4rem] lg:bottom-8 lg:right-auto lg:top-auto lg:z-auto lg:w-[4.75rem] xl:-left-[4.5rem] xl:w-[5.5rem]"
     >
       <span data-sdm-touch="tooth" className="sdm-hit sdm-tooth-hop block">
         <ToothInBeanie shadow className="sdm-tooth-peek block w-full" />
@@ -161,9 +161,9 @@ const glints: CSSProperties[] = [
   { left: "8%", bottom: "-1.6rem", width: 16, animationDelay: "1.3s" },
 ];
 const phoneGlints: CSSProperties[] = [
-  { left: "47%", top: "4.55rem", width: 14, animationDelay: "0.3s" },
-  { left: "69%", top: "4.45rem", width: 10, animationDelay: "1.2s" },
-  { left: "26%", top: "4.6rem", width: 9, animationDelay: "0.8s" },
+  { left: "47%", top: "-0.8rem", width: 14, animationDelay: "0.3s" },
+  { left: "69%", top: "-0.9rem", width: 10, animationDelay: "1.2s" },
+  { left: "26%", top: "-0.75rem", width: 9, animationDelay: "0.8s" },
 ];
 
 /**
@@ -190,8 +190,8 @@ export function HeroNewYear() {
  */
 export function HeroEve() {
   return (
-    <div aria-hidden="true" className="sdm-season-only sdm-eve pointer-events-none absolute inset-x-0 top-[4.25rem] z-[2] h-24 overflow-hidden lg:inset-0 lg:h-auto lg:rounded-[22px]">
-      <span className="sdm-comet absolute left-0 top-[34%] block lg:top-[20%]">
+    <div aria-hidden="true" className="sdm-season-only sdm-eve pointer-events-none absolute inset-x-0 top-0 z-[2] h-1/4 overflow-hidden">
+      <span className="sdm-comet absolute left-0 top-[38%] block">
         <span className="sdm-comet-tail absolute right-[0.55rem] top-1/2 block" />
         <GoldStar className="sdm-comet-star relative block size-6 text-[#fff1c4] lg:size-10" />
       </span>

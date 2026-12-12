@@ -418,7 +418,7 @@ export function HeroSeasonController() {
           aria-label="Pause holiday animations"
           title={paused ? "Play holiday animations" : "Pause holiday animations"}
           onClick={toggle}
-          className="sdm-season-only sdm-pause absolute left-4 top-[4.75rem] z-[12] size-8 rounded-full border border-white/70 text-brand-ink shadow-[0_4px_14px_rgba(13,27,46,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep lg:bottom-3 lg:left-auto lg:right-3 lg:top-auto"
+          className="sdm-season-only sdm-pause absolute left-2 top-2 z-[12] size-8 rounded-full border border-white/70 text-brand-ink shadow-[0_4px_14px_rgba(13,27,46,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep lg:bottom-5 lg:left-auto lg:right-8 lg:top-auto"
         >
           <span className="grid size-full place-items-center">
             <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[1.15rem]">
@@ -568,11 +568,11 @@ export function HeroLights() {
         </div>
         <span data-sdm-touch="strand" className="sdm-hit absolute left-[2%] right-[24%] top-0 h-14" />
       </div>
-      <div className="sdm-strand absolute inset-x-0 top-[4.25rem] z-[2] h-16 sm:hidden">
+      <div className="sdm-strand absolute inset-x-0 top-0 z-[2] h-12 sm:hidden">
         <LightStrand variant="m" />
         <span data-sdm-touch="strand" className="sdm-hit absolute left-14 right-28 top-1 h-10" />
       </div>
-      <div className="sdm-strand absolute inset-x-0 top-[4.25rem] z-[2] hidden h-16 sm:block lg:hidden">
+      <div className="sdm-strand absolute inset-x-0 top-0 z-[2] hidden h-16 sm:block lg:hidden">
         <LightStrand variant="t" />
         <span data-sdm-touch="strand" className="sdm-hit absolute left-14 right-36 top-1 h-10" />
       </div>
@@ -582,10 +582,10 @@ export function HeroLights() {
 
 export function HeroGlow() {
   return (
-    <div aria-hidden="true" className="sdm-season-only pointer-events-none absolute inset-0 overflow-hidden lg:rounded-[22px]">
-      <span className="sdm-wash absolute inset-x-0 top-0 h-[10.5rem] lg:inset-0 lg:h-auto" />
-      <span className="sdm-pools sdm-pools--m absolute inset-x-0 top-[4.25rem] h-24" style={{ backgroundImage: PHONE_POOLS }} />
-      <span className="sdm-pools sdm-pools--t absolute inset-x-0 top-[4.25rem] h-24" style={{ backgroundImage: TABLET_POOLS }} />
+    <div aria-hidden="true" className="sdm-season-only pointer-events-none absolute inset-x-0 top-0 h-1/4 overflow-hidden [mask-image:linear-gradient(black_40%,transparent)]">
+      <span className="sdm-wash absolute inset-0" />
+      <span className="sdm-pools sdm-pools--m absolute inset-x-0 top-0 h-24" style={{ backgroundImage: PHONE_POOLS }} />
+      <span className="sdm-pools sdm-pools--t absolute inset-x-0 top-0 h-24" style={{ backgroundImage: TABLET_POOLS }} />
       <span className="sdm-pools sdm-pools--d absolute inset-x-0 -top-1.5 hidden h-[60%] lg:block" style={{ backgroundImage: DESKTOP_POOLS }} />
     </div>
   );

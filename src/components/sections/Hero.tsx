@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CalendarDays, Home, MapPin, Phone } from "lucide-react";
+import { CalendarDays, Clock3, MapPin, Phone } from "lucide-react";
 import { contact, imagery, ownership } from "@/data/site";
 import {
   HeroBough,
@@ -15,83 +15,72 @@ import { HeroSeasonController, HeroSnow } from "@/components/SeasonalClient";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden pt-32 lg:pt-40"
-    >
-      <div className="container-x relative grid items-center gap-12 pb-16 sm:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-24">
-        <div className="relative z-10 max-w-3xl">
+    <section id="top" className="relative overflow-hidden pt-24 lg:pt-36">
+      <div className="container-x grid items-center gap-8 pb-12 lg:grid-cols-[46fr_54fr] lg:gap-16 lg:pb-20">
+        <div className="relative z-10 mx-auto max-w-xl text-center lg:text-left">
           <SeasonalGreeting />
-          <p className="flex items-center gap-2 text-sm font-medium text-ink-faint">
-            <MapPin className="size-4 shrink-0 text-brand-deep" aria-hidden="true" />
-            Sacramento Dental Medicine · {contact.addressLine1}, Antelope, CA
+          <p className="eyebrow text-brand-deep max-sm:tracking-[0.14em]! [[data-sdm-season]_&]:hidden!">
+            {contact.practiceName}
           </p>
-          <p
-            data-ownership-line
-            className="mt-3 flex max-w-xl items-start gap-2 text-pretty text-sm font-medium leading-6 text-brand-ink"
-          >
-            <Home className="mt-0.5 size-4 shrink-0 text-brand-deep" aria-hidden="true" />
-            {ownership.hero}
-          </p>
-
-          <h1 className="mt-5 font-display text-[clamp(1.85rem,8vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-ink text-balance lg:text-[clamp(2.6rem,4.4vw,3.6rem)]">
-            Family &amp; Cosmetic Dentist{" "}
+          <h1 className="mt-3 font-display text-[clamp(1.875rem,10vw,3.75rem)] font-semibold leading-[1.02] text-ink lg:text-[clamp(2.85rem,4.55vw,3.65rem)]">
+            Family &amp; cosmetic dentistry{" "}
             <span className="block text-brand-deep">
               in{" "}
               <span className="relative inline-block">
-                Antelope,
+                Antelope
                 <SeasonalUnderline />
-              </span>{" "}
-              CA.
+              </span>
+              , CA
             </span>
           </h1>
-
-          <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-            Calm, honest preventive, cosmetic, dental implant, root canal, and
-            emergency dental care under one roof—serving Antelope, Sacramento,
-            Roseville, Citrus Heights, North Highlands, and Folsom. Open until
-            7 PM Wednesdays and Thursdays.
+          <p
+            data-ownership-line
+            className="mx-auto mt-7 max-w-[45ch] text-pretty text-base leading-relaxed text-ink-soft lg:mx-0 lg:mt-9 lg:text-lg"
+          >
+            {ownership.hero.replace("Dr. Narodovich", "Dr.\u00a0Narodovich")}
           </p>
-
           <div
             data-mobile-cta-stop="hero"
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="hero-actions mt-6 flex flex-wrap justify-center gap-2 sm:gap-3 lg:mt-8 lg:justify-start"
           >
-            <a href={contact.bookingHref} className="btn btn-primary h-12 px-5 text-base">
-              <CalendarDays className="size-5" />
+            <a href={contact.bookingHref} className="btn btn-primary">
+              <CalendarDays className="size-5" aria-hidden="true" />
               Book online
             </a>
-            <a
-              href={contact.phoneHref}
-              className="btn btn-outline h-12 px-5 text-base"
-            >
-              <Phone className="size-5" />
+            <a href={contact.phoneHref} className="btn btn-outline">
+              <Phone className="size-5" aria-hidden="true" />
               {contact.phoneDisplay}
             </a>
           </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-ink-soft lg:justify-start">
+            <a href={contact.mapsHref} className="inline-flex items-center gap-1.5 hover:underline">
+              <MapPin className="size-4 text-brand-deep" aria-hidden="true" />
+              {contact.addressLine1}
+            </a>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock3 className="size-4 text-brand-deep" aria-hidden="true" />
+              Open until 7 PM Wed &amp; Thu
+            </span>
+          </div>
         </div>
 
-        <div className="absolute inset-x-0 -top-32 h-72 lg:relative lg:inset-auto lg:col-start-2 lg:row-start-1 lg:h-auto">
-          <div
-            aria-hidden="true"
-            className="absolute -inset-6 hidden rounded-[32px] bg-brand-tint/50 blur-2xl lg:block"
-          />
+        <div className="relative row-start-1 mx-auto w-full max-w-xl rounded-[22px_22px_64px_22px] lg:rounded-br-[100px] lg:col-start-2 lg:max-w-none">
+          <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2 rounded-[inherit] bg-brand-tint lg:translate-x-4 lg:translate-y-4" />
           <HeroTooth />
-          <div className="relative h-full w-full lg:aspect-[4/3] lg:overflow-hidden lg:rounded-[22px] lg:shadow-xl">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[inherit]">
             <Image
-              src={imagery.hero}
-              alt="Sunlit contemporary treatment room — atmospheric photography, not the Elverta Road office"
+              src={imagery.team}
+              alt="The Sacramento Dental Medicine team in Antelope"
               fill
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 1280px) 544px, (min-width: 1024px) calc(47.5vw - 65px), 100vw"
-              className="object-cover object-center opacity-30 lg:opacity-100"
+              sizes="(min-width: 1280px) 614px, (min-width: 1024px) calc(54vw - 78px), (min-width: 640px) 576px, calc(100vw - 40px)"
+              className="object-cover"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-canvas/20 via-canvas/80 to-canvas lg:hidden" />
             <HeroGlow />
+            <HeroSnow className="inset-x-0 top-0 h-1/4" />
+            <HeroEve />
           </div>
-          <HeroSnow className="inset-x-0 top-[4.25rem] h-[7.25rem] lg:inset-0 lg:h-auto lg:rounded-[22px]" />
-          <HeroEve />
           <HeroLights />
           <HeroBough />
           <HeroNewYear />

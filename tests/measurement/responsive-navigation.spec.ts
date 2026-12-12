@@ -44,3 +44,23 @@ test("keyboard users can reopen their privacy choice and return to settings", as
   await decline.press("Enter");
   await expect(settings).toBeFocused();
 });
+
+test("the full team photo leads the phone hero and sits beside the desktop heading", async ({ page }) => {
+  await page.goto("/?season=christmas");
+  const photo = page.locator("#top img");
+  await expect(photo).toHaveAttribute("alt", /Sacramento Dental Medicine team/);
+  await expect(photo).toHaveAttribute("src", /team-group\.webp/);
+  await expect(page.locator('#doctors img[src*="team-group"]')).toHaveCount(0);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const image = await photo.boundingBox();
+    const title = await page.locator("#top h1").boundingBox();
+    if (!image || !title) throw new Error("Missing hero content");
+    expect(image.width / image.height).toBeCloseTo(4 / 3, 2);
+    expect(image.x).toBeGreaterThanOrEqual(0);
+    expect(image.x + image.width).toBeLessThanOrEqual(width);
+    if (width < 1024) expect(image.y + image.height).toBeLessThan(title.y);
+    else expect(image.x).toBeGreaterThan(title.x + title.width);
+  }
+});

@@ -14,7 +14,20 @@ export function Doctors() {
           intro={ownership.doctorsIntro}
         />
 
-        <div className="mt-12 flex flex-col gap-8 md:gap-10">
+        <ScrollReveal
+          variant="fade"
+          className="relative mt-12 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line"
+        >
+          <Image
+            src="/images/team-group.webp"
+            alt="The Sacramento Dental Medicine team"
+            fill
+            sizes="(min-width: 1280px) 1200px, calc(100vw - 40px)"
+            className="object-cover"
+          />
+        </ScrollReveal>
+
+        <div className="mt-8 flex flex-col gap-8 md:mt-10 md:gap-10">
           {doctors.map((doctor) => (
             <article
               key={doctor.name}

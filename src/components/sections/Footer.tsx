@@ -1,3 +1,4 @@
+import PrismSignature from "./PrismSignature";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Mail, MapPin, Phone } from "lucide-react";
@@ -141,6 +142,7 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
             <p>Serving {contact.serviceArea.slice(0, 4).join(" · ")}</p>
           </div>
         </div>
+        <PrismSignature />
       </div>
     </footer>
   );

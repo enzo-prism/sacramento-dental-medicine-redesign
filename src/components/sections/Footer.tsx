@@ -4,14 +4,15 @@ import Link from "next/link";
 import { CalendarDays, Mail, MapPin, Phone } from "lucide-react";
 import { contact, featuredServiceNav, hours, imagery, navItems } from "@/data/site";
 import { OfficeEmail } from "@/components/OfficeEmail";
+import { SectionLink } from "@/components/SectionLink";
 import { FooterGreeting } from "@/components/Seasonal";
 
 /** `seasonal={false}` keeps seasonal decorations off sensitive pages. */
 export function Footer({ seasonal = true }: { seasonal?: boolean }) {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-night pb-24 text-white lg:pb-0">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-night text-white">
       <div className="container-x relative py-16 md:py-20">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.1fr_0.85fr_1fr_0.9fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] xl:gap-x-16">
           <div>
             <Link
               href="/"
@@ -30,7 +31,7 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
               {contact.tagline}. Familiar faces, honest plans, and an unhurried
               pace at every visit.
             </p>
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <Link href={contact.bookingHref} className="btn btn-primary">
                 <CalendarDays className="size-4" />
                 Book online
@@ -59,12 +60,12 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
                 { label: "Dr. Sheppard", href: "/meet-dr-sheppard" },
               ].map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <SectionLink
                     href={item.href}
                     className="inline-block py-1.5 text-white/70 transition hover:text-white"
                   >
                     {item.label}
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
             </ul>
@@ -99,27 +100,25 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
             </address>
             <a
               href={contact.emailHref}
-              className="mt-3 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[#d5e1f4] transition hover:text-white"
+              className="mt-3 flex w-fit items-center gap-1.5 py-2 text-sm font-semibold text-[#d5e1f4] transition hover:text-white"
             >
               <Mail className="size-4 shrink-0" />
               <OfficeEmail />
             </a>
             <a
               href={contact.mapsHref}
-              className="mt-3 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-[#d5e1f4] transition hover:text-white"
+              className="mt-3 flex w-fit items-center gap-1.5 py-2 text-sm font-semibold text-[#d5e1f4] transition hover:text-white"
             >
               <MapPin className="size-4" />
               Get directions
             </a>
-          </div>
 
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
+            <p className="mt-9 text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
               Hours
             </p>
             <ul className="mt-4 space-y-1.5 text-sm text-white/70">
               {hours.map((row) => (
-                <li key={row.day} className="flex justify-between gap-3">
+                <li key={row.day} className="flex justify-between gap-5 whitespace-nowrap">
                   <span className="text-white/60">{row.day}</span>
                   <span>{row.time}</span>
                 </li>
@@ -135,8 +134,8 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
             © {new Date().getFullYear()} {contact.practiceName}. All rights
             reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link href="/privacy-practices/" className="transition hover:text-white">
+          <div className="flex flex-wrap items-center gap-x-4">
+            <Link href="/privacy-practices/" className="py-2 transition hover:text-white">
               Privacy Practices
             </Link>
             <p>Serving {contact.serviceArea.slice(0, 4).join(" · ")}</p>

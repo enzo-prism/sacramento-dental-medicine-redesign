@@ -22,6 +22,7 @@ import {
   serviceSearchCopy,
   type ServicePage,
 } from "@/data/service-pages";
+import { inlineLabel } from "@/lib/inline-label";
 import { siteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/JsonLd";
 import { pageGraph, serviceJsonLd } from "@/lib/structured-data";
@@ -163,7 +164,7 @@ export default async function ServiceRoute({ params }: Props) {
 
             <aside className="rounded-[24px] border border-line bg-white p-6 shadow-[0_30px_80px_-55px_rgba(13,27,46,0.55)] sm:p-8">
               <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink">
-                {isEmergency ? "When to call our office" : `How ${service.navLabel.toLowerCase()} helps`}
+                {isEmergency ? "When to call our office" : `How ${inlineLabel(service.navLabel)} can help`}
               </h2>
               <ul className="mt-6 grid gap-4">
                 {service.benefits.map((benefit) => (
@@ -240,7 +241,7 @@ export default async function ServiceRoute({ params }: Props) {
           <div className="container-x">
             <p className="eyebrow text-brand-deep">Step by step</p>
             <h2 id="process-title" className="mt-4 max-w-2xl font-display text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
-              What to expect for {service.navLabel.toLowerCase()} in Antelope.
+              What to expect for {inlineLabel(service.navLabel)} in Antelope.
             </h2>
             <ol className="mt-10 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line md:grid-cols-3">
               {service.steps.map((step, index) => (
@@ -270,20 +271,20 @@ export default async function ServiceRoute({ params }: Props) {
                 {enrichment.comparison.intro}
               </p>
               <div className="mt-8 overflow-x-auto rounded-[20px] border border-line bg-white">
-                <table className="w-full min-w-[560px] text-left text-sm">
+                <table role="table" className="stack-table w-full text-left text-sm sm:min-w-[560px]">
                   <thead className="border-b border-line bg-canvas text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint">
                     <tr>
                       {enrichment.comparison.columns.map((col) => (
-                        <th key={col} className="px-5 py-4">{col}</th>
+                        <th key={col} scope="col" className="px-5 py-4">{col}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-line">
+                  <tbody role="rowgroup" className="divide-y divide-line">
                     {enrichment.comparison.rows.map(([col1, col2, col3]) => (
-                      <tr key={col1}>
-                        <td className="px-5 py-4 font-semibold text-ink">{col1}</td>
-                        <td className="px-5 py-4 text-ink-soft">{col2}</td>
-                        <td className="px-5 py-4 text-ink-soft">{col3}</td>
+                      <tr role="row" key={col1}>
+                        <th scope="row" role="rowheader" className="px-5 py-4 font-semibold text-ink">{col1}</th>
+                        <td role="cell" data-label={enrichment.comparison?.columns[1]} className="px-5 py-4 text-ink-soft">{col2}</td>
+                        <td role="cell" data-label={enrichment.comparison?.columns[2]} className="px-5 py-4 text-ink-soft">{col3}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -325,7 +326,7 @@ export default async function ServiceRoute({ params }: Props) {
             </div>
             <div className="divide-y divide-line border-y border-line">
               {service.faqs.map((faq, index) => (
-                <article id={`question-${index + 1}`} key={faq.question} className="py-6 first:pt-0 last:pb-0">
+                <article id={`question-${index + 1}`} key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
                   <FaqAnswer answer={faq.answer} links={faq.links} />
                 </article>

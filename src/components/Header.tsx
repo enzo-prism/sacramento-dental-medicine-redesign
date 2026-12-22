@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, ChevronRight, Menu, Phone, X } from "lucide-react";
+import { SectionLink } from "@/components/SectionLink";
 import { contact, featuredServiceNav, imagery, navItems } from "@/data/site";
 
 const FOCUSABLE_SELECTOR = [
@@ -27,6 +28,8 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const careMenuRef = useRef<HTMLDivElement>(null);
+  const careToggleRef = useRef<HTMLButtonElement>(null);
+  const careHovered = useRef(false);
 
   const closeAndRefocus = () => {
     setMenuOpen(false);
@@ -70,18 +73,21 @@ export function Header() {
   useEffect(() => {
     if (!careOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setCareOpen(false);
+      if (event.key !== "Escape") return;
+      // The panel is about to be hidden, so don't leave focus inside it.
+      if (careMenuRef.current?.contains(document.activeElement)) careToggleRef.current?.focus();
+      setCareOpen(false);
     };
-    const onPointerDown = (event: MouseEvent) => {
+    const onPointerDown = (event: PointerEvent) => {
       if (careMenuRef.current && !careMenuRef.current.contains(event.target as Node)) {
         setCareOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("pointerdown", onPointerDown);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("pointerdown", onPointerDown);
     };
   }, [careOpen]);
 
@@ -229,8 +235,22 @@ export function Header() {
                   key={item.href}
                   ref={careMenuRef}
                   className="relative flex items-center"
-                  onMouseEnter={() => setCareOpen(true)}
-                  onMouseLeave={() => setCareOpen(false)}
+                  // Hover is for mice only. A tap also fires "enter" just before
+                  // its click, which would open the menu and instantly close it.
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "mouse") return;
+                    careHovered.current = true;
+                    setCareOpen(true);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType !== "mouse") return;
+                    careHovered.current = false;
+                    setCareOpen(false);
+                  }}
+                  onBlur={(event) => {
+                    const next = event.relatedTarget;
+                    if (next && !event.currentTarget.contains(next)) setCareOpen(false);
+                  }}
                 >
                   <Link
                     href={item.href}
@@ -242,8 +262,13 @@ export function Header() {
                     {item.label}
                   </Link>
                   <button
+                    ref={careToggleRef}
                     type="button"
-                    onClick={() => setCareOpen((open) => !open)}
+                    onClick={(event) => {
+                      // Hover already opened it, so a mouse click keeps it open.
+                      const hoverClick = event.detail > 0 && careHovered.current;
+                      setCareOpen((open) => hoverClick || !open);
+                    }}
                     aria-label="Browse dental services"
                     aria-expanded={careOpen}
                     aria-controls="desktop-care-menu"
@@ -259,7 +284,7 @@ export function Header() {
                   <div
                     id="desktop-care-menu"
                     className={`absolute left-0 top-full z-40 w-[30rem] pt-2 transition ${
-                      careOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+                      careOpen ? "visible opacity-100" : "invisible opacity-0"
                     }`}
                   >
                     <div className="rounded-2xl border border-line bg-white p-3 shadow-[0_24px_60px_-30px_rgba(13,27,46,0.45)]">
@@ -284,7 +309,7 @@ export function Header() {
               );
             }
             return (
-              <Link
+              <SectionLink
                 key={item.href}
                 href={item.href}
                 aria-current={active ? (item.href.startsWith("/#") ? "location" : "page") : undefined}
@@ -293,7 +318,7 @@ export function Header() {
                 }`}
               >
                 {item.label}
-              </Link>
+              </SectionLink>
             );
           })}
         </nav>
@@ -349,7 +374,7 @@ export function Header() {
                 {navItems.map((item) => {
                   const active = isActive(item.href);
                   return (
-                    <Link
+                    <SectionLink
                       key={item.href}
                       href={item.href}
                       aria-current={active ? (item.href.startsWith("/#") ? "location" : "page") : undefined}
@@ -360,7 +385,7 @@ export function Header() {
                     >
                       {item.label}
                       <ChevronRight className="size-4 text-ink-faint" />
-                    </Link>
+                    </SectionLink>
                   );
                 })}
                 <a

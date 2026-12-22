@@ -47,14 +47,16 @@ export function NewPatients() {
               {newPatient.firstVisit}
             </p>
 
-            <a href={contact.bookingHref} className="btn-text mt-6 min-h-11 gap-2">
-              Book your first visit
-              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-            </a>
-            <Link href="/new-patients" className="btn-text mt-2 flex min-h-11 gap-2">
-              <span>Read the full new-patient guide</span>
-              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-x-7 gap-y-1">
+              <a href={contact.bookingHref} className="btn-text">
+                Book your first visit
+                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+              </a>
+              <Link href="/new-patients" className="btn-text">
+                Read the full new-patient guide
+                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="surface-wash flex flex-col p-6 md:p-7">

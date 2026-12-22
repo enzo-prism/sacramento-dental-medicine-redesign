@@ -81,7 +81,7 @@ export const interactiveTools: InteractiveTool[] = [
     answerCapsule:
       "Whenever a tooth has solid remaining structure and a treatable root, saving it with root canal therapy and a protective restoration preserves your natural bite. When a crack runs deep below the gumline or too little tooth remains, extraction paired with a dental implant, bridge, or partial denture is typically more predictable. At Sacramento Dental Medicine in Antelope, endodontist Dr. Lucas L. Sheppard and Dr. Michael Narodovich evaluate both paths under one roof.",
     summary:
-      "Select your tooth's position, symptom, and main priority to compare saving the natural tooth versus replacing it—so you arrive at your exam with sharp questions.",
+      "Select your tooth's current situation to compare saving the natural tooth versus replacing it—so you arrive at your exam with sharp questions.",
     officePhotoSrc: "/images/office-operatory.webp",
     updatedDate: "2026-12-09",
     faqs: [

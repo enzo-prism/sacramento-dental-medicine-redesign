@@ -172,42 +172,51 @@ export function AppointmentRequestForm() {
             error={state.errors.name}
           />
           <fieldset
-            className="grid gap-3 rounded-2xl border border-line bg-wash/45 p-3.5"
+            className="min-w-0"
             aria-describedby="contact-help"
           >
-            <legend className="px-1 text-sm font-semibold text-ink">
+            <legend className="mb-1.5 text-sm font-semibold text-ink">
               Contact details{" "}
               <span className="font-normal text-ink-soft">(phone or email required)</span>
             </legend>
-            <p id="contact-help" className="text-xs leading-5 text-ink-soft">
-              Use whichever is easiest. If you fill in both, both need to be complete.
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field
-                id="appointment-phone"
-                label="Phone"
-                name="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                value={phone}
-                onChange={(event) => setPhone(formatUsPhone(event.target.value))}
-                maxLength={APPOINTMENT_FIELD_LIMITS.phone}
-                error={state.errors.phone}
-              />
-              <Field
-                id="appointment-email"
-                label="Email"
-                name="email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                spellCheck={false}
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                maxLength={APPOINTMENT_FIELD_LIMITS.email}
-                error={state.errors.email}
-              />
+            <div className="grid gap-3 rounded-2xl border border-line bg-wash/45 p-3.5">
+              <p id="contact-help" className="text-xs leading-5 text-ink-soft">
+                Use whichever is easiest. If you fill in both, both need to be complete.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field
+                  id="appointment-phone"
+                  label="Phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onChange={(event) => {
+                    // Reformat only while typing at the end; reformatting a fix in
+                    // the middle of the number throws the caret to the end.
+                    const { value, selectionStart } = event.target;
+                    const atEnd = selectionStart === null || selectionStart === value.length;
+                    setPhone(atEnd ? formatUsPhone(value) : value);
+                  }}
+                  onBlur={(event) => setPhone(formatUsPhone(event.target.value))}
+                  maxLength={APPOINTMENT_FIELD_LIMITS.phone}
+                  error={state.errors.phone}
+                />
+                <Field
+                  id="appointment-email"
+                  label="Email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  spellCheck={false}
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  maxLength={APPOINTMENT_FIELD_LIMITS.email}
+                  error={state.errors.email}
+                />
+              </div>
             </div>
           </fieldset>
 

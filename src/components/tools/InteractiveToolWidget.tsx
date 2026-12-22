@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AlertTriangle, ArrowRight, Check, Copy, Phone } from "lucide-react";
 import { contact, mediCalNotice } from "@/data/site";
 import type { ToolSlug } from "@/data/tools";
+import { inlineLabel } from "@/lib/inline-label";
 
 function EmergencyCheckerWidget() {
   const [redFlag, setRedFlag] = useState<"no" | "yes">("no");
@@ -197,7 +198,7 @@ function EmergencyCheckerWidget() {
 
 function SaveOrReplaceWidget() {
   const [situation, setSituation] = useState<"deep-pain" | "cracked" | "missing">("deep-pain");
-  const [priority, setPriority] = useState<"natural" | "longevity" | "non-surgical">("natural");
+  const [priority, setPriority] = useState<"longevity" | "non-surgical">("longevity");
 
   const recommendations: Record<
     typeof situation,
@@ -284,30 +285,32 @@ function SaveOrReplaceWidget() {
         </div>
       </div>
 
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">Step 2 · What matters most to you?</p>
-        <div className="mt-3 flex flex-wrap gap-2.5">
-          {[
-            ["natural", "Keep my natural tooth if possible"],
-            ["longevity", "Long-term chewing stability"],
-            ["non-surgical", "Prefer non-surgical options if realistic"],
-          ].map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setPriority(id as typeof priority)}
-              aria-pressed={priority === id}
-              className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
-                priority === id
-                  ? "border-brand-deep bg-brand-tint text-brand-ink"
-                  : "border-line bg-canvas text-ink-soft hover:border-brand-deep hover:text-ink"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+      {/* Only the missing-tooth comparison changes with this answer. */}
+      {situation === "missing" ? (
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-ink">Step 2 · What matters most to you?</p>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            {[
+              ["longevity", "Long-term chewing stability"],
+              ["non-surgical", "Prefer non-surgical options if realistic"],
+            ].map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setPriority(id as typeof priority)}
+                aria-pressed={priority === id}
+                className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
+                  priority === id
+                    ? "border-brand-deep bg-brand-tint text-brand-ink"
+                    : "border-line bg-canvas text-ink-soft hover:border-brand-deep hover:text-ink"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
       <div className="rounded-2xl border border-line bg-wash p-6 space-y-3">
         <p className="font-display text-xl font-semibold text-ink">{result.headline}</p>
@@ -579,7 +582,7 @@ function CostFactorsWidget() {
 
       <div className="rounded-2xl border border-line bg-wash p-6 space-y-4">
         <p className="font-display text-xl font-semibold text-ink">
-          What shapes your written estimate for {active.label.toLowerCase()}
+          What shapes your written estimate for {inlineLabel(active.label)}
         </p>
         <ul className="space-y-2.5">
           {active.factors.map((factor) => (
@@ -605,7 +608,7 @@ function CostFactorsWidget() {
             Call {contact.phoneDisplay} to verify
           </a>
           <Link href={active.href} className="btn-text text-sm">
-            Explore {active.label.toLowerCase()}
+            Explore {inlineLabel(active.label)}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

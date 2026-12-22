@@ -151,7 +151,7 @@ export default async function PostOpRoute({ params }: Props) {
           <div className="container-x max-w-4xl">
             <div className="rounded-[24px] border border-ember/35 bg-ember/5 p-6 sm:p-8">
               <h2 id="call-signs-title" className="flex items-center gap-2 font-display text-2xl font-semibold text-ink">
-                <AlertTriangle className="size-5 text-ember" aria-hidden="true" />
+                <AlertTriangle className="size-5 shrink-0 text-ember" aria-hidden="true" />
                 When to call our Antelope office—or 911
               </h2>
               <ul className="mt-5 space-y-3">
@@ -200,7 +200,7 @@ export default async function PostOpRoute({ params }: Props) {
             </div>
             <div className="divide-y divide-line border-y border-line">
               {guide.faqs.map((faq) => (
-                <article key={faq.question} className="py-6 first:pt-0 last:pb-0">
+                <article key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
                   <FaqAnswer answer={faq.answer} links={faq.links} />
                 </article>

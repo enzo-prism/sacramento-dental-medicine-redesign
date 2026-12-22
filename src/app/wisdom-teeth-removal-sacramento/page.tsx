@@ -299,7 +299,7 @@ export default function WisdomTeethRemovalSacramentoPage() {
                 <article
                   id={`question-${index + 1}`}
                   key={faq.question}
-                  className="py-6 first:pt-0 last:pb-0"
+                  className="py-6"
                 >
                   <h3 className="font-display text-xl font-semibold text-ink">
                     {faq.question}

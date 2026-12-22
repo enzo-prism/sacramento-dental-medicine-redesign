@@ -100,15 +100,15 @@ export default function PracticeFactsPage() {
               <h2 id="facts-table-title" className="border-b border-line px-6 py-4 font-display text-xl font-semibold text-ink">
                 Location, contact &amp; schedule
               </h2>
-              <table className="w-full text-left text-sm">
-                <tbody className="divide-y divide-line">
-                  <tr>
-                    <th className="w-56 px-6 py-4 font-semibold text-ink">Practice name</th>
-                    <td className="px-6 py-4 text-ink-soft">{contact.practiceName}</td>
+              <table role="table" className="stack-table w-full text-left text-sm">
+                <tbody role="rowgroup" className="divide-y divide-line">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="w-56 px-6 py-4 font-semibold text-ink">Practice name</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">{contact.practiceName}</td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Single office address</th>
-                    <td className="px-6 py-4 text-ink-soft">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Single office address</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">
                       {contact.addressLine1}, {contact.addressLine2} (
                       <a href={contact.mapsHref} className="underline underline-offset-4">
                         Google Maps
@@ -116,9 +116,9 @@ export default function PracticeFactsPage() {
                       )
                     </td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Phone &amp; email</th>
-                    <td className="px-6 py-4 text-ink-soft">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Phone &amp; email</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">
                       <a href={contact.phoneHref} className="underline underline-offset-4">
                         {contact.phoneDisplay}
                       </a>{" "}
@@ -128,31 +128,31 @@ export default function PracticeFactsPage() {
                       </a>
                     </td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Office hours (Pacific)</th>
-                    <td className="px-6 py-4 text-ink-soft">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Office hours (Pacific)</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">
                       {hours.map((h) => `${h.day}: ${h.time}`).join(" · ")}
                     </td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Evening appointments</th>
-                    <td className="px-6 py-4 text-ink-soft">Open until 7:00 PM Wednesdays and Thursdays</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Evening appointments</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">Open until 7:00 PM Wednesdays and Thursdays</td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Emergency care policy</th>
-                    <td className="px-6 py-4 text-ink-soft">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Emergency care policy</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">
                       Weekday call-first urgent visits accommodated when space permits (not a 24-hour or weekend clinic; call 911 for medical emergencies).
                     </td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Insurance &amp; Medi-Cal</th>
-                    <td className="px-6 py-4 text-ink-soft">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Insurance &amp; Medi-Cal</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">
                       {mediCalNotice} Call {contact.phoneDisplay} to confirm private dental plan acceptance or self-pay initial exam details.
                     </td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Google reviews snapshot</th>
-                    <td className="px-6 py-4 text-ink-soft">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Google reviews snapshot</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">
                       {socialProof.rating}★ across {socialProof.totalReviews} Google reviews ({socialProof.writtenReviews} written), verified {socialProof.checkedDate} (
                       <Link href="/reviews" className="underline underline-offset-4">
                         review summary
@@ -160,9 +160,9 @@ export default function PracticeFactsPage() {
                       ).
                     </td>
                   </tr>
-                  <tr>
-                    <th className="px-6 py-4 font-semibold text-ink">Communities served</th>
-                    <td className="px-6 py-4 text-ink-soft">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Communities served</th>
+                    <td role="cell" className="px-6 py-4 text-ink-soft">
                       Antelope, Citrus Heights, North Highlands, West Roseville, Rio Linda, Elverta, Carmichael, Fair Oaks, Orangevale, Sacramento, and Folsom (
                       <Link href="/areas-we-serve" className="underline underline-offset-4">
                         areas we serve
@@ -239,7 +239,7 @@ export default function PracticeFactsPage() {
             </div>
             <div className="divide-y divide-line border-y border-line">
               {factFaqs.map((faq) => (
-                <article key={faq.question} className="py-6 first:pt-0 last:pb-0">
+                <article key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
                   <p className="mt-3 text-sm leading-7 text-ink-soft">{faq.answer}</p>
                 </article>

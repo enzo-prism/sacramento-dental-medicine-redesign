@@ -116,7 +116,7 @@ export default async function GuideRoute({ params }: Props) {
                 {guide.summary}
               </p>
               <p className="mt-4 text-xs font-medium text-ink-faint">
-                Updated {guide.updatedDate} · General patient education from {contact.practiceName} in Antelope, CA
+                Updated {new Date(guide.updatedDate).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })} · General patient education from {contact.practiceName} in Antelope, CA
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 text-base">
@@ -252,7 +252,7 @@ export default async function GuideRoute({ params }: Props) {
             </div>
             <div className="divide-y divide-line border-y border-line">
               {guide.faqs.map((faq) => (
-                <article key={faq.question} className="py-6 first:pt-0 last:pb-0">
+                <article key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
                   <FaqAnswer answer={faq.answer} links={faq.links} />
                 </article>

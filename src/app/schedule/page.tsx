@@ -63,7 +63,7 @@ export default function SchedulePage() {
               Back to home
             </Link>
 
-            <p className="eyebrow mt-7 text-[#d5e1f4]">Online dental scheduling · Antelope, CA</p>
+            <p className="eyebrow mt-7 flex! text-[#d5e1f4]">Online dental scheduling · Antelope, CA</p>
             <h1 className="mt-5 max-w-2xl font-display text-balance text-[clamp(2.45rem,6vw,4.6rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-white">
               Book your Antelope dental visit online.
             </h1>
@@ -106,7 +106,7 @@ export default function SchedulePage() {
                   title="Book an appointment at Sacramento Dental Medicine"
                   data-jarvis-scheduler=""
                   loading="lazy"
-                  className="block w-full min-h-[70rem] border-0 md:min-h-[600px]"
+                  className="block w-full min-h-[70rem] border-0 md:min-h-[60rem]"
                 />
               </div>
               <ScheduleOfficeContacts />
@@ -127,13 +127,13 @@ export default function SchedulePage() {
               </a>
             </div>
 
-            <div className="mt-14 grid gap-5 border-t border-white/10 pt-10 lg:mt-20 lg:grid-cols-2 lg:gap-8">
+            <div className="mt-14 grid gap-5 border-t border-white/10 pt-10 lg:mt-20 lg:grid-cols-2 lg:items-start lg:gap-8">
               <section className="surface-night-card p-6" aria-labelledby="schedule-hours-title">
                 <h2 id="schedule-hours-title" className="flex items-center gap-2 font-display text-xl font-medium text-white">
                   <Clock3 className="size-5 text-[#d5e1f4]" aria-hidden="true" />
                   Office hours
                 </h2>
-                <ul className="mt-5 grid gap-2 text-sm text-white/70 sm:grid-cols-2 sm:gap-x-8">
+                <ul className="mt-5 grid gap-2 text-sm text-white/70 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1 xl:grid-cols-2">
                   {hours.map((row) => (
                     <li key={row.day} className="flex justify-between gap-4 border-b border-white/10 py-2.5">
                       <span className="font-medium text-white">{row.day}</span>

@@ -224,7 +224,7 @@ export default async function SymptomDetailRoute({ params }: Props) {
             </div>
             <div className="divide-y divide-line border-y border-line">
               {symptom.faqs.map((faq) => (
-                <article key={faq.question} className="py-6 first:pt-0 last:pb-0">
+                <article key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
                   <FaqAnswer answer={faq.answer} links={faq.links} />
                 </article>

@@ -24,7 +24,10 @@ describe("Jarvis schedule embed", () => {
     assert.match(page, new RegExp(jarvisSrc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     assert.match(page, /title="Book an appointment at Sacramento Dental Medicine"/);
     assert.match(page, /loading="lazy"/);
-    assert.match(page, /min-h-\[600px\]/);
+    // Jarvis's first step is ~911px tall at the desktop card width and ~965px on
+    // phones; anything shorter hides its Next button behind an inner scroll.
+    assert.match(page, /min-h-\[70rem\]/);
+    assert.match(page, /md:min-h-\[60rem\]/);
     assert.match(page, /w-full/);
     assert.match(page, /border-0/);
     assert.match(page, /<ScheduleOfficeContacts \/>/);

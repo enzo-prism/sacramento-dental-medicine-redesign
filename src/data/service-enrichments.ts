@@ -98,6 +98,29 @@ export const serviceEnrichments: Record<string, ServiceEnrichment> = {
   veneers: {
     officePhotoSrc: "/images/office-scanner.webp",
     reviewTheme: "Communication",
+    comparison: {
+      heading: "Porcelain veneers vs. composite veneers vs. crowns",
+      intro:
+        "All three can change how a front tooth looks. They differ in how much of the tooth is involved and how easily they can be repaired.",
+      columns: ["Option", "What it is", "What to weigh"],
+      rows: [
+        [
+          "Porcelain veneer",
+          "Thin lab-made shell bonded to the front of the tooth",
+          "Strong and stain-resistant; needs some enamel removed, so it is not reversible",
+        ],
+        [
+          "Composite veneer or bonding",
+          "Tooth-colored resin shaped directly on the tooth",
+          "Fewer visits, less enamel removal, and simpler repairs; stains and wears sooner",
+        ],
+        [
+          "Dental crown",
+          "Cap that covers the whole visible tooth",
+          "Better suited to a tooth that is badly cracked, decayed, or heavily filled",
+        ],
+      ],
+    },
   },
   bruxism: {
     officePhotoSrc: "/images/office-scanner.webp",
@@ -212,6 +235,10 @@ export const serviceEnrichments: Record<string, ServiceEnrichment> = {
   invisalign: {
     officePhotoSrc: "/images/office-scanner.webp",
     reviewTheme: "Communication",
+    guideLink: {
+      href: "/guides/invisalign-vs-braces-for-adults",
+      label: "Read: Invisalign vs. braces for adults",
+    },
     comparison: {
       heading: "What to check before starting clear aligners",
       intro:
@@ -375,7 +402,7 @@ export const serviceEnrichments: Record<string, ServiceEnrichment> = {
     officePhotoSrc: "/images/office-hallway.webp",
     reviewTheme: "Comfort",
     guideLink: {
-      href: "/guides/wisdom-teeth-recovery-timeline",
+      href: "/post-op/wisdom-teeth",
       label: "Read: Wisdom teeth removal recovery timeline",
     },
   },
@@ -383,8 +410,8 @@ export const serviceEnrichments: Record<string, ServiceEnrichment> = {
     officePhotoSrc: "/images/office-treatment.webp",
     reviewTheme: "Communication",
     guideLink: {
-      href: "/guides/wisdom-teeth-recovery-timeline",
-      label: "Read: Wisdom teeth & extraction recovery timeline",
+      href: "/post-op/tooth-extraction",
+      label: "Read: Tooth extraction recovery, day by day",
     },
   },
   "evening-dentist-antelope": {

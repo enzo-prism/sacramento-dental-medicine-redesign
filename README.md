@@ -52,7 +52,7 @@ src/
 │   ├── opengraph-image.tsx, twitter-image.tsx
 │   ├── areas-we-serve/    # Northeast Sacramento hub + 8 community pages
 │   ├── facts/             # canonical practice fact sheet for search & AI
-│   ├── guides/            # patient dental guides index + 12 /guides/[slug] pages
+│   ├── guides/            # patient dental guides index + 11 /guides/[slug] pages
 │   ├── post-op/           # interactive recovery trackers index + 4 /post-op/[slug]
 │   ├── symptoms/          # dental symptoms hub + 8 /symptoms/[slug] pages
 │   ├── technology/        # dedicated CBCT, The Wand STA & office technology page
@@ -60,7 +60,7 @@ src/
 │   ├── [service]/         # 24 treatment & service-directory pages
 │   ├── reviews/           # review page + route-specific social cards
 │   ├── schedule/          # dedicated appointment page + route metadata
-│   ├── sitemap.ts         # generated sitemap (73 indexable routes)
+│   ├── sitemap.ts         # generated sitemap (72 indexable routes)
 │   ├── robots.ts          # generated robots.txt (welcomes search & AI crawlers)
 │   └── globals.css        # design system (tokens, components, motion)
 ├── components/
@@ -76,7 +76,7 @@ src/
 │   ├── site.ts            # copy, hours, services, doctors, reviews, schema
 │   ├── service-pages.ts   # 24 treatment & hub pages + metadata + FAQs
 │   ├── service-enrichments.ts # office photos, review excerpts, comparison tables
-│   ├── guides.ts          # 12 evergreen patient dental guides + FAQs
+│   ├── guides.ts          # 11 evergreen patient dental guides + FAQs
 │   ├── tools.ts           # 4 interactive patient tool definitions + FAQs
 │   ├── post-op.ts         # 4 day-by-day recovery trackers + FAQs
 │   ├── symptoms.ts        # 8 dental symptom triage pages + FAQs

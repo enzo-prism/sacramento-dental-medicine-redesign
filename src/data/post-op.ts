@@ -30,8 +30,8 @@ export const postOpGuides: PostOpGuide[] = [
     slug: "wisdom-teeth",
     procedureName: "Wisdom teeth removal",
     eyebrow: "Oral surgery post-op",
-    title: "Wisdom Teeth Removal Post-Op Instructions & Day-by-Day Recovery",
-    searchTitle: "Wisdom Teeth Post-Op Care | Antelope & Sacramento",
+    title: "Wisdom Teeth Recovery Timeline & Post-Op Instructions",
+    searchTitle: "Wisdom Teeth Recovery Timeline & Post-Op Care | Antelope",
     searchDescription:
       "Day-by-day wisdom teeth post-op care from Sacramento Dental Medicine in Antelope: swelling timeline, soft foods, dry socket prevention & when to call.",
     answerCapsule:
@@ -39,7 +39,7 @@ export const postOpGuides: PostOpGuide[] = [
     summary:
       "Use the day-by-day recovery tracker below to see what is typical at each stage after wisdom teeth removal and when to call our Antelope office.",
     officePhotoSrc: "/images/office-hallway.webp",
-    updatedDate: "2026-12-09",
+    updatedDate: "2026-12-22",
     stages: [
       {
         label: "Day 1 (First 24 hours)",
@@ -126,18 +126,27 @@ export const postOpGuides: PostOpGuide[] = [
           "A dry socket often causes throbbing pain that worsens around day 3 to day 5 after initially feeling better, sometimes radiating toward the ear or jaw. Call (916) 727-6453 so we can examine and soothe the site.",
       },
       {
-        question: "Where can I learn more about wisdom teeth exams in Antelope?",
+        question: "How long does it take to recover from wisdom teeth removal?",
         answer:
-          "Visit our wisdom teeth removal page or read our wisdom teeth recovery timeline guide for planning details before surgery.",
-        links: [
-          { href: "/wisdom-teeth", label: "wisdom teeth removal" },
-          { href: "/guides/wisdom-teeth-recovery-timeline", label: "wisdom teeth recovery timeline" },
-        ],
+          "Swelling usually peaks around day 2 or 3, and many patients feel noticeably more comfortable by the end of the first week. Deeper tissue and bone keep healing for weeks after that. Impacted teeth can take longer, so follow the written instructions from your dentist.",
+      },
+      {
+        question: "Can PRF be used after wisdom teeth removal?",
+        answer:
+          "We consider PRF & grafting case by case, when the site suggests extra support could help. It is never automatic, and we do not promise a particular healing speed.",
+        links: [{ href: "/platelet-rich-fibrin", label: "PRF & grafting" }],
+      },
+      {
+        question: "Do all wisdom teeth need to be removed?",
+        answer:
+          "No. Wisdom teeth that come in straight, stay healthy, and are easy to clean can often just be watched. Imaging and an exam show whether wisdom teeth removal makes sense.",
+        links: [{ href: "/wisdom-teeth", label: "wisdom teeth removal" }],
       },
     ],
     relatedServices: [
       { href: "/wisdom-teeth", label: "Wisdom teeth removal" },
       { href: "/platelet-rich-fibrin", label: "PRF & bone grafting" },
+      { href: "/sedation-dentistry", label: "Comfort & sedation" },
       { href: "/dental-emergencies", label: "Emergency dentist" },
     ],
     sources: [

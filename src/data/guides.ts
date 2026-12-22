@@ -106,7 +106,6 @@ export const patientGuides: PatientGuide[] = [
     ],
     relatedGuides: [
       "root-canal-vs-tooth-extraction",
-      "wisdom-teeth-recovery-timeline",
     ],
     sources: [
       {
@@ -361,84 +360,6 @@ export const patientGuides: PatientGuide[] = [
     ],
   },
   {
-    slug: "wisdom-teeth-recovery-timeline",
-    title: "Wisdom Teeth Removal Recovery Timeline: What to Expect Day by Day",
-    searchTitle: "Wisdom Teeth Recovery Timeline | Antelope Dentist",
-    searchDescription:
-      "Planning wisdom teeth removal in Antelope or Sacramento? Learn typical day-by-day recovery stages, soft foods, swelling care, and when to call.",
-    eyebrow: "Oral surgery guide",
-    summary:
-      "Every mouth heals at its own pace, especially when teeth are impacted. Knowing the typical day-by-day milestones helps you plan work, school, and soft meals ahead of time.",
-    publishedDate: "2026-12-07",
-    updatedDate: "2026-12-07",
-    officePhotoSrc: "/images/office-hallway.webp",
-    takeaways: [
-      "Protect the blood clot in the first 24–72 hours: skip straws, smoking, vaping, and vigorous rinsing.",
-      "Swelling often peaks around day 2 to day 3 before gradually easing over the rest of the first week.",
-      "Follow the specific written post-op guidance your dentist gives you after your exam and procedure.",
-    ],
-    sections: [
-      {
-        heading: "Day 1: Rest and protect the healing site",
-        paragraphs: [
-          "Immediately after wisdom teeth removal, gentle pressure on gauze helps a stable blood clot form—this clot is the foundation of normal healing. Plan to rest at home, keep your head slightly elevated, stick to cool or lukewarm soft foods, and avoid straws or spitting forcefully.",
-        ],
-      },
-      {
-        heading: "Days 2 to 3: Peak swelling and gentle routines",
-        paragraphs: [
-          "It is common for cheek swelling and jaw stiffness to feel most noticeable around 48 to 72 hours after surgery before starting to come down. Continue eating soft, easy-to-chew foods (like yogurt, mashed potatoes, scrambled eggs, or blended soups that are not piping hot) and follow your dentist's instructions for gentle hygiene.",
-        ],
-      },
-      {
-        heading: "Days 4 to 7 and beyond: Steady return to normal",
-        paragraphs: [
-          "Many patients feel noticeably more comfortable by the end of the first week and gradually reintroduce firmer foods as tenderness fades. Deeper tissue and bone remodeling continues quietly over the following weeks. When clinically appropriate for a surgical site, your dentist may also discuss PRF & bone grafting ahead of the procedure.",
-        ],
-        bullets: [
-          "Call the office promptly if pain suddenly worsens around day 3–5 instead of improving (a possible sign of dry socket).",
-          "Call if bleeding does not slow with firm gauze pressure, swelling keeps expanding after day 3, or you develop a fever.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        question: "Do all wisdom teeth need to be removed?",
-        answer:
-          "No. Wisdom teeth that come in straight, healthy, and easy to clean may simply be monitored at routine checkups. Digital imaging at our Antelope office shows whether removal makes sense.",
-        links: [{ href: "/wisdom-teeth", label: "Wisdom teeth" }],
-      },
-      {
-        question: "Can PRF be used after wisdom teeth removal?",
-        answer:
-          "We evaluate PRF & grafting case by case when site anatomy suggests extra biological support could help—never automatically, and without promising a guaranteed healing speed.",
-        links: [{ href: "/platelet-rich-fibrin", label: "PRF & grafting" }],
-      },
-      {
-        question: "What if a wisdom tooth is hurting right now?",
-        answer:
-          "Call (916) 727-6453 during weekday office hours so we can check our earliest exam opening, or review our dental emergencies page if you have swelling or severe pain.",
-        links: [{ href: "/dental-emergencies", label: "dental emergencies" }],
-      },
-    ],
-    relatedServices: [
-      { href: "/wisdom-teeth", label: "Wisdom teeth removal" },
-      { href: "/tooth-extractions", label: "Tooth extractions" },
-      { href: "/platelet-rich-fibrin", label: "PRF & bone grafting" },
-      { href: "/sedation-dentistry", label: "Comfort & sedation" },
-    ],
-    relatedGuides: [
-      "dental-anxiety-comfort-options-antelope",
-      "dental-implant-cost-factors-sacramento",
-    ],
-    sources: [
-      {
-        label: "ADA MouthHealthy: Wisdom Teeth",
-        url: "https://www.mouthhealthy.org/all-topics-a-z/wisdom-teeth",
-      },
-    ],
-  },
-  {
     slug: "dental-anxiety-comfort-options-antelope",
     title: "Anxious About the Dentist? How Pacing, The Wand STA & Sedation Planning Help",
     searchTitle: "Dental Anxiety & Comfort Guide | Antelope Dentist",
@@ -504,7 +425,6 @@ export const patientGuides: PatientGuide[] = [
     ],
     relatedGuides: [
       "deep-cleaning-vs-regular-dental-cleaning",
-      "wisdom-teeth-recovery-timeline",
     ],
     sources: [
       {

@@ -425,3 +425,29 @@ export const serviceAreaPages: ServiceAreaPage[] = [
 export const serviceAreaBySlug = new Map(
   serviceAreaPages.map((area) => [area.slug, area]),
 );
+
+/** Cities named in `contact.serviceArea` that have their own community page. */
+export const areaPathByServedCity: Record<string, string> = {
+  Roseville: "/areas-we-serve/west-roseville",
+  "Citrus Heights": "/areas-we-serve/citrus-heights",
+  "North Highlands": "/areas-we-serve/north-highlands",
+  Folsom: "/areas-we-serve/folsom",
+};
+
+/** Communities that border or sit next to each other. */
+const areaNeighbors: Record<string, string[]> = {
+  "citrus-heights": ["orangevale", "fair-oaks", "west-roseville"],
+  "north-highlands": ["rio-linda-elverta", "carmichael", "citrus-heights"],
+  "west-roseville": ["citrus-heights", "rio-linda-elverta"],
+  "rio-linda-elverta": ["north-highlands", "west-roseville"],
+  carmichael: ["fair-oaks", "north-highlands", "citrus-heights"],
+  "fair-oaks": ["orangevale", "carmichael", "citrus-heights"],
+  orangevale: ["folsom", "fair-oaks", "citrus-heights"],
+  folsom: ["orangevale", "fair-oaks"],
+};
+
+export function nearbyAreas(slug: string): ServiceAreaPage[] {
+  return (areaNeighbors[slug] ?? [])
+    .map((neighbor) => serviceAreaPages.find((area) => area.slug === neighbor))
+    .filter((area): area is ServiceAreaPage => Boolean(area));
+}

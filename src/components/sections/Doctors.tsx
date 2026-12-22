@@ -42,7 +42,7 @@ export function Doctors() {
                 <p className="mt-5 text-sm font-medium text-brand-ink">
                   {doctor.highlights}
                 </p>
-                <Link href={doctor.href} className="mt-4 inline-flex text-sm font-semibold text-brand-deep hover:underline">
+                <Link href={doctor.href} className="btn-text mt-2">
                   {doctor.name === "Dr. Michael Narodovich" ? "Meet Dr. Narodovich" : "Meet Dr. Sheppard"}
                 </Link>
               </div>

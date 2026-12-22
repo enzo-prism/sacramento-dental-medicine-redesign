@@ -209,7 +209,7 @@ export default function NewPatientsPage() {
             </div>
             <div className="divide-y divide-line border-y border-line">
               {newPatientFaqs.map((faq) => (
-                <article key={faq.question} className="py-6 first:pt-0 last:pb-0">
+                <article key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
                   <p className="mt-3 text-sm leading-7 text-ink-soft">{faq.answer}</p>
                 </article>

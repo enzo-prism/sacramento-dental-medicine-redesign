@@ -125,7 +125,6 @@ a {
 :focus-visible {
   outline: 2px solid var(--brand-deep);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 summary::-webkit-details-marker {
@@ -603,6 +602,40 @@ html[data-menu-open="true"] .measurement-choice {
   border: 1px solid var(--line);
   color: var(--ink);
   background: rgba(255, 255, 255, 0.7);
+}
+
+/* ==========================================================================
+   Tables that read as stacked label/value rows on phones, where side-by-side
+   columns are either squeezed or cut off
+   ========================================================================== */
+@media (max-width: 639px) {
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table :is(th, td) {
+    display: block;
+    width: 100%;
+  }
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table tr {
+    padding: 1rem 1.25rem;
+  }
+  .stack-table tbody :is(th, td) {
+    padding: 0;
+  }
+  .stack-table tbody :is(th, td) + td {
+    margin-top: 0.375rem;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+  }
 }
 
 /* ==========================================================================

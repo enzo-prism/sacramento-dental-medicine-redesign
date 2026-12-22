@@ -24,7 +24,7 @@ export default function PrivacyPracticesPage() {
           />
           <div className="container-x relative">
             <div className="max-w-3xl rounded-[24px] border border-line bg-white p-7 shadow-[0_30px_80px_-55px_rgba(13,27,46,0.55)] sm:p-10">
-              <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand-tint text-brand-deep">
+              <div className="flex size-12 items-center justify-center rounded-2xl bg-brand-tint text-brand-deep">
                 <FileText aria-hidden="true" className="size-6" />
               </div>
               <p className="eyebrow mt-7 text-brand-deep">Patient privacy</p>

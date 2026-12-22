@@ -76,10 +76,10 @@ export default function ReviewsPage() {
               <div
                 className="mt-8 flex flex-col gap-3 sm:flex-row"
               >
-                <Link href="#review-stories" className="btn btn-primary h-12 px-5 text-base">
+                <a href="#review-stories" className="btn btn-primary h-12 px-5 text-base">
                   Read patient quotes
                   <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
+                </a>
                 <a href={socialProof.moreReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline h-12 px-5 text-base">
                   View live on Google
                   <ArrowUpRight className="size-4" aria-hidden="true" />

@@ -17,7 +17,7 @@ export function ScheduleOfficeContacts() {
   return (
     <aside
       id="schedule-contacts"
-      className="scheduler-card flex h-full min-w-0 flex-col justify-center gap-4 p-5 sm:p-6"
+      className="scheduler-card flex min-w-0 flex-col gap-4 p-5 sm:p-6"
       aria-label="Call or email the office"
     >
       <p className="font-display text-xl font-medium text-ink">
@@ -39,7 +39,7 @@ export function ScheduleOfficeContacts() {
       <a
         href={contact.emailHref}
         data-schedule-contact="email"
-        className="btn btn-outline h-12 w-full px-4"
+        className="btn btn-outline h-auto! min-h-12 w-full px-3! py-2! text-[0.8125rem]! leading-snug!"
         onClick={() => onScheduleContactClick("email")}
       >
         <Mail className="size-4 shrink-0" aria-hidden="true" />

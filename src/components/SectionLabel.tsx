@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { keepTogether } from "@/lib/keep-together";
 
 type SectionLabelProps = {
   eyebrow: string;
@@ -38,11 +39,11 @@ export function SectionLabel({
     >
       <span className={`eyebrow ${accentMap[accent]}`}>{eyebrow}</span>
       <h2 className="font-display text-balance text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-ink">
-        {title}
+        {typeof title === "string" ? keepTogether(title) : title}
       </h2>
       {intro ? (
         <p className="max-w-2xl text-pretty text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-          {intro}
+          {typeof intro === "string" ? keepTogether(intro) : intro}
         </p>
       ) : null}
     </ScrollReveal>

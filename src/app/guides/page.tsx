@@ -10,6 +10,7 @@ import { patientGuides } from "@/data/guides";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const title = "Dental Patient Guides | Antelope & Sacramento, CA";
 const description =
@@ -94,10 +95,10 @@ export default function GuidesIndexPage() {
                         href={`/guides/${guide.slug}`}
                         className="transition hover:text-brand-deep"
                       >
-                        {guide.title}
+                        {keepTogether(guide.title)}
                       </Link>
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-soft">{guide.summary}</p>
+                    <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(guide.summary)}</p>
                   </div>
                   <div className="mt-6 border-t border-line pt-4">
                     <Link
@@ -115,14 +116,14 @@ export default function GuidesIndexPage() {
         </section>
 
         <section className="bg-night text-white">
-          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:flex-row sm:items-center sm:py-16">
+          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:py-16 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="text-sm font-semibold text-[#d5e1f4]">Have a specific tooth question?</p>
               <p className="mt-2 text-lg font-medium text-white">
                 Book an exam at 4320 Elverta Rd #3 in Antelope or call our desk during weekday hours.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
                 Book online
               </Link>

@@ -52,7 +52,7 @@ function Field({
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="min-w-0 rounded-2xl border border-line bg-white px-3.5 py-3 text-base text-ink transition placeholder:text-ink-faint focus:border-brand-deep md:text-sm"
+        className="w-full min-w-0 rounded-2xl border border-ink-faint/75 bg-white px-3.5 py-3 text-base text-ink transition placeholder:text-ink-faint focus:border-brand-deep md:text-sm"
         {...input}
       />
       {error ? (
@@ -160,7 +160,7 @@ export function AppointmentRequestForm() {
         <input type="hidden" name="_openai_consent_epoch" defaultValue="" />
         <input type="hidden" name="_openai_submitted_at" defaultValue="" />
 
-        <fieldset disabled={pending} className="grid min-w-0 gap-4">
+        <fieldset disabled={pending} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
           <Field
             id="appointment-name"
             label="Your name"
@@ -179,11 +179,11 @@ export function AppointmentRequestForm() {
               Contact details{" "}
               <span className="font-normal text-ink-soft">(phone or email required)</span>
             </legend>
-            <div className="grid gap-3 rounded-2xl border border-line bg-wash/45 p-3.5">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-2xl border border-line bg-wash/45 p-3.5">
               <p id="contact-help" className="text-xs leading-5 text-ink-soft">
                 Use whichever is easiest. If you fill in both, both need to be complete.
               </p>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
                 <Field
                   id="appointment-phone"
                   label="Phone"
@@ -235,7 +235,7 @@ export function AppointmentRequestForm() {
               placeholder="Scheduling context or a general question"
               aria-invalid={state.errors.notes ? true : undefined}
               aria-describedby={state.errors.notes ? "notes-error" : "notes-privacy-help"}
-              className="resize-none rounded-2xl border border-line bg-white px-3.5 py-3 text-base leading-6 text-ink transition placeholder:text-ink-faint focus:border-brand-deep md:text-sm"
+              className="w-full min-w-0 resize-none rounded-2xl border border-ink-faint/75 bg-white px-3.5 py-3 text-base leading-6 text-ink transition placeholder:text-ink-faint focus:border-brand-deep md:text-sm"
             />
             <span id="notes-privacy-help" className="text-xs leading-5 text-ink-soft">
               Please do not include symptoms, medical history, insurance IDs, or payment details.

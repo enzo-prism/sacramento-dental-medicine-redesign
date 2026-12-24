@@ -6,7 +6,7 @@ export function TrustBand() {
     <section aria-label="Practice highlights" className="relative bg-wash">
       <div className="hairline" />
 
-      <div className="container-x grid gap-4 py-8 sm:grid-cols-3 md:py-10">
+      <div className="container-x grid grid-cols-1 gap-4 py-8 sm:grid-cols-3 md:py-10">
         {quickFacts.map((fact) => (
           <ScrollReveal
             key={fact.label}
@@ -16,7 +16,7 @@ export function TrustBand() {
             <span className="icon-orb orb-brand size-12 shrink-0">
               <fact.icon className="size-5" />
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-faint">
                 {fact.label}
               </p>

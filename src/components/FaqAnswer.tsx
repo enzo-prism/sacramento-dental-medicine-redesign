@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { keepTogether } from "@/lib/keep-together";
 
 export type FaqLink = {
   href: string;
@@ -27,7 +28,7 @@ export function FaqAnswer({
       {parts.map((part, index) => {
         const href = hrefByLabel.get(part);
         if (!href) {
-          return <span key={`${part}-${index}`}>{part}</span>;
+          return <span key={`${part}-${index}`}>{keepTogether(part)}</span>;
         }
         return (
           <Link key={`${href}-${index}`} href={href} className="underline underline-offset-4">

@@ -10,6 +10,7 @@ import { interactiveTools } from "@/data/tools";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const title = "Interactive Dental Planning Tools | Antelope & Sacramento";
 const description =
@@ -91,10 +92,10 @@ export default function ToolsIndexPage() {
                     </p>
                     <h3 className="mt-3 font-display text-2xl font-semibold text-ink">
                       <Link href={`/tools/${tool.slug}`} className="transition hover:text-brand-deep">
-                        {tool.title}
+                        {keepTogether(tool.title)}
                       </Link>
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-soft">{tool.summary}</p>
+                    <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(tool.summary)}</p>
                   </div>
                   <div className="mt-6 border-t border-line pt-4">
                     <Link
@@ -112,14 +113,14 @@ export default function ToolsIndexPage() {
         </section>
 
         <section className="bg-night text-white">
-          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:flex-row sm:items-center sm:py-16">
+          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:py-16 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="text-sm font-semibold text-[#d5e1f4]">Ready for personal answers from a dentist?</p>
               <p className="mt-2 text-lg font-medium text-white">
                 Book online or call our Elverta Road desk—open until 7 PM Wednesdays &amp; Thursdays.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
                 Book online
               </Link>

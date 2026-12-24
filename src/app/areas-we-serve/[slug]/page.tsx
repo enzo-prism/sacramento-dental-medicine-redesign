@@ -14,6 +14,7 @@ import { nearbyAreas, serviceAreaBySlug, serviceAreaPages } from "@/data/areas";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -91,13 +92,13 @@ export default async function AreaDetailRoute({ params }: Props) {
                 {area.title}
               </h1>
               <p className="mt-5 text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-                {area.intro}
+                {keepTogether(area.intro)}
               </p>
               <div className="mt-6 rounded-2xl border border-line bg-wash p-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-deep">
                   Quick summary
                 </p>
-                <p className="mt-2 text-sm leading-7 text-ink">{area.answerCapsule}</p>
+                <p className="mt-2 text-sm leading-7 text-ink">{keepTogether(area.answerCapsule)}</p>
               </div>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 text-base">
@@ -121,7 +122,7 @@ export default async function AreaDetailRoute({ params }: Props) {
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-tint text-brand-deep">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
-                    {reason}
+                    <span>{keepTogether(reason)}</span>
                   </li>
                 ))}
               </ul>
@@ -145,9 +146,9 @@ export default async function AreaDetailRoute({ params }: Props) {
               <h2 id="directions-title" className="font-display text-2xl font-semibold text-ink sm:text-3xl">
                 Getting here from {area.city}
               </h2>
-              <p className="mt-4 text-base leading-8 text-ink-soft">{area.routeDetails}</p>
+              <p className="mt-4 text-base leading-8 text-ink-soft">{keepTogether(area.routeDetails)}</p>
               <p className="mt-4 text-base leading-8 text-ink-soft">{area.commuterHighlight}</p>
-              <div className="mt-6 flex flex-wrap gap-5">
+              <div className="mt-6 flex flex-wrap gap-x-5">
                 <a href={contact.mapsHref} className="btn-text inline-flex items-center gap-1.5">
                   <MapPin className="size-4" aria-hidden="true" />
                   Open directions in Google Maps
@@ -215,7 +216,7 @@ export default async function AreaDetailRoute({ params }: Props) {
           <div className="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="text-sm font-semibold text-[#d5e1f4]">Popular care for {area.city} patients</p>
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-3 flex flex-wrap gap-x-6">
                 {area.featuredServices.map((item) => (
                   <Link key={item.href} href={item.href} className="btn-text-light">
                     {item.label}
@@ -228,7 +229,7 @@ export default async function AreaDetailRoute({ params }: Props) {
                 </Link>
               </div>
             </div>
-            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
+            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 sm:w-fit sm:justify-self-start">
               Book online
             </Link>
           </div>

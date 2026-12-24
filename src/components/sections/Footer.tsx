@@ -12,8 +12,8 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-night text-white">
       <div className="container-x relative py-16 md:py-20">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] xl:gap-x-16">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1fr_1fr_max-content] lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-10 xl:gap-x-16">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Link
               href="/"
               className="inline-block"
@@ -89,7 +89,7 @@ export function Footer({ seasonal = true }: { seasonal?: boolean }) {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
               Visit
             </p>

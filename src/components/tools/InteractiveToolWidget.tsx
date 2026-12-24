@@ -6,6 +6,7 @@ import { AlertTriangle, ArrowRight, Check, Copy, Phone } from "lucide-react";
 import { contact, mediCalNotice } from "@/data/site";
 import type { ToolSlug } from "@/data/tools";
 import { inlineLabel } from "@/lib/inline-label";
+import { keepTogether } from "@/lib/keep-together";
 
 function EmergencyCheckerWidget() {
   const [redFlag, setRedFlag] = useState<"no" | "yes">("no");
@@ -67,7 +68,7 @@ function EmergencyCheckerWidget() {
   return (
     <div className="space-y-6 rounded-[24px] border border-line bg-white p-6 shadow-sm sm:p-8">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-ember">Step 1 · Medical red flags</p>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-ember-deep">Step 1 · Medical red flags</p>
         <p className="mt-2 font-display text-lg font-semibold text-ink">
           Do you have trouble breathing or swallowing, uncontrolled bleeding, swelling spreading toward your eye or neck, or a serious head/jaw injury?
         </p>
@@ -165,17 +166,17 @@ function EmergencyCheckerWidget() {
               Recommended next step · {active.title}
             </p>
             <p className="mt-2 text-sm leading-6 text-ink">
-              {timing === "weekend"
+              {keepTogether(timing === "weekend"
                 ? "Our Antelope office is closed evenings after closing (Mon 6 PM, Tue 5 PM, Wed/Thu 7 PM, Fri 2 PM) and Saturday–Sunday. Follow the first-aid steps below, watch for any medical red flags (call 911/ER if swelling spreads or fever spikes), and call us first thing when we reopen—or seek urgent care if pain cannot wait."
                 : timing === "evening"
                   ? "We stay open until 7 PM on Wednesdays and Thursdays. Call (916) 727-6453 before driving to 4320 Elverta Rd #3 so our team can advise you and check remaining same-day openings."
-                  : "Call (916) 727-6453 first during weekday hours. Speaking directly with our Antelope desk is the fastest way to get immediate guidance and check today's earliest opening."}
+                  : "Call (916) 727-6453 first during weekday hours. Speaking directly with our Antelope desk is the fastest way to get immediate guidance and check today's earliest opening.")}
             </p>
             <ul className="mt-4 space-y-2.5">
               {active.steps.map((step) => (
                 <li key={step} className="flex gap-2.5 text-sm leading-6 text-ink-soft">
                   <Check className="mt-1 size-4 shrink-0 text-brand-deep" aria-hidden="true" />
-                  {step}
+                  <span>{keepTogether(step)}</span>
                 </li>
               ))}
             </ul>
@@ -323,7 +324,7 @@ function SaveOrReplaceWidget() {
         <p className="text-sm leading-7 text-ink-soft">
           <strong className="text-ink">How our Antelope office helps:</strong> {result.doctorNote}
         </p>
-        <div className="flex flex-wrap items-center gap-4 pt-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2">
           <Link href={contact.bookingHref} className="btn btn-primary h-11 px-4 text-sm">
             Book an evaluation
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -415,7 +416,7 @@ function ComfortPlannerWidget() {
               >
                 <span
                   className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded border ${
-                    active ? "border-brand-deep bg-brand-deep text-white" : "border-line bg-white"
+                    active ? "border-brand-deep bg-brand-deep text-white" : "border-ink-faint bg-white"
                   }`}
                 >
                   {active ? <Check className="size-3.5" aria-hidden="true" /> : null}
@@ -446,7 +447,7 @@ function ComfortPlannerWidget() {
           <ul className="mt-4 space-y-3">
             {chosen.map((item) => (
               <li key={item.id} className="text-sm leading-6 text-ink-soft">
-                <strong className="text-ink">{item.label}:</strong> {item.action}
+                <strong className="text-ink">{item.label}:</strong> {keepTogether(item.action)}
               </li>
             ))}
           </ul>
@@ -595,11 +596,11 @@ function CostFactorsWidget() {
 
         <div className="rounded-xl border border-line bg-white p-4 text-sm leading-6 text-ink-soft">
           <strong className="text-ink">Coverage note:</strong>{" "}
-          {coverage === "medi-cal"
+          {keepTogether(coverage === "medi-cal"
             ? `${mediCalNotice} If you have questions about self-pay exam fees or private coverage, call (916) 727-6453 before booking.`
             : coverage === "none"
               ? "Patients without dental insurance are always welcome. Call (916) 727-6453 before your visit to ask what an initial exam costs and which payment options are currently available. We always share a written estimate before treatment begins."
-              : "Call (916) 727-6453 with your dental plan member details before your visit so our front desk can check whether we work with your plan, review annual maximums or waiting periods, and help you understand expected out-of-pocket costs after your exam."}
+              : "Call (916) 727-6453 with your dental plan member details before your visit so our front desk can check whether we work with your plan, review annual maximums or waiting periods, and help you understand expected out-of-pocket costs after your exam.")}
         </div>
 
         <div className="flex flex-wrap items-center gap-4">

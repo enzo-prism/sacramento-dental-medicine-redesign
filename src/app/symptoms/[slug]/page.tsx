@@ -13,6 +13,7 @@ import { symptomPageBySlug, symptomPages } from "@/data/symptoms";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph, practiceId } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -105,16 +106,16 @@ export default async function SymptomDetailRoute({ params }: Props) {
               </nav>
               <p className="eyebrow text-brand-deep">{symptom.eyebrow}</p>
               <h1 className="mt-5 text-balance font-display text-[clamp(2.2rem,5.5vw,3.9rem)] font-semibold leading-[1.03] tracking-[-0.045em] text-ink">
-                {symptom.title}
+                {keepTogether(symptom.title)}
               </h1>
               <p className="mt-5 text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-                {symptom.summary}
+                {keepTogether(symptom.summary)}
               </p>
               <div className="mt-6 rounded-2xl border border-line bg-wash p-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-deep">
                   Quick summary
                 </p>
-                <p className="mt-2 text-sm leading-7 text-ink">{symptom.answerCapsule}</p>
+                <p className="mt-2 text-sm leading-7 text-ink">{keepTogether(symptom.answerCapsule)}</p>
               </div>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 {symptom.urgentCallFirst ? (
@@ -150,7 +151,7 @@ export default async function SymptomDetailRoute({ params }: Props) {
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-tint text-brand-deep">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
-                    {step}
+                    <span>{keepTogether(step)}</span>
                   </li>
                 ))}
               </ul>
@@ -237,7 +238,7 @@ export default async function SymptomDetailRoute({ params }: Props) {
           <div className="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="text-sm font-semibold text-[#d5e1f4]">Related treatments</p>
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-3 flex flex-wrap gap-x-6">
                 {symptom.relatedServices.map((item) => (
                   <Link key={item.href} href={item.href} className="btn-text-light">
                     {item.label}
@@ -250,7 +251,7 @@ export default async function SymptomDetailRoute({ params }: Props) {
                 </Link>
               </div>
             </div>
-            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
+            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 sm:w-fit sm:justify-self-start">
               Book online
             </Link>
           </div>

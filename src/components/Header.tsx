@@ -201,7 +201,7 @@ export function Header() {
       <div ref={topBarRef} className="container-x flex items-center justify-between py-3.5">
         <Link
           href="/"
-          className="group flex items-center gap-3"
+          className="group flex min-w-0 items-center gap-3"
           aria-label={`${contact.practiceName} home`}
         >
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-tint lg:size-11">
@@ -213,7 +213,7 @@ export function Header() {
               className="h-8 w-8 lg:h-9 lg:w-9"
             />
           </span>
-          <span className="leading-tight">
+          <span className="min-w-0 leading-tight">
             <span className="block text-[10px] font-semibold tracking-[0.22em] text-ink-faint lg:text-[11px]">
               ANTELOPE · CA
             </span>
@@ -338,7 +338,7 @@ export function Header() {
           ref={toggleRef}
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
-          className={`grid size-11 place-items-center rounded-xl border border-line bg-white text-ink shadow-sm lg:hidden ${menuOpen ? "invisible" : ""}`}
+          className={`ml-3 grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-white text-ink shadow-sm lg:hidden ${menuOpen ? "invisible" : ""}`}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"

@@ -72,6 +72,14 @@ final canonical URL in one 308; `src/lib/redirects.test.ts` enforces it. When a
 page or legacy path is added, add it there, never as a redirect to another
 redirect.
 
+## Text and print
+
+- Render copy strings that may hold a phone number, "Medi-Cal" or a doctor's
+  name through `keepTogether` (`src/lib/keep-together.ts`) so they never split
+  across lines. The data strings stay plain, because JSON-LD reuses them. In a
+  flex row, wrap the result in a `<span>`.
+- Print rules sit at the end of `globals.css`. Dark bands print dark on white.
+
 ## Seasonal layer
 
 Small, optional delight on top of the design system, never a re-theme. The

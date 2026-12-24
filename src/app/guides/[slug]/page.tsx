@@ -13,6 +13,7 @@ import { patientGuideBySlug, patientGuides, type PatientGuide } from "@/data/gui
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph, practiceId } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -110,10 +111,10 @@ export default async function GuideRoute({ params }: Props) {
               </nav>
               <p className="eyebrow text-brand-deep">{guide.eyebrow}</p>
               <h1 className="mt-5 max-w-3xl text-balance font-display text-[clamp(2.2rem,5.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-ink">
-                {guide.title}
+                {keepTogether(guide.title)}
               </h1>
               <p className="mt-6 max-w-2xl text-pretty text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-                {guide.summary}
+                {keepTogether(guide.summary)}
               </p>
               <p className="mt-4 text-xs font-medium text-ink-faint">
                 Updated {new Date(guide.updatedDate).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })} · General patient education from {contact.practiceName} in Antelope, CA
@@ -138,7 +139,7 @@ export default async function GuideRoute({ params }: Props) {
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-tint text-brand-deep">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
-                    {point}
+                    <span>{keepTogether(point)}</span>
                   </li>
                 ))}
               </ul>
@@ -166,7 +167,7 @@ export default async function GuideRoute({ params }: Props) {
                   </h2>
                   <div className="mt-4 space-y-4 text-base leading-8 text-ink-soft">
                     {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                      <p key={paragraph}>{keepTogether(paragraph)}</p>
                     ))}
                   </div>
                   {section.bullets?.length ? (
@@ -266,7 +267,7 @@ export default async function GuideRoute({ params }: Props) {
             <div className="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <p className="text-sm font-semibold text-[#d5e1f4]">More patient guides</p>
-                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+                <div className="mt-3 flex flex-wrap gap-x-6">
                   {moreGuides.map((item) => (
                     <Link key={item.slug} href={`/guides/${item.slug}`} className="btn-text-light">
                       {item.title}
@@ -279,7 +280,7 @@ export default async function GuideRoute({ params }: Props) {
                   </Link>
                 </div>
               </div>
-              <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
+              <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 sm:w-fit sm:justify-self-start">
                 Book online
               </Link>
             </div>

@@ -61,7 +61,7 @@ export function Intro() {
               >
                 <span
                   aria-hidden="true"
-                  className="font-display text-sm font-semibold tracking-[0.08em] text-brand-ink"
+                  className="w-6 shrink-0 font-display text-sm font-semibold tracking-[0.08em] text-brand-ink"
                 >
                   0{index + 1}
                 </span>

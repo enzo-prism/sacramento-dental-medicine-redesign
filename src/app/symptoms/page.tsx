@@ -10,6 +10,7 @@ import { symptomPages } from "@/data/symptoms";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const title = "Dental Symptoms & Tooth Pain Guide | Antelope & Sacramento";
 const description =
@@ -104,7 +105,7 @@ export default function SymptomsIndexPage() {
                         {symptom.label}
                       </Link>
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-soft">{symptom.summary}</p>
+                    <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(symptom.summary)}</p>
                   </div>
                   <div className="mt-5 border-t border-line pt-4">
                     <Link
@@ -122,14 +123,14 @@ export default function SymptomsIndexPage() {
         </section>
 
         <section className="bg-night text-white">
-          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:flex-row sm:items-center sm:py-16">
+          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:py-16 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="text-sm font-semibold text-[#d5e1f4]">Need a dentist to take a look?</p>
               <p className="mt-2 text-lg font-medium text-white">
                 Open weekdays at 4320 Elverta Rd #3 in Antelope—including until 7 PM Wed &amp; Thu.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <a href={contact.phoneHref} className="btn btn-primary h-12 px-5">
                 <Phone className="size-4" aria-hidden="true" />
                 {contact.phoneDisplay}

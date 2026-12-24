@@ -3,6 +3,7 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { faqs } from "@/data/site";
+import { keepTogether } from "@/lib/keep-together";
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
@@ -23,7 +24,7 @@ export function FAQ() {
                 className="flex w-full items-center justify-between gap-4 py-5 text-left md:py-6"
               >
                 <span className="font-display text-lg font-medium text-ink md:text-xl">
-                  {faq.q}
+                  {keepTogether(faq.q)}
                 </span>
                 <span
                   aria-hidden
@@ -45,7 +46,7 @@ export function FAQ() {
             >
               <div className="overflow-hidden">
                 <p className="max-w-3xl pb-6 text-pretty text-sm leading-7 text-ink-soft md:text-base md:leading-8">
-                  {faq.a}
+                  {keepTogether(faq.a)}
                 </p>
               </div>
             </div>

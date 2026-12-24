@@ -10,6 +10,7 @@ import { postOpGuides } from "@/data/post-op";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const title = "Dental Post-Op & Recovery Guides | Antelope & Sacramento";
 const description =
@@ -69,10 +70,10 @@ export default function PostOpIndexPage() {
             </nav>
             <p className="eyebrow mt-8 text-brand-deep">After-visit recovery care</p>
             <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
-              Dental Post-Op Instructions &amp; Recovery Trackers.
+              {keepTogether("Dental Post-Op Instructions & Recovery Trackers.")}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-soft">
-              Calm, day-by-day healing milestones for wisdom teeth, tooth extractions, root canal therapy, and dental implants. Always follow the personalized instructions your dentist gave you for your specific procedure—and call {contact.phoneDisplay} with any recovery concern.
+              Calm, day-by-day healing milestones for wisdom teeth, tooth extractions, root canal therapy, and dental implants. Always follow the personalized instructions your dentist gave you for your specific procedure—and call {keepTogether(contact.phoneDisplay)} with any recovery concern.
             </p>
           </div>
         </section>
@@ -91,10 +92,10 @@ export default function PostOpIndexPage() {
                     </p>
                     <h3 className="mt-3 font-display text-2xl font-semibold text-ink">
                       <Link href={`/post-op/${guide.slug}`} className="transition hover:text-brand-deep">
-                        {guide.title}
+                        {keepTogether(guide.title)}
                       </Link>
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-soft">{guide.summary}</p>
+                    <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(guide.summary)}</p>
                   </div>
                   <div className="mt-6 border-t border-line pt-4">
                     <Link
@@ -112,14 +113,14 @@ export default function PostOpIndexPage() {
         </section>
 
         <section className="bg-night text-white">
-          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:flex-row sm:items-center sm:py-16">
+          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:py-16 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="text-sm font-semibold text-[#d5e1f4]">Questions during recovery?</p>
               <p className="mt-2 text-lg font-medium text-white">
                 Call our Antelope front desk during weekday hours—open until 7 PM Wed &amp; Thu. For trouble breathing or swallowing, call 911 immediately.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <a href={contact.phoneHref} className="btn btn-primary h-12 px-5">
                 <Phone className="size-4" aria-hidden="true" />
                 Call {contact.phoneDisplay}

@@ -8,6 +8,7 @@ import { contact, type Doctor } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/JsonLd";
 import { pageGraph, practiceId } from "@/lib/structured-data";
+import { keepTogether } from "@/lib/keep-together";
 
 export function DoctorProfile({ doctor }: { doctor: Doctor }) {
   const url = `${siteUrl}${doctor.href}`;
@@ -40,9 +41,9 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
               />
             </div>
             <div>
-              <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-faint">
-                <Link href="/" className="hover:text-ink">Home</Link>
-                <span aria-hidden="true" className="mx-2">/</span>
+              <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-soft">
+                <Link href="/" className="hover:underline">Home</Link>
+                <span aria-hidden="true"> / </span>
                 <span aria-current="page">{doctor.name}</span>
               </nav>
               <p className="eyebrow text-brand-deep">{doctor.focus}</p>
@@ -50,7 +51,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                 {doctor.name}, {doctor.title}
               </h1>
               <div className="mt-6 grid max-w-2xl gap-4 text-pretty text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-                {doctor.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {doctor.bio.map((paragraph) => <p key={paragraph}>{keepTogether(paragraph)}</p>)}
               </div>
               {doctor.education ? <ul className="mt-5 space-y-2 text-sm text-brand-deep">{doctor.education.map((item) => <li key={item}>{item}</li>)}</ul> : null}
               {!doctor.licenseRecords ? <p className="mt-5 text-sm leading-7 text-ink-soft">You can verify current California dental licenses anytime through the <a className="underline" href="https://search.dca.ca.gov/">California Department of Consumer Affairs license lookup</a>, or call our front desk with questions about your doctor and planned care.</p> : null}
@@ -102,20 +103,20 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                 </li>
               ))}
             </ul>
-            <nav aria-label="Care with this clinician" className="lg:col-start-2 flex flex-wrap gap-5 text-sm font-semibold text-brand-deep">
-              <Link className="underline" href={isNarodovich ? "/sedation-dentistry" : "/root-canal-therapy"}>{isNarodovich ? "Sedation & anxious-patient care" : "Root canal treatment"}</Link>
-              <Link className="underline" href={isNarodovich ? "/preventive-care" : "/dental-crowns"}>{isNarodovich ? "Exams & cleanings" : "Dental crowns"}</Link>
-              <Link className="underline" href={isNarodovich ? "/cosmetic" : "/dental-emergencies"}>{isNarodovich ? "Cosmetic dentistry" : "Emergency dental care"}</Link>
+            <nav aria-label="Care with this clinician" className="lg:col-start-2 flex flex-wrap gap-x-5 text-sm font-semibold text-brand-deep">
+              <Link className="inline-flex min-h-11 items-center underline" href={isNarodovich ? "/sedation-dentistry" : "/root-canal-therapy"}>{isNarodovich ? "Sedation & anxious-patient care" : "Root canal treatment"}</Link>
+              <Link className="inline-flex min-h-11 items-center underline" href={isNarodovich ? "/preventive-care" : "/dental-crowns"}>{isNarodovich ? "Exams & cleanings" : "Dental crowns"}</Link>
+              <Link className="inline-flex min-h-11 items-center underline" href={isNarodovich ? "/cosmetic" : "/dental-emergencies"}>{isNarodovich ? "Cosmetic dentistry" : "Emergency dental care"}</Link>
               {isNarodovich ? (
                 <>
-                  <Link className="underline" href="/dental-implants">Dental implants</Link>
-                  <Link className="underline" href="/gum-disease-treatment">Gum disease &amp; deep cleaning</Link>
+                  <Link className="inline-flex min-h-11 items-center underline" href="/dental-implants">Dental implants</Link>
+                  <Link className="inline-flex min-h-11 items-center underline" href="/gum-disease-treatment">Gum disease &amp; deep cleaning</Link>
                 </>
               ) : (
-                <Link className="underline" href="/guides/root-canal-vs-tooth-extraction">Root canal vs. extraction guide</Link>
+                <Link className="inline-flex min-h-11 items-center underline" href="/guides/root-canal-vs-tooth-extraction">Root canal vs. extraction guide</Link>
               )}
-              <Link className="underline" href="/technology">Office technology</Link>
-              <Link className="underline" href="/new-patients">Plan your first visit</Link>
+              <Link className="inline-flex min-h-11 items-center underline" href="/technology">Office technology</Link>
+              <Link className="inline-flex min-h-11 items-center underline" href="/new-patients">Plan your first visit</Link>
             </nav>
           </div>
         </section>

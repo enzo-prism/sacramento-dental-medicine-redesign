@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SectionLabel } from "@/components/SectionLabel";
 import { contact, doctors, ownership } from "@/data/site";
+import { keepTogether } from "@/lib/keep-together";
 
 export function Doctors() {
   return (
@@ -37,7 +38,7 @@ export function Doctors() {
                   <span className="text-ink-faint">, {doctor.title}</span>
                 </h3>
                 <p className="mt-4 max-w-[58ch] text-pretty text-sm leading-7 text-ink-soft md:text-base md:leading-8">
-                  {doctor.description}
+                  {keepTogether(doctor.description)}
                 </p>
                 <p className="mt-5 text-sm font-medium text-brand-ink">
                   {doctor.highlights}

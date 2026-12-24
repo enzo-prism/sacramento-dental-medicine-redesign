@@ -11,6 +11,7 @@ import { contact, officePhotos, technology } from "@/data/site";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const title = "Dental Technology in Antelope & Sacramento | CBCT & The Wand";
 const description =
@@ -194,14 +195,14 @@ export default function TechnologyPage() {
                     <h3 className="mt-5 font-display text-xl font-semibold text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-soft">{item.body}</p>
+                    <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(item.body)}</p>
                     {links.length ? (
-                      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4">
+                      <div className="mt-5 flex flex-wrap gap-x-4 border-t border-line pt-2">
                         {links.map((link) => (
                           <Link
                             key={link.href}
                             href={link.href}
-                            className="text-sm font-semibold text-brand-deep underline underline-offset-4"
+                            className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-deep underline underline-offset-4"
                           >
                             {link.label}
                           </Link>
@@ -251,7 +252,7 @@ export default function TechnologyPage() {
           <div className="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="text-sm font-semibold text-[#d5e1f4]">Explore related care</p>
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-3 flex flex-wrap gap-x-6">
                 <Link href="/dental-implants" className="btn-text-light">
                   Dental implants
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -270,7 +271,7 @@ export default function TechnologyPage() {
                 </Link>
               </div>
             </div>
-            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
+            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 sm:w-fit sm:justify-self-start">
               Book online
             </Link>
           </div>

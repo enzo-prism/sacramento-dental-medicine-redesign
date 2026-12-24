@@ -10,13 +10,12 @@ export function PostOpTracker({ stages }: { stages: PostOpGuide["stages"] }) {
 
   return (
     <div className="rounded-[24px] border border-line bg-white p-6 shadow-sm sm:p-8">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Recovery stage">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Recovery stage">
         {stages.map((stage, index) => (
           <button
             key={stage.label}
             type="button"
-            role="tab"
-            aria-selected={index === activeIndex}
+            aria-pressed={index === activeIndex}
             onClick={() => setActiveIndex(index)}
             className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
               index === activeIndex
@@ -59,7 +58,7 @@ export function PostOpTracker({ stages }: { stages: PostOpGuide["stages"] }) {
         </div>
 
         <div className="rounded-2xl border border-ember/25 bg-ember/5 p-5">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-ember">
+          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-ember-deep">
             <AlertTriangle className="size-3.5" aria-hidden="true" />
             Avoid during this stage
           </p>

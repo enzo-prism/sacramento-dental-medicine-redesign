@@ -10,6 +10,7 @@ import { contact, hours, mediCalNotice, newPatient, officePhotos } from "@/data/
 import { OfficeEmail } from "@/components/OfficeEmail";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const newPatientFaqs = [
   {
@@ -91,7 +92,7 @@ export default function NewPatientsPage() {
               <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-soft">
                 We welcome new patients of all ages at {contact.addressLine1}, {contact.addressLine2}. Here is what to bring along, how to verify your dental plan, and exactly what happens once you sit down with us.
               </p>
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
                 <Link href={contact.bookingHref} className="btn btn-primary">Book your first visit</Link>
                 <a href={contact.phoneHref} className="btn btn-outline">Call {contact.phoneDisplay}</a>
               </div>
@@ -115,7 +116,7 @@ export default function NewPatientsPage() {
               <h2 id="first-visit-title" className="font-display text-3xl font-semibold text-ink">
                 What happens at my first appointment?
               </h2>
-              <p className="mt-5 leading-8 text-ink-soft">{newPatient.firstVisit}</p>
+              <p className="mt-5 leading-8 text-ink-soft">{keepTogether(newPatient.firstVisit)}</p>
               <p className="mt-4 leading-8 text-ink-soft">
                 Feeling nervous—or coming back after a few years away? Tell us upfront so we can set an easy pace. You can also read about our{" "}
                 <Link className="underline" href="/sedation-dentistry">comfort options for anxious patients</Link>{" "}
@@ -123,7 +124,7 @@ export default function NewPatientsPage() {
               </p>
               <Link href="/meet-dr-narodovich" className="btn-text mt-5">Meet Dr. Michael Narodovich</Link>
             </div>
-            <div className="surface-card p-7">
+            <div className="surface-card self-start p-7">
               <h2 className="font-display text-2xl font-semibold text-ink">What should I bring?</h2>
               <ul className="mt-5 list-disc space-y-3 pl-5 text-ink-soft">
                 {newPatient.bring.map((item) => (
@@ -139,9 +140,9 @@ export default function NewPatientsPage() {
               <h2 id="coverage-title" className="font-display text-3xl font-semibold text-ink">
                 Dental insurance &amp; Medi-Cal
               </h2>
-              <p className="mt-5 leading-8 text-ink-soft">{mediCalNotice}</p>
+              <p className="mt-5 leading-8 text-ink-soft">{keepTogether(mediCalNotice)}</p>
               <p className="mt-4 leading-8 text-ink-soft">
-                Have another dental plan? Call {contact.phoneDisplay} with your member details before your visit. Our front desk will confirm whether your plan is accepted and walk through how benefits apply—exact coverage and out-of-pocket costs always depend on your plan and what your exam reveals.
+                Have another dental plan? Call {keepTogether(contact.phoneDisplay)} with your member details before your visit. Our front desk will confirm whether your plan is accepted and walk through how benefits apply—exact coverage and out-of-pocket costs always depend on your plan and what your exam reveals.
               </p>
             </div>
             <div>
@@ -163,7 +164,7 @@ export default function NewPatientsPage() {
               <p className="mt-5 leading-8 text-ink-soft">
                 Pick an opening right on our online scheduling page, or call or email our desk during weekday hours. Dealing with sudden pain, swelling, or a broken tooth? Call us first—we fit in same-day emergency visits whenever space allows.
               </p>
-              <div className="mt-5 flex flex-wrap gap-5">
+              <div className="mt-5 flex flex-wrap gap-x-5">
                 <Link href="/schedule" className="btn-text">Schedule online</Link>
                 <Link href="/dental-emergencies" className="btn-text">Emergency dental care</Link>
                 <Link href="/technology" className="btn-text">Office technology</Link>
@@ -181,7 +182,7 @@ export default function NewPatientsPage() {
                 <br />
                 {contact.addressLine2}
               </address>
-              <div className="mt-3 flex flex-wrap gap-5">
+              <div className="mt-3 flex flex-wrap gap-x-5">
                 <a href={contact.emailHref} className="btn-text"><OfficeEmail /></a>
                 <a href={contact.mapsHref} className="btn-text">Get directions on Google Maps</a>
               </div>
@@ -211,7 +212,7 @@ export default function NewPatientsPage() {
               {newPatientFaqs.map((faq) => (
                 <article key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
-                  <p className="mt-3 text-sm leading-7 text-ink-soft">{faq.answer}</p>
+                  <p className="mt-3 text-sm leading-7 text-ink-soft">{keepTogether(faq.answer)}</p>
                 </article>
               ))}
             </div>

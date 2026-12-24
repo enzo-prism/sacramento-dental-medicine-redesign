@@ -23,6 +23,7 @@ import { inlineLabel } from "@/lib/inline-label";
 import { siteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/JsonLd";
 import { pageGraph, serviceJsonLd } from "@/lib/structured-data";
+import { keepTogether } from "@/lib/keep-together";
 
 type Props = {
   params: Promise<{ service: string }>;
@@ -123,13 +124,13 @@ export default async function ServiceRoute({ params }: Props) {
               </nav>
               <p className="eyebrow text-brand-deep">{service.eyebrow}</p>
               <h1 className="mt-5 max-w-3xl text-balance font-display text-[clamp(2.4rem,7vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-ink">
-                {service.title}
+                {keepTogether(service.title)}
               </h1>
               <p className="mt-6 max-w-2xl text-pretty text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-                {service.intro}
+                {keepTogether(service.intro)}
               </p>
               {service.nearbyLinks?.length ? (
-                <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-ink">
+                <p className="mt-4 flex flex-wrap gap-x-5 text-sm font-medium text-ink">
                   {service.nearbyLinks.map((link) => (
                     <Link key={link.href} href={link.href} className="btn-text">
                       {link.label}
@@ -168,7 +169,7 @@ export default async function ServiceRoute({ params }: Props) {
                     <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-tint text-brand-deep">
                       <Check className="size-3.5" aria-hidden="true" />
                     </span>
-                    {benefit}
+                    <span>{keepTogether(benefit)}</span>
                   </li>
                 ))}
               </ul>
@@ -217,15 +218,15 @@ export default async function ServiceRoute({ params }: Props) {
                     <Link key={item.slug} href={`/${item.slug}`} className="surface-card border-brand-deep/40 p-6 transition hover:border-brand-deep">
                       <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-ink">Often requested</p>
                       <h3 className="mt-3 font-display text-xl font-semibold text-brand-deep">{item.navLabel}</h3>
-                      <p className="mt-3 text-sm leading-6 text-ink-soft">{item.description}</p>
+                      <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(item.description)}</p>
                     </Link>
                   ))}
               </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {servicePages.filter((item) => item.slug !== "our-services" && !highlightedServiceSlugs.some((slug) => slug === item.slug)).map((item) => (
-                  <Link key={item.slug} href={`/${item.slug}`} className="surface-card p-6 transition hover:border-brand-deep">
+                  <Link key={item.slug} href={`/${item.slug}`} className="surface-card p-6 transition hover:border-brand-deep sm:max-lg:last:odd:col-span-2 lg:last:nth-[3n+1]:col-span-3">
                     <h3 className="font-display text-xl font-semibold text-brand-deep">{item.navLabel}</h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-soft">{item.description}</p>
+                    <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(item.description)}</p>
                   </Link>
                 ))}
               </div>
@@ -246,7 +247,7 @@ export default async function ServiceRoute({ params }: Props) {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-5 font-display text-xl font-semibold text-ink">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-ink-soft">{step.body}</p>
+                  <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(step.body)}</p>
                 </li>
               ))}
             </ol>
@@ -335,13 +336,13 @@ export default async function ServiceRoute({ params }: Props) {
           <div className="container-x grid gap-8 md:grid-cols-2">
             <div>
               <h2 id="visit-details-title" className="font-display text-2xl font-semibold text-ink">Visit our Antelope dental office</h2>
-              <p className="mt-4 text-sm leading-7 text-ink-soft">Sacramento Dental Medicine is at {contact.addressLine1}, {contact.addressLine2}, serving patients from {contact.serviceArea.slice(0, -1).join(", ")}, and {contact.serviceArea.at(-1)}. Open weekdays, until 7 PM Wed &amp; Thu. Call {contact.phoneDisplay} or email <a className="underline underline-offset-4" href={contact.emailHref}><OfficeEmail /></a> to check your dental plan or schedule.</p>
-              <div className="mt-5 flex flex-wrap gap-5"><a href={contact.mapsHref} className="btn-text">Get directions</a><a href={contact.emailHref} className="btn-text">Email our desk</a><Link href="/new-patients" className="btn-text">New-patient guide</Link><Link href="/areas-we-serve" className="btn-text">Areas we serve</Link></div>
+              <p className="mt-4 text-sm leading-7 text-ink-soft">Sacramento Dental Medicine is at {contact.addressLine1}, {contact.addressLine2}, serving patients from {contact.serviceArea.slice(0, -1).join(", ")}, and {contact.serviceArea.at(-1)}. Open weekdays, until 7 PM Wed &amp; Thu. Call {keepTogether(contact.phoneDisplay)} or email <a className="underline underline-offset-4" href={contact.emailHref}><OfficeEmail /></a> to check your dental plan or schedule.</p>
+              <div className="mt-5 flex flex-wrap gap-x-5"><a href={contact.mapsHref} className="btn-text">Get directions</a><a href={contact.emailHref} className="btn-text">Email our desk</a><Link href="/new-patients" className="btn-text">New-patient guide</Link><Link href="/areas-we-serve" className="btn-text">Areas we serve</Link></div>
             </div>
             <div>
               <h2 className="font-display text-2xl font-semibold text-ink">Meet your Antelope dental team</h2>
               <p className="mt-4 text-sm leading-7 text-ink-soft">Get to know Dr. Michael Narodovich and our in-house endodontist Dr. Lucas L. Sheppard before you arrive. Every treatment plan starts with an exam and a straightforward walkthrough of your options.</p>
-              <div className="mt-5 flex flex-wrap gap-5">
+              <div className="mt-5 flex flex-wrap gap-x-5">
                 <Link href="/meet-dr-narodovich" className="btn-text">Meet Dr. Narodovich</Link>
                 {showSheppard ? (
                   <Link href="/meet-dr-sheppard" className="btn-text">Meet Dr. Sheppard</Link>
@@ -357,7 +358,7 @@ export default async function ServiceRoute({ params }: Props) {
           <div className="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="text-sm font-semibold text-[#d5e1f4]">Related care</p>
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-3 flex flex-wrap gap-x-6">
                 {related.map((item) => (
                   <Link key={item.slug} href={`/${item.slug}`} className="btn-text-light">
                     {item.navLabel}
@@ -366,7 +367,7 @@ export default async function ServiceRoute({ params }: Props) {
                 ))}
               </div>
             </div>
-            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
+            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 sm:w-fit sm:justify-self-start">
               {service.bookingLabel ?? "Book online"}
             </Link>
           </div>

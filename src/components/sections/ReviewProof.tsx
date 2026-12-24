@@ -15,7 +15,7 @@ export function ReviewProof() {
         <ScrollReveal variant="fade">
           <div className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_24px_70px_-50px_rgba(13,27,46,0.45)]">
             <div className="grid lg:grid-cols-[0.78fr_1.22fr]">
-              <div className="flex items-center gap-5 border-b border-line p-6 sm:p-7 lg:border-b-0 lg:border-r">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-line p-6 sm:p-7 lg:border-b-0 lg:border-r">
                 <div className="font-display text-5xl font-semibold tracking-[-0.06em] text-ink sm:text-6xl">
                   {socialProof.rating}
                 </div>

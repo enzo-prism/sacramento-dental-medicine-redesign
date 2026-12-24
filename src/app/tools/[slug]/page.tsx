@@ -13,6 +13,7 @@ import { interactiveToolBySlug, interactiveTools, type ToolSlug } from "@/data/t
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph, practiceId } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -102,16 +103,16 @@ export default async function ToolRoute({ params }: Props) {
             </nav>
             <p className="eyebrow text-brand-deep">{tool.eyebrow}</p>
             <h1 className="mt-5 text-balance font-display text-[clamp(2.2rem,5.5vw,3.9rem)] font-semibold leading-[1.03] tracking-[-0.045em] text-ink">
-              {tool.title}
+              {keepTogether(tool.title)}
             </h1>
             <p className="mt-5 text-base leading-7 text-ink-soft md:text-lg md:leading-8">
-              {tool.summary}
+              {keepTogether(tool.summary)}
             </p>
             <div className="mt-6 rounded-2xl border border-line bg-wash p-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-deep">
                 Quick summary
               </p>
-              <p className="mt-2 text-sm leading-7 text-ink">{tool.answerCapsule}</p>
+              <p className="mt-2 text-sm leading-7 text-ink">{keepTogether(tool.answerCapsule)}</p>
             </div>
           </div>
         </section>
@@ -160,7 +161,7 @@ export default async function ToolRoute({ params }: Props) {
           <div className="container-x grid gap-8 py-14 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="text-sm font-semibold text-[#d5e1f4]">Related dental care</p>
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-3 flex flex-wrap gap-x-6">
                 {tool.relatedServices.map((item) => (
                   <Link key={item.href} href={item.href} className="btn-text-light">
                     {item.label}
@@ -173,7 +174,7 @@ export default async function ToolRoute({ params }: Props) {
                 </Link>
               </div>
             </div>
-            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
+            <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5 sm:w-fit sm:justify-self-start">
               Book online
             </Link>
           </div>

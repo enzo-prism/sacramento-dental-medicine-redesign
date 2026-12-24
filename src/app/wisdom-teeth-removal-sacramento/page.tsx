@@ -13,6 +13,7 @@ import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { FaqAnswer } from "@/components/FaqAnswer";
 import { pageGraph, practiceId } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const path = `/${wisdomTeethLanding.slug}`;
 
@@ -172,7 +173,7 @@ export default function WisdomTeethRemovalSacramentoPage() {
                   <h3 className="mt-5 font-display text-xl font-semibold text-ink">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-ink-soft">{step.body}</p>
+                  <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(step.body)}</p>
                 </li>
               ))}
             </ol>

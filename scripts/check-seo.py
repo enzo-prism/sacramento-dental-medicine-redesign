@@ -14,6 +14,10 @@ import xml.etree.ElementTree as ET
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3100").rstrip("/")
 ORIGIN = "https://sacramentodentalmedicine.com"
 
+# Inline tags sit inside a sentence, so they must not add a space to its text.
+INLINE = {"a", "abbr", "b", "em", "i", "span", "strong", "wbr"}
+
+
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
@@ -31,6 +35,7 @@ class Page(HTMLParser):
         self.feed(html)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag not in INLINE: self.text.append(" ")
         if a.get("id"): self.ids.add(a["id"])
         if tag == "title": self.in_title = True
         if tag == "h1": self.h1 += 1
@@ -43,6 +48,7 @@ class Page(HTMLParser):
             self.in_ld = a.get("type") == "application/ld+json"
             self.ld = ""
     def handle_endtag(self, tag):
+        if tag not in INLINE: self.text.append(" ")
         if tag == "title": self.in_title = False
         if tag == "script":
             if self.in_ld: self.jsonld.append(json.loads(self.ld))
@@ -100,7 +106,7 @@ for path, (status, html, headers, final) in zip(paths, concurrent.futures.Thread
     practices = [node for node in nodes if node.get("@type") == "Dentist"]
     assert len(practices) == 1 and practices[0].get("@id") == ORIGIN + "/#practice", (path, "practice")
     assert not any("aggregateRating" in node for node in nodes), (path, "self-serving rating")
-    visible = " ".join(" ".join(page.text).split())
+    visible = " ".join("".join(page.text).split())
     for node in nodes:
         if node.get("@type") == "FAQPage":
             for question in node["mainEntity"]:

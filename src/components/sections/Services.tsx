@@ -58,7 +58,7 @@ export function Services() {
           intro="Routine exams and kids' cleanings, gum disease therapy, teeth whitening, veneers, Invisalign, dental implants, crowns, dentures, in-house root canals, and wisdom teeth removal—all in one Antelope office."
         />
 
-        <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
+        <div className="mt-8 flex flex-wrap gap-x-5">
           {highlightedServices.map((service) => (
             <Link
               key={service.slug}
@@ -81,7 +81,7 @@ export function Services() {
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
           <ScrollReveal variant="fade" className="h-full">
             <article className="surface-card flex h-full flex-col overflow-hidden">
-              <div className="relative aspect-[16/10] w-full">
+              <div className="relative aspect-[16/10] w-full lg:aspect-auto lg:min-h-72 lg:flex-1">
                 <Image
                   src={imagery.stillLife}
                   alt="Quiet still life of linen and morning light — atmospheric photography"
@@ -90,7 +90,7 @@ export function Services() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex flex-1 flex-col p-6 md:p-8">
+              <div className="flex flex-col p-6 md:p-8">
                 <div className="flex items-center gap-3">
                   <span className="detail-icon grid size-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-ink">
                     <FeaturedIcon className="size-5" strokeWidth={1.7} aria-hidden="true" />
@@ -114,7 +114,7 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                <div className="mt-5 flex flex-wrap gap-x-4">
                   {serviceLinks[featured.title].map((link) => (
                     <Link key={link.href} href={link.href} className="service-link inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-deep">
                       {link.label}
@@ -146,7 +146,7 @@ export function Services() {
                     {service.details.join(" · ")}
                   </p>
                   {serviceLinks[service.title]?.length ? (
-                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                    <div className="mt-4 flex flex-wrap gap-x-4">
                       {serviceLinks[service.title].map((link) => (
                         <Link key={link.href} href={link.href} className="service-link inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-deep">
                           {link.label}

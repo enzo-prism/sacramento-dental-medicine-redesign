@@ -5,6 +5,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 import { FAQ } from "@/components/sections/FAQ";
 import { contact, newPatient } from "@/data/site";
 import { OfficeEmail } from "@/components/OfficeEmail";
+import { keepTogether } from "@/lib/keep-together";
 
 const billingIcons = [BadgeCheck, Wallet, Users];
 
@@ -35,7 +36,7 @@ export function NewPatients() {
                     {item.title}
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-6 text-ink-soft">
-                    {item.body}
+                    {keepTogether(item.body)}
                   </p>
                   </div>
                 </div>
@@ -44,10 +45,10 @@ export function NewPatients() {
 
             <p className="mt-8 text-sm leading-7 text-brand-ink">
               <span className="font-semibold">Your first visit: </span>
-              {newPatient.firstVisit}
+              {keepTogether(newPatient.firstVisit)}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-x-7 gap-y-1">
+            <div className="mt-6 flex flex-wrap gap-x-7">
               <a href={contact.bookingHref} className="btn-text">
                 Book your first visit
                 <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
@@ -59,7 +60,7 @@ export function NewPatients() {
             </div>
           </div>
 
-          <div className="surface-wash flex flex-col p-6 md:p-7">
+          <div className="surface-wash flex flex-col self-start p-6 md:p-7">
             <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-brand-ink">
               <ClipboardList className="size-4" aria-hidden />
               What to bring along
@@ -86,7 +87,8 @@ export function NewPatients() {
               <div className="flex flex-col">
                 <span className="eyebrow accent-brand">Antelope dentist FAQs</span>
                 <h3 className="mt-5 font-display text-balance text-[clamp(1.6rem,3vw,2.2rem)] font-medium leading-tight text-ink">
-                  Hours, insurance, emergencies, and first visits—answered.
+                  Hours, insurance, emergencies, and first{" "}
+                  <span className="inline-block">visits—answered.</span>
                 </h3>
                 <p className="mt-4 max-w-md text-sm leading-7 text-ink-soft">
                   What new patients ask us most—and if you don&apos;t see your

@@ -11,6 +11,7 @@ import { servicePages } from "@/data/service-pages";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const title = "Verified Practice Facts | Sacramento Dental Medicine";
 const description =
@@ -147,7 +148,7 @@ export default function PracticeFactsPage() {
                   <tr role="row">
                     <th scope="row" role="rowheader" className="px-6 py-4 font-semibold text-ink">Insurance &amp; Medi-Cal</th>
                     <td role="cell" className="px-6 py-4 text-ink-soft">
-                      {mediCalNotice} Call {contact.phoneDisplay} to confirm private dental plan acceptance or self-pay initial exam details.
+                      {keepTogether(mediCalNotice)} Call {keepTogether(contact.phoneDisplay)} to confirm private dental plan acceptance or self-pay initial exam details.
                     </td>
                   </tr>
                   <tr role="row">
@@ -241,7 +242,7 @@ export default function PracticeFactsPage() {
               {factFaqs.map((faq) => (
                 <article key={faq.question} className="py-6">
                   <h3 className="font-display text-xl font-semibold text-ink">{faq.question}</h3>
-                  <p className="mt-3 text-sm leading-7 text-ink-soft">{faq.answer}</p>
+                  <p className="mt-3 text-sm leading-7 text-ink-soft">{keepTogether(faq.answer)}</p>
                 </article>
               ))}
             </div>
@@ -249,14 +250,14 @@ export default function PracticeFactsPage() {
         </section>
 
         <section className="bg-night text-white">
-          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:flex-row sm:items-center sm:py-16">
+          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:py-16 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="text-sm font-semibold text-[#d5e1f4]">Ready to visit?</p>
               <p className="mt-2 text-lg font-medium text-white">
                 Book online via Jarvis or call our Antelope front desk directly.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link href={contact.bookingHref} className="btn btn-primary h-12 px-5">
                 Book online
                 <ArrowRight className="size-4" aria-hidden="true" />

@@ -10,6 +10,7 @@ import { serviceAreaPages } from "@/data/areas";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
+import { keepTogether } from "@/lib/keep-together";
 
 const title = "Areas We Serve Around Antelope & Sacramento, CA";
 const description =
@@ -74,7 +75,7 @@ export default function AreasIndexPage() {
             <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-soft">
               Sacramento Dental Medicine operates one single neighborhood office at {contact.addressLine1}, {contact.addressLine2}. Families across Northeast Sacramento County and South Placer choose us for honest exams, in-house endodontics with Dr. Lucas L. Sheppard, and evening hours until 7 PM on Wednesdays and Thursdays.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href={contact.mapsHref} className="btn btn-outline h-11 px-4 text-sm">
                 <MapPin className="size-4" aria-hidden="true" />
                 Directions to 4320 Elverta Rd #3
@@ -95,7 +96,7 @@ export default function AreasIndexPage() {
               {serviceAreaPages.map((area) => (
                 <article key={area.slug} className="surface-card flex flex-col justify-between p-6">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-ink">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-ink">
                       {area.eyebrow}
                     </p>
                     <h3 className="mt-3 font-display text-xl font-semibold text-ink">
@@ -103,7 +104,7 @@ export default function AreasIndexPage() {
                         Dentist near {area.city}
                       </Link>
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-soft">{area.routeDetails}</p>
+                    <p className="mt-3 text-sm leading-6 text-ink-soft">{keepTogether(area.routeDetails)}</p>
                   </div>
                   <div className="mt-5 border-t border-line pt-4">
                     <Link
@@ -121,14 +122,14 @@ export default function AreasIndexPage() {
         </section>
 
         <section className="bg-night text-white">
-          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:flex-row sm:items-center sm:py-16">
+          <div className="container-x flex flex-col justify-between gap-6 py-14 sm:py-16 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="text-sm font-semibold text-[#d5e1f4]">Coming from nearby?</p>
               <p className="mt-2 text-lg font-medium text-white">
-                Check our verified office hours, licensing, and new-patient details—or call {contact.phoneDisplay}.
+                Check our verified office hours, licensing, and new-patient details—or call {keepTogether(contact.phoneDisplay)}.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <a href={contact.phoneHref} className="btn btn-primary h-12 px-5">
                 <Phone className="size-4" aria-hidden="true" />
                 {contact.phoneDisplay}

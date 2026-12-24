@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { imagery, technology } from "@/data/site";
+import { keepTogether } from "@/lib/keep-together";
 
 export function Technology() {
   return (
@@ -56,7 +57,7 @@ export function Technology() {
                     {item.title}
                   </h3>
                   <p className="mt-2 max-w-md text-pretty text-sm leading-6 text-ink-soft">
-                    {item.body}
+                    {keepTogether(item.body)}
                   </p>
                 </div>
               </li>

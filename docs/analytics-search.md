@@ -63,7 +63,7 @@ loaded tag as well as skipping manual views.
 | Services directory | `/our-services` | Care overview |
 | New patients | `/new-patients` | Visit information |
 | Dental technology | `/technology` | Technology |
-| Patient guides (index & 12 articles) | `/guides` | Patient guides |
+| Patient guides (index & 11 articles) | `/guides` | Patient guides |
 | Interactive tools (index & 4 tools) | `/tools` | Interactive tools |
 | Post-op recovery guides (index & 4 trackers) | `/post-op` | Recovery guides |
 | Dental symptom guides (index & 8 pages) | `/symptoms` | Symptom guides |

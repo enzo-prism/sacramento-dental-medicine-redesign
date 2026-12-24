@@ -55,7 +55,6 @@ export const trailingSlashRoutes = [
   "guides/root-canal-vs-tooth-extraction",
   "guides/deep-cleaning-vs-regular-dental-cleaning",
   "guides/toothache-broken-tooth-what-to-do",
-  "guides/wisdom-teeth-recovery-timeline",
   "guides/dental-anxiety-comfort-options-antelope",
   "guides/invisalign-vs-braces-for-adults",
   "guides/how-to-use-dental-benefits-before-year-end",
@@ -112,6 +111,7 @@ export const legacyRedirects = [
   { source: "/services/wisdom-teeth", destination: "/wisdom-teeth" },
   { source: "/services/invisalign", destination: "/invisalign" },
   { source: "/about-us", destination: "/#doctors" },
+  { source: "/our-practice", destination: "/#doctors" },
   { source: "/appointments", destination: "/schedule" },
   { source: "/contact-us", destination: "/schedule" },
   { source: "/deep-cleanings", destination: "/gum-disease-treatment" },
@@ -157,6 +157,8 @@ export const legacyRedirects = [
   { source: "/postop", destination: "/post-op" },
   { source: "/areas", destination: "/areas-we-serve" },
   { source: "/evening-dentist", destination: "/evening-dentist-antelope" },
+  // Merged December 22, 2026: both pages covered the same day-by-day recovery.
+  { source: "/guides/wisdom-teeth-recovery-timeline", destination: "/post-op/wisdom-teeth" },
 ] as const;
 
 /** Redirects on the canonical host. Every destination is a final URL. */

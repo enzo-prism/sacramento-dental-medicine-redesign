@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import { Footer } from "@/components/sections/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqAnswer } from "@/components/FaqAnswer";
 import { contact, hours, officePhotos } from "@/data/site";
-import { serviceAreaBySlug, serviceAreaPages } from "@/data/areas";
+import { nearbyAreas, serviceAreaBySlug, serviceAreaPages } from "@/data/areas";
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
 import { pageGraph } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site-url";
@@ -156,6 +157,18 @@ export default async function AreaDetailRoute({ params }: Props) {
                   Evening hours until 7 PM
                 </Link>
               </div>
+              <p className="mt-6 text-sm leading-7 text-ink-soft">
+                Coming from somewhere nearby? See directions from{" "}
+                {nearbyAreas(area.slug).map((neighbor, index, all) => (
+                  <Fragment key={neighbor.slug}>
+                    {index === 0 ? "" : index === all.length - 1 ? " or " : ", "}
+                    <Link href={`/areas-we-serve/${neighbor.slug}`} className="underline underline-offset-4">
+                      {neighbor.city}
+                    </Link>
+                  </Fragment>
+                ))}
+                .
+              </p>
             </div>
 
             <div className="surface-card p-6 sm:p-7">

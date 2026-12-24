@@ -682,7 +682,11 @@ export const structuredData = {
     areaServed: contact.serviceArea,
     availableLanguage: "English",
   },
-  sameAs: [socialProof.moreReviewsUrl],
+  // Third-party listings checked December 22, 2026: same name, suite, and phone.
+  sameAs: [
+    socialProof.moreReviewsUrl,
+    "https://www.healthgrades.com/group-directory/ca-california/antelope/sacramento-dental-medicine-xbyxr9",
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: contact.addressLine1,

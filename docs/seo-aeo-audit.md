@@ -208,3 +208,29 @@ Baseline: Wave 1 production release (`3d10eb4`, 34 indexable sitemap pages). Wav
 **Remaining office- & off-page-dependent work (cannot be fabricated in code):**
 - Confirm accepted PPO networks, financing/payment plans, exact Antelope sedation modalities/clinician/consultation fee, doctor/staff language fluency (for potential Russian/Ukrainian/Spanish hubs), SMS texting number, and holiday hours with Dr. Narodovich / Jessica.
 - Clean up stale WebMD listing showing Rubina Khorana, DDS at `4320 Elverta Rd Ste 3, Antelope, CA 95843`; add secondary categories, Q&As, and fresh office/team/case photography to Google Business Profile; sync Yelp, Healthgrades, Zocdoc, Apple Business Connect, and Bing Places; and refresh the August 24, 2026 `socialProof` count.
+
+## December 22, 2026: focus the pages that already get searches
+
+Baseline: production at `9c271cf`. Search Console, November 23 – December 20 vs the previous 28 days: 97 clicks (113), 13.4K impressions (13.5K), average position 19.6 (17).
+
+**What the data shows**
+
+- Google crawled 15 of the December pages between December 18 and 19 and lists them as "Crawled – currently not indexed" (report updated December 17–19): `/symptoms`, `/post-op`, `/facts`, `/dental-fillings`, `/dental-bridges`, `/evening-dentist-antelope`, three symptom pages, two recovery pages, and four guides. Another 27 are discovered but not crawled. More new pages are not the way forward.
+- `/veneers` drew 1,094 impressions (9 before) at position 20, led by "dental veneers sacramento" (241). `/orthodontics` outranks `/invisalign` for Invisalign searches (position 27 vs 52).
+- Weekly positions for Sacramento service searches worsened during November: "gum disease" queries 8.3 → 20.0 (weeks of November 9 and 23), "invisalign sacramento" 23.8 → 41.5 (November 16 and 23, since back to 26.8), "emergency dentist sacramento" about 7 in October to 9.5–17.5. Several titles and H1s dropped "Sacramento" or "treatment" on November 24 and December 1. Google also ran core updates in November and December, and the old `www` home URL was still being replaced, so the wording is a likely contributor, not a proven cause.
+
+**What changed**
+
+| Page | Change |
+| --- | --- |
+| `/veneers` | "Dental veneers" and Sacramento lead the title; porcelain vs composite vs crown table; four new or expanded answers (materials, grinding and deep bites, care, cost), based on ADA MouthHealthy. |
+| `/invisalign`, `/orthodontics` | Sacramento restored to the Invisalign title; orthodontics links to it by name; new answer on gaps, crowding, and bite problems. |
+| `/dental-emergencies`, `/gum-disease-treatment`, `/sedation-dentistry` | Sacramento and "treatment" restored where they had been dropped from titles or H1s. This ends the December 1 title test about a week early for emergency, Invisalign, and gum care. |
+| `/post-op/wisdom-teeth` | Absorbed `/guides/wisdom-teeth-recovery-timeline`, which covered the same days; the guide now 308s there. 72 indexable pages. |
+| Treatment pages | `src/data/related-reading.ts` links each page to the symptom, recovery, guide, and tool pages that name it. Community pages link to their neighbors, and served cities link to their community page. Every page that had one body link now has at least three, except `/facts`. |
+| Practice schema | `employee` ties both doctors' Person entities to the practice on every page; the verified Healthgrades practice listing joins `sameAs`. |
+| `/our-practice` | Old URL still listed by a search engine returned an error; now 308s to the doctors section. |
+
+**Next check.** Compare January 5 – February 1 with November 24 – December 21 for the veneers, Invisalign, emergency, and gum pages. If the December pages are still "crawled, not indexed" by early February, merge them into the matching treatment page rather than adding more.
+
+**Needs the office or an account.** Accepted dental plans, financing, sedation methods at Antelope, and languages spoken. Walerga Dental Group publishes its plans and languages, and Antelope Dental Associates has insurance and financing pages; this site can only say "call us". WebMD's practice page lists six dentists at Suite 3, including former or unverified ones, and Healthgrades lists Dr. Sumera Zeeshan but not Dr. Sheppard.

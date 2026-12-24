@@ -1,4 +1,4 @@
-import { contact, structuredData } from "@/data/site";
+import { contact, doctors, structuredData } from "@/data/site";
 import { servicePages } from "@/data/service-pages";
 import { siteUrl } from "@/lib/site-url";
 
@@ -14,6 +14,15 @@ export const practiceGraph = {
   "@graph": [
     {
       ...practiceEntity,
+      // Same @id as the Person on each profile page, where credentials live.
+      employee: doctors.map((doctor) => ({
+        "@type": "Person",
+        "@id": `${siteUrl}${doctor.href}#person`,
+        name: doctor.name,
+        honorificSuffix: doctor.title,
+        jobTitle: doctor.focus === "Endodontics" ? "Endodontist" : "Family and cosmetic dentist",
+        url: `${siteUrl}${doctor.href}`,
+      })),
       // Ties the practice to every reviewed treatment page's Service entity.
       hasOfferCatalog: {
         "@type": "OfferCatalog",

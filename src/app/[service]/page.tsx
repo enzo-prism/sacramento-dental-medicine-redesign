@@ -1,4 +1,5 @@
 import { openGraphImages, twitterImages } from "@/lib/social-metadata";
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +9,8 @@ import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
 import { Footer } from "@/components/sections/Footer";
 import { contact, googleReviewExcerpts, hours, officePhotos, socialProof } from "@/data/site";
+import { areaPathByServedCity } from "@/data/areas";
+import { relatedReading } from "@/data/related-reading";
 import { serviceEnrichments } from "@/data/service-enrichments";
 import { FaqAnswer } from "@/components/FaqAnswer";
 import { OfficeEmail } from "@/components/OfficeEmail";
@@ -90,6 +93,7 @@ export default async function ServiceRoute({ params }: Props) {
   const related = service.relatedSlugs
     .map((relatedSlug) => servicePageBySlug.get(relatedSlug))
     .filter((item): item is ServicePage => Boolean(item));
+  const reading = relatedReading(service.slug);
 
   return (
     <>
@@ -332,11 +336,35 @@ export default async function ServiceRoute({ params }: Props) {
           </div>
         </section>
 
+        {reading.length ? (
+          <section className="section bg-wash" aria-labelledby="related-reading-title">
+            <div className="container-x">
+              <h2 id="related-reading-title" className="font-display text-2xl font-semibold text-ink">
+                Symptoms, recovery, and planning
+              </h2>
+              <ul className="mt-6 grid gap-x-10 gap-y-3 text-sm leading-6 sm:grid-cols-2">
+                {reading.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="font-semibold text-brand-deep underline underline-offset-4">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
         <section className="section bg-white" aria-labelledby="visit-details-title">
           <div className="container-x grid gap-8 md:grid-cols-2">
             <div>
               <h2 id="visit-details-title" className="font-display text-2xl font-semibold text-ink">Visit our Antelope dental office</h2>
-              <p className="mt-4 text-sm leading-7 text-ink-soft">Sacramento Dental Medicine is at {contact.addressLine1}, {contact.addressLine2}, serving patients from {contact.serviceArea.slice(0, -1).join(", ")}, and {contact.serviceArea.at(-1)}. Open weekdays, until 7 PM Wed &amp; Thu. Call {keepTogether(contact.phoneDisplay)} or email <a className="underline underline-offset-4" href={contact.emailHref}><OfficeEmail /></a> to check your dental plan or schedule.</p>
+              <p className="mt-4 text-sm leading-7 text-ink-soft">Sacramento Dental Medicine is at {contact.addressLine1}, {contact.addressLine2}, serving patients from {contact.serviceArea.map((city, index) => (
+                <Fragment key={city}>
+                  {index === 0 ? "" : index === contact.serviceArea.length - 1 ? ", and " : ", "}
+                  {areaPathByServedCity[city] ? <Link href={areaPathByServedCity[city]} className="underline underline-offset-4">{city}</Link> : city}
+                </Fragment>
+              ))}. Open weekdays, until 7 PM Wed &amp; Thu. Call {keepTogether(contact.phoneDisplay)} or email <a className="underline underline-offset-4" href={contact.emailHref}><OfficeEmail /></a> to check your dental plan or schedule.</p>
               <div className="mt-5 flex flex-wrap gap-x-5"><a href={contact.mapsHref} className="btn-text">Get directions</a><a href={contact.emailHref} className="btn-text">Email our desk</a><Link href="/new-patients" className="btn-text">New-patient guide</Link><Link href="/areas-we-serve" className="btn-text">Areas we serve</Link></div>
             </div>
             <div>

@@ -356,10 +356,10 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "veneers",
-    title: "Porcelain Veneers in Antelope & Sacramento, CA",
-    searchTitle: "Porcelain Veneers in Antelope & Sacramento | Smile Design",
+    title: "Porcelain Veneers in Sacramento & Antelope, CA",
+    searchTitle: "Dental Veneers in Sacramento & Antelope | Porcelain Veneers",
     searchDescription:
-      "Custom porcelain veneers designed around your face and bite by Dr. Narodovich in Antelope. Compare veneers, bonding, and whitening first.",
+      "Porcelain dental veneers by Dr. Narodovich in Antelope, serving Sacramento. Compare porcelain with composite, see the steps, and learn what shapes cost.",
     navLabel: "Porcelain veneers",
     eyebrow: "Cosmetic dentistry",
     description:
@@ -386,7 +386,10 @@ export const servicePages: ServicePage[] = [
         body: "Once your custom porcelain veneers return, we check shade and fit carefully, bond them securely, and balance your bite.",
       },
     ],
-    nearbyLinks: [{ href: "/meet-dr-narodovich", label: "Meet Dr. Narodovich" }],
+    nearbyLinks: [
+      { href: "/dental-bonding", label: "Dental bonding" },
+      { href: "/meet-dr-narodovich", label: "Meet Dr. Narodovich" },
+    ],
     faqs: [
       {
         question: "Are porcelain veneers reversible?",
@@ -411,11 +414,32 @@ export const servicePages: ServicePage[] = [
       {
         question: "How much do porcelain veneers cost?",
         answer:
-          "Your estimate depends on how many teeth are involved and whether any foundational care is needed first. Because veneers are typically cosmetic, ask our front desk about current payment options after your consultation.",
+          "Your estimate depends on how many teeth are involved, whether you choose porcelain or composite, and whether any foundational care is needed first. Dental plans often do not cover cosmetic veneers, so we go over a written estimate with you before any enamel is touched.",
+      },
+      {
+        question: "What is the difference between porcelain and composite veneers?",
+        answer:
+          "Porcelain veneers are thin shells made by a dental lab. They resist stains and wear better but cost more and need more visits. Composite veneers use the same tooth-colored resin as dental bonding and are shaped directly on the tooth. They usually take fewer visits and are easier to repair, but they stain and wear sooner.",
+        links: [{ href: "/dental-bonding", label: "dental bonding" }],
+      },
+      {
+        question: "Can I get veneers if I grind my teeth or have a deep bite?",
+        answer:
+          "Sometimes, but not always. Clenching, grinding, and a deep overbite put extra force on veneers and can chip or loosen them. We check your bite and wear patterns first. A custom night guard or aligners may be the better starting point, and sometimes a different restoration makes more sense.",
+        links: [
+          { href: "/bruxism", label: "custom night guard" },
+          { href: "/invisalign", label: "aligners" },
+        ],
+      },
+      {
+        question: "How do I take care of porcelain veneers?",
+        answer:
+          "Brush twice a day with fluoride toothpaste, clean between your teeth daily, and keep up with dental exams and cleanings since a cavity can still form around a veneer. Avoid biting your nails, ice, or other hard objects, and wear a mouthguard for sports.",
+        links: [{ href: "/preventive-care", label: "dental exams and cleanings" }],
       },
     ],
     sources: [{ label: "ADA: Veneers", url: "https://www.mouthhealthy.org/all-topics-a-z/veneers" }],
-    relatedSlugs: ["cosmetic", "teeth-whitening", "dental-crowns"],
+    relatedSlugs: ["dental-bonding", "cosmetic", "teeth-whitening", "invisalign", "dental-crowns"],
   },
   {
     slug: "bruxism",
@@ -621,7 +645,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "sedation-dentistry",
-    title: "Sedation Dentistry for Nervous Patients in Antelope, CA",
+    title: "Sedation Dentistry for Nervous Patients in Antelope & Sacramento",
     bookingLabel: "Book a comfort consultation",
     searchTitle: "Sedation Dentistry Antelope & Sacramento | Calm Care",
     searchDescription:
@@ -691,12 +715,12 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "orthodontics",
-    title: "Orthodontics & Clear Aligners in Antelope, CA",
+    title: "Orthodontics & Clear Aligners in Antelope & Sacramento",
     searchTitle: "Clear Aligner Evaluation in Antelope | Orthodontics",
     searchDescription:
       "Book a clear aligner evaluation in Antelope. A dentist checks your bite, explains whether Invisalign fits your goals, and reviews a written estimate.",
     bookingLabel: "Book an aligner evaluation",
-    nearbyLinks: [{ href: "/invisalign", label: "Invisalign costs, checkups and retainers" }],
+    nearbyLinks: [{ href: "/invisalign", label: "Invisalign in Antelope & Sacramento" }],
     navLabel: "Orthodontics",
     eyebrow: "Straighter smiles",
     description:
@@ -733,6 +757,7 @@ export const servicePages: ServicePage[] = [
         question: "Do you offer Invisalign in Antelope and Greater Sacramento?",
         answer:
           "Yes—we offer Invisalign clear aligners right at our Elverta Road office. An exam and bite check confirm whether clear aligners are a good match for your teeth.",
+        links: [{ href: "/invisalign", label: "Invisalign clear aligners" }],
       },
       {
         question: "Are clear aligners right for every bite issue?",
@@ -757,9 +782,9 @@ export const servicePages: ServicePage[] = [
   {
     slug: "invisalign",
     title: "Invisalign Clear Aligners in Antelope & Sacramento",
-    searchTitle: "Invisalign in Antelope | Costs, Checkups & Retainers",
+    searchTitle: "Invisalign in Sacramento & Antelope | Cost, Fit & Retainers",
     searchDescription:
-      "Considering Invisalign in Antelope? Learn what to ask about your written estimate, progress checks, extra trays and retainers before starting treatment.",
+      "Invisalign clear aligners at our Antelope office, serving Sacramento. See who is a candidate, what shapes the cost, and what to ask about retainers.",
     navLabel: "Invisalign",
     eyebrow: "Clear aligners",
     description:
@@ -796,6 +821,12 @@ export const servicePages: ServicePage[] = [
         question: "How much does Invisalign cost?",
         answer:
           "Cost depends on your treatment plan and your dental benefits. At your Antelope evaluation, ask us to walk through your written estimate. Check which visits, additional trays and retainers it covers and what you would pay separately.",
+      },
+      {
+        question: "Can Invisalign fix gaps, crowding, or a bad bite?",
+        answer:
+          "Clear aligners are commonly used for crowding and gaps, and for some bite problems. More complex bite or jaw corrections can call for braces or an orthodontist instead. We check how your upper and lower teeth meet before recommending either, and our Invisalign vs. braces guide compares the two.",
+        links: [{ href: "/guides/invisalign-vs-braces-for-adults", label: "Invisalign vs. braces guide" }],
       },
       {
         question: "What happens at an Invisalign checkup?",
@@ -1025,7 +1056,7 @@ export const servicePages: ServicePage[] = [
     slug: "gum-disease-treatment",
     title: "Gum Disease Treatment & Deep Cleaning in Antelope & Sacramento",
     bookingLabel: "Book a gum evaluation",
-    searchTitle: "Gum Disease & Deep Cleaning | Sacramento & Antelope",
+    searchTitle: "Gum Disease Treatment Sacramento & Antelope | Deep Cleaning",
     searchDescription:
       "Bleeding, tender, or receding gums? Get a gum exam and deep cleaning (scaling & root planing) in Antelope, serving Sacramento: (916) 727-6453.",
     navLabel: "Gum disease treatment",
@@ -1091,7 +1122,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "dental-emergencies",
     title: "Emergency Dentist in Antelope & Sacramento, CA",
-    searchTitle: "Emergency Dentist in Antelope | Open Until 7 PM Wed & Thu",
+    searchTitle: "Emergency Dentist Antelope & Sacramento | Wed & Thu to 7 PM",
     searchDescription:
       "Toothache, swelling, or broken tooth? Call (916) 727-6453 for urgent care in Antelope, serving Sacramento. Open until 7 PM Wed & Thu.",
     officePhotoSrc: "/images/office-exterior.webp",
@@ -1276,7 +1307,8 @@ export const servicePages: ServicePage[] = [
       {
         question: "What is recovery like after wisdom teeth removal?",
         answer:
-          "Recovery varies with how many teeth are removed and how deeply they sit. Before treatment day, we walk you through swelling and eating expectations, comfort planning, and how to care for the area afterward.",
+          "Recovery varies with how many teeth are removed and how deeply they sit. Before treatment day, we walk you through swelling and eating expectations, comfort planning, and how to care for the area afterward. Our day-by-day recovery timeline shows what is typical and when to call.",
+        links: [{ href: "/post-op/wisdom-teeth", label: "day-by-day recovery timeline" }],
       },
     ],
     sources: [
